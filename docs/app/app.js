@@ -28,7 +28,8 @@ if(C.resetOnce && C.resetOnce.at){
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} schedulePush(); }
 // marca cuándo cambió cada pregunta, para fusionar bien el progreso de varios dispositivos
 function touch(p, n){ (p.t ||= {})[n] = Date.now(); }
-const blankProgress = (old) => ({answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now(), reset:Date.now(), attempts:(old&&old.attempts)||[]});
+// el registro del repaso (log) se conserva al empezar otra tanda: de él sale la necesidad de cada subtema
+const blankProgress = (old) => ({answers:{}, checked:{}, flagged:{}, current:1, updated:Date.now(), reset:Date.now(), attempts:(old&&old.attempts)||[], ...(old&&old.log?{log:old.log}:{})});
 const attemptsOf = p => (p && p.attempts) || [];
 const answeredCount = p => p ? new Set([...Object.keys(p.checked||{}), ...Object.keys(p.answers||{}).filter(n=>(p.answers[n]||[]).length)]).size : 0;
 function prog(id){ return store.exams[id] || (store.exams[id] = {answers:{}, checked:{}, flagged:{}, current:1, updated:0}); }
@@ -164,8 +165,8 @@ function qByRef(ref){
   const ex = k==='x' ? extra : cache[+k]; if(!ex) return null;
   return ex.questions.find(q=>q.n===+n) || null;
 }
-// resultado más reciente de cada pregunta: el repaso manda sobre el examen
-function results(){
+// resultado más reciente de cada pregunta: el repaso manda sobre el examen (withRepaso=false: solo exámenes)
+function results(withRepaso=true){
   const out = {};
   for(const id in store.exams){
     if(+id===REPASO_ID || !cache[id]) continue;
@@ -174,7 +175,7 @@ function results(){
     if(last && last.res) for(const n in last.res) out[id+':'+n] = last.res[n];
     for(const n in p.checked) out[id+':'+n] = p.checked[n];
   }
-  Object.assign(out, store.repasoHist||{});
+  if(withRepaso) Object.assign(out, store.repasoHist||{});
   return out;
 }
 function areaStats(){
@@ -195,7 +196,7 @@ function topicCard(t, v, weak){
     <div class="tc-head"><strong>${esc(t.area)}${t.peso?` <span class="mono muted" style="font-weight:400;font-size:.85rem">${esc(t.peso)}</span>`:''}</strong>${tag}</div>
     ${v.n?`<span class="mono muted">${v.ok} de ${v.n} bien · ${Math.round(v.acc*100)}%${v.bad?` · ${v.bad} por repasar`:''}</span><span class="meter"><i class="g" style="width:${v.acc*100}%"></i><i class="r" style="width:${(1-v.acc)*100}%"></i></span>`:'<span class="mono muted">Aún no has respondido preguntas de este tema</span>'}
     <details ${weak?'open':''}><summary>Explicación breve</summary><p>${esc(t.resumen)}</p><ul>${t.claves.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>
-    <button class="btn${weak?' primary':''}" data-act="practice" data-area="${esc(t.area)}">Practicar 10 preguntas${v.bad?` (empieza por tus ${Math.min(v.bad,10)} falladas)`:''}</button>
+    <button class="btn${weak?' primary':''}" data-act="practice" data-area="${esc(t.area)}">Practicar 10 preguntas${v.bad?` (empieza por tus ${Math.min(v.bad,MAX_FAILED)} falladas)`:''}</button>
   </div>`;
 }
 function repasoSection(){
@@ -215,20 +216,66 @@ function repasoSection(){
   return html;
 }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+/* Subtemas: cada pregunta lleva un subtema interno (q.sub) que no se muestra. La necesidad de cada subtema
+   es su proporción de fallos: cuenta lo último de cada pregunta en los exámenes (peso 1) y las respuestas del
+   repaso de ese subtema (peso 2, las 30 últimas). Así, acertar en el repaso baja la necesidad aunque las
+   preguntas del examen sigan marcadas como falladas. */
+const REPASO_LOG_MAX = 400;
+const subOf = q => q.sub || 'general';
+function repasoLog(){ return (store.exams[REPASO_ID] && store.exams[REPASO_ID].log) || []; }
+function subNeeds(refsBySub){
+  const exRes = results(false); const need = {};
+  const log = repasoLog();
+  for(const s in refsBySub){
+    let bad = 0, tot = 0;
+    for(const ref of refsBySub[s]){ if(ref.startsWith('x:')) continue; const r = exRes[ref]; if(r){ tot++; if(r==='bad') bad++; } }
+    for(const e of log.filter(e=>e.s===s).slice(-30)){ tot += 2; if(!e.r) bad += 2; }
+    need[s] = (bad + 0.5) / (tot + 2);
+  }
+  return need;
+}
+// reparte n huecos entre subtemas según su peso (D'Hondt), sin pasar del tope de cada uno
+function allot(n, items){
+  const out = {}; for(const i of items) out[i.k] = 0;
+  for(let left=n; left>0; left--){
+    const open = items.filter(i=>out[i.k]<i.cap && i.w>0); if(!open.length) break;
+    open.sort((a,b)=> b.w/(out[b.k]+1) - a.w/(out[a.k]+1));
+    out[open[0].k]++;
+  }
+  return out;
+}
+const PRACTICE_N = 10, MAX_FAILED = 7;
 async function startPractice(area){
   toast('Preparando preguntas…');
   await loadAllExams(); await loadExtra();
   const res = results(); const inArea = q => areaOf(q.topic)===area;
-  const bank = []; for(const e of index){ const ex=cache[e.id]; if(ex) for(const q of ex.questions) if(inArea(q)) bank.push(e.id+':'+q.n); }
-  const news = (extra.questions||[]).filter(inArea).map(q=>'x:'+q.n);
-  const failed = shuffle([...bank,...news].filter(r=>res[r]==='bad'));
-  const freshNew = shuffle(news.filter(r=>!res[r]));
-  const fresh = shuffle(bank.filter(r=>!res[r]));
-  const okOnes = shuffle([...bank,...news].filter(r=>res[r]==='ok'));
-  const refs = [...new Set([...failed, ...freshNew, ...fresh, ...okOnes])].slice(0,10);
-  if(!refs.length){ toast('No hay preguntas de este tema'); return; }
+  const all = [];   // [ref, sub]
+  for(const e of index){ const ex=cache[e.id]; if(ex) for(const q of ex.questions) if(inArea(q)) all.push([e.id+':'+q.n, subOf(q)]); }
+  for(const q of (extra.questions||[])) if(inArea(q)) all.push(['x:'+q.n, subOf(q)]);
+  if(!all.length){ toast('No hay preguntas de este tema'); return; }
+  const refsBySub = {}; for(const [r,s] of all) (refsBySub[s] ||= []).push(r);
+  const need = subNeeds(refsBySub); const jit = {}; for(const s in need) jit[s] = need[s] * (1 + Math.random()*0.01);
+  // por subtema: falladas, nuevas sin ver, del banco sin ver y acertadas
+  const G = {};
+  for(const s in refsBySub){
+    const rs = refsBySub[s];
+    G[s] = { F: shuffle(rs.filter(r=>res[r]==='bad')),
+             R: [...shuffle(rs.filter(r=>r.startsWith('x:') && !res[r])), ...shuffle(rs.filter(r=>!r.startsWith('x:') && !res[r])), ...shuffle(rs.filter(r=>res[r]==='ok'))] };
+  }
+  const subs = Object.keys(G);
+  const nF = subs.reduce((a,s)=>a+G[s].F.length,0), nR = subs.reduce((a,s)=>a+G[s].R.length,0);
+  // primero las falladas (hasta 7 si hay preguntas para reforzar), repartidas por necesidad del subtema
+  const takeF = Math.min(nF, nR >= PRACTICE_N-MAX_FAILED ? MAX_FAILED : PRACTICE_N);
+  const aF = allot(takeF, subs.map(s=>({k:s, w:jit[s], cap:G[s].F.length})));
+  const failed = shuffle(subs.flatMap(s=>G[s].F.slice(0,aF[s])));
+  // el resto, preguntas de los subtemas que más necesitas (primero las nuevas, luego las no vistas)
+  const aR = allot(PRACTICE_N-failed.length, subs.map(s=>({k:s, w:jit[s], cap:G[s].R.length})));
+  const more = shuffle(subs.flatMap(s=>G[s].R.slice(0,aR[s])));
+  // si aún faltan, más falladas
+  const spare = subs.flatMap(s=>G[s].F.slice(aF[s]));
+  const refs = [...new Set([...failed, ...more, ...spare])].slice(0,PRACTICE_N);
   store.repasoDef = {area, refs, created: Date.now()};
-  store.exams[REPASO_ID] = blankProgress();
+  store.exams[REPASO_ID] = blankProgress(store.exams[REPASO_ID]);
   delete cache[REPASO_ID]; save();
   go('exam-'+REPASO_ID);
 }
@@ -253,7 +300,11 @@ function finishExam(id){
 function markChecked(id, q, p){
   const r = isRight(q, p.answers[q.n])?'ok':'bad';
   p.checked[q.n] = r; touch(p, q.n);
-  if(id===REPASO_ID && q.src){ (store.repasoHist ||= {})[q.src] = r; }
+  if(id===REPASO_ID && q.src){
+    (store.repasoHist ||= {})[q.src] = r;
+    (p.log ||= []).push({s:subOf(q), r:r==='ok'?1:0, t:Date.now()});
+    if(p.log.length > REPASO_LOG_MAX) p.log = p.log.slice(-REPASO_LOG_MAX);
+  }
 }
 
 /* ---------- apuntes: resumen por tema ---------- */
@@ -546,8 +597,13 @@ async function pushRemote(){
 function mergeExam(a, b){
   if(!a) return b; if(!b) return a;
   const newer = (b.updated||0) > (a.updated||0) ? b : a;
-  // el repaso cambia de preguntas en cada tanda: gana entero el más reciente
-  if(a === b || +a.id === REPASO_ID) return newer;
+  if(a === b) return newer;
+  // el repaso cambia de preguntas en cada tanda: gana entero el más reciente, pero su registro se junta
+  if(+a.id === REPASO_ID){
+    const seen = new Map(); for(const e of [...(a.log||[]), ...(b.log||[])]) seen.set(e.t+'|'+e.s, e);
+    const log = [...seen.values()].sort((x,y)=>x.t-y.t).slice(-REPASO_LOG_MAX);
+    return log.length ? {...newer, log} : newer;
+  }
   const R = Math.max(a.reset||0, b.reset||0);           // último "reiniciar examen"
   const W = Math.max(a.wipe||0, b.wipe||0);             // borrado total (también los intentos)
   const out = {answers:{}, checked:{}, flagged:{}, t:{}, current:newer.current||1,

@@ -40,7 +40,8 @@
      "B": "Un objeto estático compartido entre hilos crea cuellos de botella y problemas de concurrencia.",
      "C": "Crear el cliente en cada bundle funciona, pero no agrupa las llamadas como hacer lotes."
     }
-   }
+   },
+   "sub": "df-rendimiento-escalado"
   },
   {
    "n": 2,
@@ -85,7 +86,8 @@
      "D": "Leer entidad por entidad con una aplicación propia es lento y frágil frente a la exportación gestionada.",
      "E": "Una aplicación propia que exporta a JSON es más trabajo y menos fiable que la exportación gestionada."
     }
-   }
+   },
+   "sub": "odb-firestore-backups"
   },
   {
    "n": 3,
@@ -124,7 +126,8 @@
      "C": "Instalar el conector en el clúster local es justo lo que se quiere evitar.",
      "D": "Instalar el conector en el clúster local es justo lo que se quiere evitar."
     }
-   }
+   },
+   "sub": "ps-kafka"
   },
   {
    "n": 4,
@@ -163,7 +166,8 @@
      "B": "Bigtable no es relacional ni tiene driver JDBC; obliga a reescribir la aplicación.",
      "D": "Cloud SQL con HA sigue siendo regional: no da presencia global."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 5,
@@ -202,7 +206,8 @@
      "B": "BigQuery Data Transfer Service no migra ficheros desde tu centro de datos.",
      "D": "gsutil no sirve para actualizaciones en tiempo real."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 6,
@@ -241,7 +246,8 @@
      "B": "BigQuery no guarda ficheros PDF.",
      "C": "Un bucket regional es menos disponible que uno multirregional."
     }
-   }
+   },
+   "sub": "gcs-ubicacion-disponibilidad"
   },
   {
    "n": 7,
@@ -280,7 +286,8 @@
      "B": "Un feature cross numérico no tiene sentido: hay que convertirlo en categorías.",
      "D": "L2 no elimina los cruces poco útiles; L1 sí los lleva a cero."
     }
-   }
+   },
+   "sub": "ml-features"
   },
   {
    "n": 8,
@@ -319,7 +326,8 @@
      "C": "Un fallo al construir el grafo impediría arrancar el trabajo.",
      "D": "Un problema de permisos daría errores de acceso, no de un DoFn concreto."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 9,
@@ -358,7 +366,8 @@
      "B": "Kafka exige gestionar un clúster.",
      "C": "Dataproc no autoescala tan bien como Dataflow para streaming."
     }
-   }
+   },
+   "sub": "df-arquitectura-io"
   },
   {
    "n": 10,
@@ -397,7 +406,8 @@
      "B": "Las TPU no ejecutan kernels de GPU; las ops personalizadas no funcionarían.",
      "D": "Más CPUs cuestan más y aceleran menos que una GPU para multiplicar matrices."
     }
-   }
+   },
+   "sub": "ml-infra-serving"
   },
   {
    "n": 11,
@@ -436,7 +446,8 @@
      "C": "Copiar a HDFS con SSD es más caro y añade pasos.",
      "D": "Los SSD son más caros y no atacan el problema de ficheros pequeños."
     }
-   }
+   },
+   "sub": "dp-almacenamiento"
   },
   {
    "n": 12,
@@ -475,7 +486,8 @@
      "C": "Cloud Interconnect en todos los centros es muy caro.",
      "D": "Las ventanas de sesión no arreglan la red poco fiable."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 13,
@@ -514,7 +526,8 @@
      "C": "Los roles de proyecto dan acceso a todos los departamentos.",
      "D": "Los roles de proyecto dan acceso a todos los departamentos."
     }
-   }
+   },
+   "sub": "bq-acceso"
   },
   {
    "n": 14,
@@ -553,7 +566,8 @@
      "C": "Scheduler lanza trabajos a una hora, pero no gestiona dependencias.",
      "D": "Las plantillas de flujo de Dataproc no orquestan trabajos de Dataflow."
     }
-   }
+   },
+   "sub": "orq-composer-airflow"
   },
   {
    "n": 15,
@@ -592,7 +606,8 @@
      "B": "Sacar filas de los logs es poco fiable para reprocesarlas.",
      "C": "Escribir en Pub/Sub desde el DoFn es menos fiable que una salida adicional de Beam."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 16,
@@ -637,7 +652,8 @@
      "C": "Una política por equipo multiplica las políticas.",
      "D": "Restringir a cuentas de servicio no simplifica la gestión."
     }
-   }
+   },
+   "sub": "sec-jerarquia-org"
   },
   {
    "n": 17,
@@ -682,7 +698,8 @@
      "C": "UPDATE en BigQuery es caro y no reduce el tamaño de forma útil.",
      "E": "Las tablas externas son más lentas y menos cómodas que las nativas."
     }
-   }
+   },
+   "sub": "bq-sql"
   },
   {
    "n": 18,
@@ -721,7 +738,8 @@
      "B": "Una vista autorizada sigue consultando BigQuery en cada petición: demasiado lento.",
      "C": "Leer la consulta en cada petición sigue siendo lento; hay que precalcular y servir desde una base rápida."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 19,
@@ -760,7 +778,8 @@
      "B": "Entrenar sin corregir el sesgo (solo préstamos aprobados) da un modelo sesgado.",
      "D": "Usar redes sociales plantea problemas de privacidad y no corrige el sesgo de los datos."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 20,
@@ -799,7 +818,8 @@
      "B": "Actualizar con DML cada 90 minutos es caro y afecta al rendimiento.",
      "D": "Cada 30 minutos choca con el buffer de streaming, que puede tardar más en vaciarse."
     }
-   }
+   },
+   "sub": "bq-carga-streaming"
   },
   {
    "n": 21,
@@ -838,7 +858,8 @@
      "B": "Con enrutamiento multi-cluster el tráfico de análisis puede ir al clúster de producción.",
      "D": "Compartir el mismo clúster sigue afectando a producción."
     }
-   }
+   },
+   "sub": "bt-replicacion-perfiles"
   },
   {
    "n": 22,
@@ -877,7 +898,8 @@
      "B": "Más datos no ayudan si el modelo no tiene capacidad para aprender.",
      "C": "La regularización combate el sobreajuste; aquí hay subajuste."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   },
   {
    "n": 23,
@@ -916,7 +938,8 @@
      "C": "También es válido; el banco prefiere Data Fusion.",
      "D": "Si los tipos no coinciden, la carga directa en la tabla final falla."
     }
-   }
+   },
+   "sub": "cal-dataprep-limpieza"
   },
   {
    "n": 24,
@@ -955,7 +978,8 @@
      "B": "Un dataset regional es menos disponible.",
      "C": "El time travel de BigQuery solo cubre 7 días, no 30."
     }
-   }
+   },
+   "sub": "bq-dr-time-travel"
   },
   {
    "n": 25,
@@ -994,7 +1018,8 @@
      "C": "Una URL pública expone datos sensibles, y CSV es peor que Avro.",
      "D": "Una URL pública expone datos sensibles."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 26,
@@ -1039,7 +1064,8 @@
      "B": "Key Visualizer sirve para diagnosticar claves, no para decidir el tamaño del clúster.",
      "E": "El pipeline escribe; la latencia de lectura no es la señal adecuada."
     }
-   }
+   },
+   "sub": "bt-rendimiento-escalado"
   },
   {
    "n": 27,
@@ -1084,7 +1110,8 @@
      "B": "Ese límite no existe así y no explicaría el aumento.",
      "C": "Un error no gestionado aparecería en los logs."
     }
-   }
+   },
+   "sub": "ps-entrega-orden-duplicados"
   },
   {
    "n": 28,
@@ -1113,7 +1140,8 @@
     "why": {
      "A": "La pregunta está mal en el banco; con las opciones Sí/No, la que marca es «No»."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 29,
@@ -1158,7 +1186,8 @@
      "C": "Borrar registros antiguos no resuelve el CDC.",
      "E": "Insertar en la tabla final y filtrar con una vista materializada es menos eficiente que el MERGE."
     }
-   }
+   },
+   "sub": "bq-sql"
   },
   {
    "n": 30,
@@ -1197,7 +1226,8 @@
      "C": "Filtrar a mano cada día no es eficiente.",
      "D": "Limpiar con Dataprep añade pasos innecesarios."
     }
-   }
+   },
+   "sub": "ops-monitorizacion-logging"
   },
   {
    "n": 31,
@@ -1236,7 +1266,8 @@
      "B": "Una tabla ancha con columnas sueltas no aprovecha los campos anidados.",
      "D": "Una vista sigue haciendo los mismos joins."
     }
-   }
+   },
+   "sub": "bq-sql"
   },
   {
    "n": 32,
@@ -1275,7 +1306,8 @@
      "C": "INSERT con DML cada minuto es caro y no escala.",
      "D": "MERGE cada minuto es caro y no escala."
     }
-   }
+   },
+   "sub": "df-arquitectura-io"
   },
   {
    "n": 33,
@@ -1314,7 +1346,8 @@
      "B": "LIMIT no reduce los bytes escaneados.",
      "D": "Ese límite hace fallar la consulta, no reduce lo que lee."
     }
-   }
+   },
+   "sub": "bq-particion-clustering"
   },
   {
    "n": 34,
@@ -1353,7 +1386,8 @@
      "C": "Dataproc con Hadoop exige programar.",
      "D": "Las consultas federadas exigen SQL."
     }
-   }
+   },
+   "sub": "cal-dataprep-limpieza"
   },
   {
    "n": 35,
@@ -1392,7 +1426,8 @@
      "B": "Cloud SQL no escala para esto.",
      "D": "No guarda los posts en bruto, que hay que archivar."
     }
-   }
+   },
+   "sub": "gcs-diseno-data-lake"
   },
   {
    "n": 36,
@@ -1431,7 +1466,8 @@
      "B": "Crear proyectos es justo lo que se quiere evitar.",
      "D": "La cuota de slots on-demand no se puede ampliar así."
     }
-   }
+   },
+   "sub": "bq-slots-coste"
   },
   {
    "n": 37,
@@ -1470,7 +1506,8 @@
      "B": "El cuello de botella es la red, no el disco.",
      "D": "La red entre Compute Engine y Cloud Storage ya es rápida; lo lento es la salida del centro de datos."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 38,
@@ -1509,7 +1546,8 @@
      "C": "Falta un sistema de mensajería para los streams en tiempo real.",
      "D": "Cloud SQL no es para consultas analíticas sobre históricos."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 39,
@@ -1548,7 +1586,8 @@
      "C": "Las réplicas de lectura de Cloud SQL tienen retraso y no dan un endpoint global.",
      "D": "Bigtable no admite SQL ANSI y su replicación es eventual."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 40,
@@ -1587,7 +1626,8 @@
      "C": "Las pistas de etiquetas no hacen que Vision API reconozca 750 piezas específicas.",
      "D": "Entrenar un modelo propio lleva más tiempo y conocimientos que unos días."
     }
-   }
+   },
+   "sub": "ml-automl-custom"
   },
   {
    "n": 41,
@@ -1626,7 +1666,8 @@
      "B": "Bigtable no es un almacén de datos para analítica.",
      "D": "Dividir 80/20 no permite analizar todo el dataset en BigQuery."
     }
-   }
+   },
+   "sub": "bq-dr-time-travel"
   },
   {
    "n": 42,
@@ -1665,7 +1706,8 @@
      "B": "Seguir con Kafka mantiene el problema de gestión.",
      "D": "Kafka en VMs sigue siendo difícil y caro de gestionar."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 43,
@@ -1704,7 +1746,8 @@
      "C": "scp por VPN es lento para 1 PB.",
      "D": "gsutil por lotes es lento y manual para 1 PB."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 44,
@@ -1743,7 +1786,8 @@
      "C": "Dataprep prepara datos; no orquesta.",
      "D": "Dataproc procesa datos; no orquesta."
     }
-   }
+   },
+   "sub": "orq-composer-airflow"
   },
   {
    "n": 45,
@@ -1782,7 +1826,8 @@
      "B": "Natural Language analiza texto pero no gestiona conversaciones de voz.",
      "D": "AutoML Natural Language clasifica texto; no crea agentes conversacionales."
     }
-   }
+   },
+   "sub": "ml-apis-preentrenadas"
   },
   {
    "n": 46,
@@ -1821,7 +1866,8 @@
      "C": "Dos tablas manuales es más difícil de mantener que particionar.",
      "D": "Las tablas por día con comodín son una práctica antigua; particionar es mejor."
     }
-   }
+   },
+   "sub": "bq-particion-clustering"
   },
   {
    "n": 47,
@@ -1860,7 +1906,8 @@
      "C": "Partition separa, pero no hace falta guardar los corruptos; basta con descartarlos.",
      "D": "GroupByKey no descarta datos corruptos."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 48,
@@ -1899,7 +1946,8 @@
      "B": "Una herramienta de terceros en VMs no es nativa ni gestionada.",
      "C": "Cloud Logging no está pensado para detectar PII en los datos."
     }
-   }
+   },
+   "sub": "sec-dlp-sensibles"
   },
   {
    "n": 49,
@@ -1938,7 +1986,8 @@
      "C": "Cambiar a BigQuery no sirve para lecturas de baja latencia.",
      "D": "Leer de dos sitios complica la aplicación y no resuelve el hotspot."
     }
-   }
+   },
+   "sub": "bt-diseno-clave"
   },
   {
    "n": 50,
@@ -1977,7 +2026,8 @@
      "B": "Bigtable es NoSQL: habría que cambiar la aplicación.",
      "C": "Firestore es NoSQL: habría que cambiar la aplicación."
     }
-   }
+   },
+   "sub": "db-eleccion-relacional"
   },
   {
    "n": 51,
@@ -2016,7 +2066,8 @@
      "B": "Ese límite no se puede ampliar así.",
      "C": "Partir el CSV sigue generando muchas sentencias UPDATE."
     }
-   }
+   },
+   "sub": "bq-sql"
   },
   {
    "n": 52,
@@ -2055,7 +2106,8 @@
      "C": "Duplicar en BigQuery cuesta más que guardar comprimido en Cloud Storage.",
      "D": "El time travel solo cubre 7 días, menos que las dos semanas necesarias."
     }
-   }
+   },
+   "sub": "bq-dr-time-travel"
   },
   {
    "n": 53,
@@ -2094,7 +2146,8 @@
      "B": "Un cron no espera a que termine la carga, que es variable.",
      "C": "No existe una plantilla de Dataprep programable así."
     }
-   }
+   },
+   "sub": "orq-workflows-eventos"
   },
   {
    "n": 54,
@@ -2133,7 +2186,8 @@
      "B": "Particionar por artículo no está soportado así y no evita los UPDATE.",
      "D": "La carga por lotes hace que el panel no esté al día."
     }
-   }
+   },
+   "sub": "bq-carga-streaming"
   },
   {
    "n": 55,
@@ -2172,7 +2226,8 @@
      "B": "Las muestras no garantizan que todo el contenido coincida.",
      "D": "Las muestras no garantizan que todo el contenido coincida."
     }
-   }
+   },
+   "sub": "cal-verificar-etl"
   },
   {
    "n": 56,
@@ -2211,7 +2266,8 @@
      "C": "Dataproc necesitaría acceder a los recursos locales desde fuera.",
      "D": "Un servidor FTP es inseguro y exige que los datos salgan por FTP."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   }
  ]
 }

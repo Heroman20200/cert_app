@@ -40,7 +40,8 @@
      "C": "El mínimo (1) metería todas las VMs en el mismo dominio de error."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-disponibilidad-vmss"
   },
   {
    "n": 2,
@@ -112,7 +113,8 @@
     ],
     "note": "AzCopy se autentica con Azure AD o con un token SAS; no acepta claves de acceso. Para blobs valen los dos. Para archivos, según el banco, solo SAS (versiones recientes de AzCopy ya admiten también Azure AD con archivos)."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 3,
@@ -155,7 +157,8 @@
      "C": "Los puntos de conexión de servicio son para servicios PaaS."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 4,
@@ -222,7 +225,8 @@
     ],
     "note": "La red de una VM no se puede cambiar a otra red virtual. Se borra VM1 conservando Disk1 y se crea una VM nueva conectada a VNet2 a partir de ese disco, con la aplicación ya instalada."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 5,
@@ -261,7 +265,8 @@
      "D": "LRS guarda las tres copias en un solo centro de datos."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-cuentas-redundancia"
   },
   {
    "n": 6,
@@ -336,7 +341,8 @@
     ],
     "note": "Empieza con 4. Por encima del 80 % durante 5 minutos suma 2, así que quedan 6. Por debajo del 30 % resta 4, pero el mínimo es 2, así que baja a 2; al 50 % no se cumple ninguna regla y se queda en 2."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-disponibilidad-vmss"
   },
   {
    "n": 7,
@@ -412,7 +418,8 @@
     ],
     "note": "El banco marca 5 y 3. Con el 70 % no salta ninguna regla, así que sigue 1 instancia; cinco minutos al 90 % disparan una sola ampliación (+1), y quedan 2. Una hora al 90 % lleva al máximo de 5. Por debajo del 30 % la regla quita 1 tras 5 minutos y luego espera 5 minutos de enfriamiento, así que en nueve minutos solo reduce una vez: 4."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 8,
@@ -461,7 +468,8 @@
      "F": "Ni archivos ni tablas admiten condiciones."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 9,
@@ -503,7 +511,8 @@
      "D": "Uno por VM tampoco hace falta."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 10,
@@ -575,7 +584,8 @@
     ],
     "note": "Se parte de 1 instancia. La regla necesita 10 minutos por encima del 70 % para añadir una, y después hay 5 minutos de enfriamiento, tras los que vuelve a evaluar otros 10 minutos. Por eso a los 15 minutos hay 2 instancias y entre una ampliación y la siguiente pasan como mínimo 15 minutos."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 11,
@@ -643,7 +653,8 @@
     ],
     "note": "Admin1 activó \"Access management for Azure resources\", que le da User Access Administrator en la raíz, así que puede asignar roles en la suscripción. Admin3 es Owner de la suscripción y también puede. Admin2 es administrador global pero no tiene ningún rol de Azure, así que no puede crear grupos de recursos."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 12,
@@ -682,7 +693,8 @@
      "D": "El SKU confidencial no tiene relación con la etiqueta DNS."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aci-container-apps"
   },
   {
    "n": 13,
@@ -709,7 +721,8 @@
     ],
     "note": "No. VirtualNetworkB no tiene puerta de enlace, así que no puede ofrecer tránsito; en B se activaría usar puertas de enlace remotas. Además el fallo está en el cliente P2S, que no tiene las rutas nuevas."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-peering"
   },
   {
    "n": 14,
@@ -765,7 +778,8 @@
     ],
     "note": "Para consultas interactivas desde el portal hace falta un área de trabajo de Log Analytics. Un equilibrador Basic no ofrece registros de las IP de origen, pero los registros del NSG de la subred sí recogen qué direcciones llegan a las VM de ILB1."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 15,
@@ -799,7 +813,8 @@
      "C": "Un rango de IPs a mano hay que mantenerlo cuando cambien las direcciones."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 16,
@@ -868,7 +883,8 @@
     ],
     "note": "Una directiva Standard admite VM con Azure Disk Encryption. Las VM con inicio seguro necesitan una directiva Enhanced, como Policy2. Policy3 está en un almacén de Azure Backup, que no hace copias de VM."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vaults-asr"
   },
   {
    "n": 17,
@@ -918,7 +934,8 @@
      "E": "La importación masiva del portal usa CSV, no XML."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-usuarios-grupos"
   },
   {
    "n": 18,
@@ -957,7 +974,8 @@
      "D": "8080 no lo usa Bastion."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 19,
@@ -1003,7 +1021,8 @@
     ],
     "note": "Con el servicio de sincronización y el grupo ya creados, falta instalar el agente en Server1, registrar el servidor en el servicio y añadirlo al grupo como punto de conexión de servidor."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-files-sync"
   },
   {
    "n": 20,
@@ -1071,7 +1090,8 @@
     ],
     "note": "El vínculo de contoso.com con VNET2 tiene el registro automático activado, así que todas las VM de VNET2 se registran en contoso.com, sin importar el sufijo DNS de Windows. adatum.com es una zona pública y no admite registro automático."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 21,
@@ -1098,7 +1118,8 @@
     ],
     "note": "Mover la VM a otra suscripción no la cambia de host; para eso se usa Redeploy."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 22,
@@ -1148,7 +1169,8 @@
      "F": "Un espacio de direcciones público no es necesario."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 23,
@@ -1187,7 +1209,8 @@
      "D": "az storage blob copy start-batch copia entre ubicaciones de almacenamiento, no desde una carpeta local."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 24,
@@ -1226,7 +1249,8 @@
      "D": "-eq es de PowerShell; en KQL la comparación es ==."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   },
   {
    "n": 25,
@@ -1265,7 +1289,8 @@
      "D": "El punto de conexión privado se crea para el AMPLS, que va antes."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   },
   {
    "n": 26,
@@ -1308,7 +1333,8 @@
      "D": "Con Entra ID Free no se pueden asignar licencias a grupos."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-invitados-b2b"
   },
   {
    "n": 27,
@@ -1338,7 +1364,8 @@
     ],
     "note": "No. User3 es User administrator en contoso.onmicrosoft.com, pero no tiene cuenta ni rol en el inquilino nuevo; solo el creador (User1) puede crear usuarios allí."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 28,
@@ -1407,7 +1434,8 @@
     ],
     "note": "El DNS configurado en la NIC tiene prioridad sobre el de la red virtual. VM1 no tiene DNS en la NIC y usa el de VNET1 (193.77.134.10). VM2 y VM3 tienen 192.168.10.15 en la NIC y usan ese."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 29,
@@ -1446,7 +1474,8 @@
      "C": "Network Contributor no puede asignar roles."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 30,
@@ -1502,7 +1531,8 @@
     ],
     "note": "La IP pública dinámica de VM1 es Basic, y un equilibrador Standard no admite VM con IP Basic, así que hay que quitarla. El equilibrador Standard es seguro por defecto: sin un NSG que lo permita no entra tráfico."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 31,
@@ -1541,7 +1571,8 @@
      "C": "El tamaño de la VM lo define la plantilla."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 32,
@@ -1612,7 +1643,8 @@
     ],
     "note": "NIC2 usa como DNS a Server1 (10.10.0.4), que es autoritativo para contoso.com y solo tiene Host1 con 131.107.10.15; para host2 responde que no existe. NIC3 hereda el DNS de VNET2, que también es 10.10.0.4, así que Server3 tampoco usa la zona privada y no resuelve host2."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 33,
@@ -1676,7 +1708,8 @@
     ],
     "note": "Group1 tiene Reader en MG1, que se hereda en Sub1 y en RG1: puede ver las funciones. User1 es User Access Administrator en MG1 y puede asignar Owner en RG1. Virtual Machine Contributor no permite crear grupos de recursos."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 34,
@@ -1723,7 +1756,8 @@
      "E": "VNet1 y VNet2 están en West US."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 35,
@@ -1762,7 +1796,8 @@
      "D": "El tráfico desde Internet es entrante, no saliente."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 36,
@@ -1789,7 +1824,8 @@
     ],
     "note": "Un bloqueo de recursos impide borrar o modificar recursos, pero no añade reglas a los NSG nuevos."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 37,
@@ -1834,7 +1870,8 @@
     ],
     "note": "Un equilibrador Standard no acepta en su back-end VM con IP pública Basic, así que primero hay que quitarlas. Después se crean el sondeo y el grupo de back-end, que la regla de equilibrio necesita, y por último la regla. nsg1 ya permite el 443 y no hace falta un conjunto de disponibilidad."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 38,
@@ -1873,7 +1910,8 @@
      "D": "Usa el operador -eq de PowerShell, que no existe en KQL."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   },
   {
    "n": 39,
@@ -1900,7 +1938,8 @@
     ],
     "note": "No. Crear usuarios en bloque genera cuentas miembro. Para invitados existe la operación de invitación en bloque (Bulk invite)."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-invitados-b2b"
   },
   {
    "n": 40,
@@ -1939,7 +1978,8 @@
      "C": "El sondeo de estado no da afinidad."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 41,
@@ -1981,7 +2021,8 @@
      "D": "Peering Service mejora la conexión de internet hacia Microsoft desde tu proveedor; no aplica a una VM de Azure."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 42,
@@ -2008,7 +2049,8 @@
     ],
     "note": "No. Para el agente de escucha de un grupo Always On, la sonda debe ser TCP en un puerto de sonda propio (por ejemplo 59999), no HTTP en el 1433."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 43,
@@ -2047,7 +2089,8 @@
      "D": "Las reglas de ciclo de vida cambian niveles o borran; no copian."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-blob-ciclo-vida"
   },
   {
    "n": 44,
@@ -2086,7 +2129,8 @@
      "D": "Las puertas de enlace de datos locales no conectan redes."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 45,
@@ -2125,7 +2169,8 @@
      "D": "40 no tiene sentido para cinco VMs."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 46,
@@ -2167,7 +2212,8 @@
      "D": "Restaurar una copia es más lento que el intercambio."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 47,
@@ -2209,7 +2255,8 @@
      "D": "Proximity3 está en otra región."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-disponibilidad-vmss"
   },
   {
    "n": 48,
@@ -2248,7 +2295,8 @@
      "D": "Una VM no se puede sacar de un conjunto de disponibilidad; habría que recrearla."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 49,
@@ -2320,7 +2368,8 @@
     ],
     "note": "IP flow verify indica qué regla de seguridad bloquea un paquete. Connection troubleshoot comprueba la conexión de salida desde una VM hasta un host externo."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 50,
@@ -2359,7 +2408,8 @@
      "D": "Insights de la VM no alimenta Traffic Analytics."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 51,
@@ -2386,7 +2436,8 @@
     ],
     "note": "No. Reiniciar el servicio NetLogon no tiene nada que ver con la sincronización hacia Azure AD; solo afecta a la autenticación en el dominio local."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-mfa-dispositivos-sync"
   },
   {
    "n": 52,
@@ -2416,7 +2467,8 @@
     ],
     "note": "Una NIC tiene que estar en la misma región que la red virtual y que la VM. VNET2 está en East Asia y VM1 en West US, así que no se puede conectar VM1 a VNET2 añadiendo una NIC."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 53,
@@ -2483,7 +2535,8 @@
     ],
     "note": "Las dos VM están en East US 2, la región de VNET1, y usan interfaces de esa red. Están en zonas distintas (1 y 2), así que la caída de un centro de datos deja una disponible. Si cae toda la región, caen las dos."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 54,
@@ -2525,7 +2578,8 @@
      "D": "Central US y East US también son válidas."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 55,
@@ -2601,7 +2655,8 @@
     ],
     "note": "Los bloqueos de borrado (en RG2 y en storage2) no impiden mover recursos: solo evitan que se eliminen. IP públicas, redes virtuales y cuentas de almacenamiento admiten el traslado entre grupos, así que el banco da por movibles todos los recursos en ambos sentidos."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-policy-locks-tags"
   },
   {
    "n": 56,
@@ -2628,7 +2683,8 @@
     ],
     "note": "ACR-Tasks-Network es una identidad interna de ACR Tasks; asignarle AcrPull no da permiso a la instancia de contenedor para extraer la imagen."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-acr"
   },
   {
    "n": 57,
@@ -2670,7 +2726,8 @@
      "D": "Las otras tres VM también se pueden proteger."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vm"
   },
   {
    "n": 58,
@@ -2749,7 +2806,8 @@
     ],
     "note": "Owner y Network Contributor pueden modificar la red y crear subredes; Security Admin no. Asignar roles requiere Microsoft.Authorization/roleAssignments/write, que de los tres solo tiene Owner."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 59,
@@ -2788,7 +2846,8 @@
      "D": "El rol de facturación no acepta los términos legales del elemento."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 60,
@@ -2880,7 +2939,8 @@
     ],
     "note": "Un contenedor admite como máximo cinco directivas de acceso almacenadas y ya tiene tres, así que quedan dos. Las directivas de inmutabilidad son una de retención por tiempo y una retención legal; la legal ya existe, así que se puede añadir una más (la de tiempo)."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   }
  ]
 }

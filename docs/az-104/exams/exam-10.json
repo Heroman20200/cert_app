@@ -69,7 +69,8 @@
     ],
     "note": "El banco marca No en la primera, pero la directiva integrada \"Append a tag and its value to resources\" tiene modo Indexed y no se aplica a grupos de recursos, así que RG1 se queda solo con Tag2:IT. Las etiquetas no se heredan: storage1 tiene Tag3:value1 y Tag4:value4 (añadida por la directiva), pero no Tag1 ni Tag2. VNET1 está excluida y solo tiene Tag3:value2."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-policy-locks-tags"
   },
   {
    "n": 2,
@@ -96,7 +97,8 @@
     ],
     "note": "No. Forzar la replicación del catálogo global solo copia datos entre controladores de dominio locales; no lanza una sincronización hacia Azure AD. Para eso hay que forzar un ciclo de sincronización en el servidor de sincronización."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-mfa-dispositivos-sync"
   },
   {
    "n": 3,
@@ -123,7 +125,8 @@
     ],
     "note": "Sí. Cuando cambia la topología (por ejemplo, un emparejamiento nuevo), hay que descargar e instalar de nuevo el paquete del cliente VPN P2S para que incluya las rutas hacia VirtualNetworkB."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-peering"
   },
   {
    "n": 4,
@@ -179,7 +182,8 @@
     ],
     "note": "Para blobs, AzCopy admite tanto Azure AD como SAS. Para Azure Files la respuesta clásica del examen es solo SAS. Las versiones recientes de AzCopy también aceptan Entra ID con Files, pero el examen sigue esperando SAS."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 5,
@@ -235,7 +239,8 @@
     ],
     "note": "El inventario de blobs con formato CSV solo admite blobs en bloques, y el prefijo incluye el nombre del contenedor: container1/finance. Con container1/* entrarían todos los blobs y con finance solo no se indica el contenedor."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-blob-ciclo-vida"
   },
   {
    "n": 6,
@@ -280,7 +285,8 @@
      "E": "No hace falta una regla de recopilación."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 7,
@@ -326,7 +332,8 @@
     ],
     "note": "Reader and Data Access deja ver la cuenta y sus claves, con lo que se leen los datos. Para asignar el rol Contributor hace falta permiso de asignar roles; de las opciones, solo Owner lo tiene."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 8,
@@ -368,7 +375,8 @@
      "D": "VNet2 se solapa con VNet1."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-peering"
   },
   {
    "n": 9,
@@ -428,7 +436,8 @@
     ],
     "note": "Azure Storage solo admite claves RSA (o RSA-HSM) como clave administrada por el cliente, y los tamaños admitidos son 2048, 3072 y 4096 bits. El máximo es 4096."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-red-firewall"
   },
   {
    "n": 10,
@@ -472,7 +481,8 @@
      "E": "Tablas y colas no son compatibles con AzCopy."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 11,
@@ -556,7 +566,8 @@
     ],
     "note": "Un entorno de Container Apps de solo consumo necesita una subred propia de al menos /23. VNet1 (/23) ya tiene ocupada la mitad con Subnet1 y VNet2 está entera repartida en dos /17; solo VNet3 tiene espacio libre."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aci-container-apps"
   },
   {
    "n": 12,
@@ -601,7 +612,8 @@
      "E": "Los grupos de seguridad no admiten la directiva de expiración."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-usuarios-grupos"
   },
   {
    "n": 13,
@@ -640,7 +652,8 @@
      "D": "Sí se pueden recuperar desde un punto anterior a la infección."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vm"
   },
   {
    "n": 14,
@@ -687,7 +700,8 @@
      "E": "Device4 es Android y no lo admite."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 15,
@@ -756,7 +770,8 @@
     ],
     "note": "Un clúster AKS tiene que estar en la misma región que la red virtual, así que AKS1 no cabe en VNet2. Con Azure CNI cada nodo y cada pod toma una IP de la subred, y un /16 da sitio de sobra para 100 nodos. Con kubenet solo los nodos usan IP de la subred, por lo que un /24 basta para AKS3."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 16,
@@ -795,7 +810,8 @@
      "D": "L2TP no se usa en VPN de sitio a sitio de Azure."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 17,
@@ -834,7 +850,8 @@
      "D": "Las directivas no dan permisos."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 18,
@@ -903,7 +920,8 @@
     ],
     "note": "La plantilla crea RG0 a RG3, todos en eastus. RG1 y RG2 ya existen, así que no son cuatro grupos nuevos, y RG3 se crea en East US, no en West US."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 19,
@@ -972,7 +990,8 @@
     ],
     "note": "Una directiva de punto de conexión de servicio se aplica a subredes de su misma región: Subnet3 está en South Central US. VNet2 no tiene directiva, así que llega a todas las cuentas. En VNet3 la directiva permite todas las cuentas de la suscripción, así que no se limita a storage2."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 20,
@@ -1041,7 +1060,8 @@
     ],
     "note": "Las zonas privadas son globales: una red de cualquier región se puede vincular a cualquier zona. Una red solo puede tener registro automático en una zona, y VNET2 aún no lo tiene en ninguna, así que vale tanto activarlo en Link2 como hacerlo en un vínculo nuevo con Zone1.com. VNET1 ya registra en Zone1.com, pero puede vincularse a Zone3.com sin registro."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 21,
@@ -1068,7 +1088,8 @@
     ],
     "note": "Con la regla TCP 3389 en NSG-Subnet1 y sin el NSG de la NIC (que solo permitía UDP), el tráfico RDP entra a VM1."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 22,
@@ -1107,7 +1128,8 @@
      "C": "Los bloqueos de las VMs no impiden borrar el almacén."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vaults-asr"
   },
   {
    "n": 23,
@@ -1152,7 +1174,8 @@
      "E": "Set-AzAks no habilita el escalador automático."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aks"
   },
   {
    "n": 24,
@@ -1179,7 +1202,8 @@
     ],
     "note": "Automation script (Exportar plantilla) muestra la plantilla, pero no cuándo se desplegaron los recursos."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 25,
@@ -1224,7 +1248,8 @@
      "E": "Storage Blob Data Reader solo permite leer, no subir."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 26,
@@ -1266,7 +1291,8 @@
      "D": "Incluye VNet2, que se solapa."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-peering"
   },
   {
    "n": 27,
@@ -1305,7 +1331,8 @@
      "D": "Un grupo de aplicaciones es de Azure Virtual Desktop."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-alertas-acciones"
   },
   {
    "n": 28,
@@ -1373,7 +1400,8 @@
     ],
     "note": "azcopy make crea un contenedor. Una imagen de disco de VM se guarda como blob, así que el punto de conexión es el de blob."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 29,
@@ -1417,7 +1445,8 @@
      "E": "El almacén de Recovery Services hace copias, no rota claves."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 30,
@@ -1456,7 +1485,8 @@
      "D": "Los roles de Azure son para recursos de Azure, no para gestionar usuarios."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 31,
@@ -1495,7 +1525,8 @@
      "D": "Las claves de acceso dan control total de la cuenta, no solo lectura."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 32,
@@ -1534,7 +1565,8 @@
      "D": "Doce instancias funcionan, pero son más de las necesarias."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-disponibilidad-vmss"
   },
   {
    "n": 33,
@@ -1573,7 +1605,8 @@
      "D": "location es la región, no el grupo de recursos."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 34,
@@ -1607,7 +1640,8 @@
      "C": "El agente de VM no recopila registros."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   }
  ]
 }

@@ -40,7 +40,8 @@
      "B": "Dejar la calibración a los usuarios no es sistemático.",
      "C": "Modificar todos los trabajos es más frágil que añadir un paso de calibración."
     }
-   }
+   },
+   "sub": "dp-migracion-hadoop"
   },
   {
    "n": 2,
@@ -79,7 +80,8 @@
      "B": "Dataproc exige programar en Spark o Hadoop.",
      "D": "Dataflow exige programar pipelines."
     }
-   }
+   },
+   "sub": "cal-dataprep-limpieza"
   },
   {
    "n": 3,
@@ -118,7 +120,8 @@
      "C": "Una conexión a base de datos no es una construcción de Beam para pares clave-valor.",
      "D": "El watermark mide el progreso del tiempo de evento."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 4,
@@ -157,7 +160,8 @@
      "C": "Los feature crosses no son una métrica.",
      "D": "RMSE es para regresión, no para clasificación."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 5,
@@ -202,7 +206,8 @@
      "C": "Pub/Sub no admite esquemas CSV.",
      "E": "Pub/Sub no admite esquemas Parquet."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 6,
@@ -241,7 +246,8 @@
      "C": "Firestore no es un almacén de datos para analítica batch.",
      "D": "Otras tablas en la misma instancia siguen compartiendo los mismos nodos: no aíslan la carga."
     }
-   }
+   },
+   "sub": "bt-replicacion-perfiles"
   },
   {
    "n": 7,
@@ -286,7 +292,8 @@
      "C": "Los índices compuestos no se crean solos: los defines tú.",
      "E": "Los índices compuestos no se crean solos: los defines tú."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 8,
@@ -325,7 +332,8 @@
      "B": "Storage Transfer Service copia ficheros, no carga datos en Bigtable.",
      "D": "gsutil copia ficheros, no carga datos en Bigtable."
     }
-   }
+   },
+   "sub": "df-actualizar-operar"
   },
   {
    "n": 9,
@@ -364,7 +372,8 @@
      "B": "Cloud Identity gestiona usuarios de la organización, no el acceso a la base de datos.",
      "C": "IAM controla quién administra la instancia, pero la conexión segura se hace con el proxy."
     }
-   }
+   },
+   "sub": "db-conexion-seguridad"
   },
   {
    "n": 10,
@@ -403,7 +412,8 @@
      "C": "Bigtable no usa balanceadores de carga de GCP delante.",
      "D": "HDD tiene más latencia que SSD."
     }
-   }
+   },
+   "sub": "bt-rendimiento-escalado"
   },
   {
    "n": 11,
@@ -442,7 +452,8 @@
      "B": "Bigtable es caro para esto y la shell de HBase no sirve para agregados.",
      "C": "Las tablas temporales hay que redefinirlas en cada consulta; las permanentes las comparten todos."
     }
-   }
+   },
+   "sub": "gcs-diseno-data-lake"
   },
   {
    "n": 12,
@@ -481,7 +492,8 @@
      "C": "Cloud SQL no escala horizontalmente las transacciones.",
      "D": "Cloud SQL no escala horizontalmente, y Dataflow no resuelve los patrones de consulta."
     }
-   }
+   },
+   "sub": "db-eleccion-relacional"
   },
   {
    "n": 13,
@@ -520,7 +532,8 @@
      "B": "bq no tiene un subcomando bigquery.",
      "D": "bq no lanza trabajos de Dataflow."
     }
-   }
+   },
+   "sub": "df-arquitectura-io"
   },
   {
    "n": 14,
@@ -559,7 +572,8 @@
      "B": "Cifrar fuera los datos no protege lo que se guarda en Google Cloud y añade gestión.",
      "C": "Data Catalog gestiona metadatos, no claves de cifrado."
     }
-   }
+   },
+   "sub": "sec-cifrado-claves"
   },
   {
    "n": 15,
@@ -598,7 +612,8 @@
      "C": "Un kind equivale a una tabla, no a una fila.",
      "D": "Un índice acelera consultas; no equivale a una fila."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 16,
@@ -637,7 +652,8 @@
      "C": "BigQuery ML permite poco control sobre el modelo y sus hiperparámetros.",
      "D": "Las TPU son hardware, no un servicio gestionado de entrenamiento."
     }
-   }
+   },
+   "sub": "ml-automl-custom"
   },
   {
    "n": 17,
@@ -688,7 +704,8 @@
      "B": "Menos ejemplos de entrenamiento aumentan el sobreajuste.",
      "E": "Bajar la regularización aumenta el sobreajuste; hay que subirla."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   },
   {
    "n": 18,
@@ -727,7 +744,8 @@
      "B": "L1 es regularización, no el método que actualiza los parámetros.",
      "D": "Los feature crosses crean features nuevas; no actualizan parámetros."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 19,
@@ -766,7 +784,8 @@
      "B": "El análisis de sentimiento da positivo o negativo, no etiquetas de tema.",
      "C": "Entrenar un modelo propio exige experiencia en ML y tiempo que no tienen."
     }
-   }
+   },
+   "sub": "ml-apis-preentrenadas"
   },
   {
    "n": 20,
@@ -805,7 +824,8 @@
      "B": "Vertex AI es gestionado y no aprovecha su experiencia en Kubernetes.",
      "C": "Composer orquesta flujos con Airflow, no pipelines de ML en Kubernetes."
     }
-   }
+   },
+   "sub": "ml-infra-serving"
   },
   {
    "n": 21,
@@ -844,7 +864,8 @@
      "C": "El watermark age mide el retraso del tiempo de evento, no cuánto lleva esperando un elemento.",
      "D": "El tiempo transcurrido es del trabajo entero, no de cada elemento."
     }
-   }
+   },
+   "sub": "df-rendimiento-escalado"
   },
   {
    "n": 22,
@@ -883,7 +904,8 @@
      "B": "Cloud SQL no escala a petabytes.",
      "C": "Spanner escala, pero es relacional y más caro; para escrituras de baja latencia a escala de PB encaja mejor Bigtable."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 23,
@@ -922,7 +944,8 @@
      "C": "Datastore no está pensado para series temporales masivas ni para Hadoop.",
      "D": "BigQuery no está pensado para actualizaciones frecuentes ni para ejecutar trabajos Hadoop."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 24,
@@ -961,7 +984,8 @@
      "C": "Un bucket regional no es lo mejor para equipos repartidos por todo el mundo.",
      "D": "BigQuery Data Transfer Service carga en BigQuery, no copia ficheros a un bucket."
     }
-   }
+   },
+   "sub": "mig-transferencia-datos"
   },
   {
    "n": 25,
@@ -1000,7 +1024,8 @@
      "B": "Mantener otra base sincronizada con CDC es mucho más complejo que una réplica de lectura.",
      "C": "Reescribir consultas sí cambia la aplicación; la réplica de lectura no."
     }
-   }
+   },
+   "sub": "db-ha-replicas-backup"
   },
   {
    "n": 26,
@@ -1045,7 +1070,8 @@
      "D": "Los roles IAM se asignan a una identidad; la conexión ODBC necesita una cuenta de servicio.",
      "E": "Copiar los datos a otra tabla duplica almacenamiento y no es lo que necesitan las aplicaciones."
     }
-   }
+   },
+   "sub": "bq-sql"
   },
   {
    "n": 27,
@@ -1084,7 +1110,8 @@
      "C": "El control fino por objeto (ACL) es más difícil de gestionar; Google recomienda el acceso uniforme.",
      "D": "Los documentos de política firmados son para subidas desde formularios, no para gestionar equipos."
     }
-   }
+   },
+   "sub": "gcs-acceso-seguridad"
   },
   {
    "n": 28,
@@ -1129,7 +1156,8 @@
      "B": "Las tablas particionadas reducen el coste; evitarlas lo aumenta.",
      "D": "Las tablas agrupadas (clustered) reducen el coste; evitarlas lo aumenta."
     }
-   }
+   },
+   "sub": "bq-slots-coste"
   },
   {
    "n": 29,
@@ -1168,7 +1196,8 @@
      "B": "BigQuery es analítico, no transaccional.",
      "C": "Firestore no usa SQL."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 30,
@@ -1207,7 +1236,8 @@
      "B": "Spanner es relacional, no un mapa disperso.",
      "D": "Cassandra no es gestionada y no está basada en el modelo de Bigtable; antes se elige el servicio gestionado."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 31,
@@ -1246,7 +1276,8 @@
      "C": "Bigtable es caro e innecesario para ficheros que se procesan por lotes.",
      "D": "Firestore no está pensado para guardar ficheros grandes."
     }
-   }
+   },
+   "sub": "gcs-diseno-data-lake"
   },
   {
    "n": 32,
@@ -1285,7 +1316,8 @@
      "C": "Los discos persistentes son caros y no son para almacenamiento de archivo.",
      "D": "Los discos SSD son caros y no son para almacenamiento de archivo."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 33,
@@ -1324,7 +1356,8 @@
      "B": "Montar Pub/Sub para esto es innecesario: el Log Router ya tiene sinks a Cloud Storage.",
      "D": "Bigtable no es lo indicado para guardar logs y no tiene políticas de ciclo de vida."
     }
-   }
+   },
+   "sub": "ops-monitorizacion-logging"
   },
   {
    "n": 34,
@@ -1363,7 +1396,8 @@
      "C": "Las políticas de organización se aplican a nodos de la jerarquía, no a grupos IAM.",
      "D": "Las cuentas de servicio no dependen de un fichero deployment.yaml."
     }
-   }
+   },
+   "sub": "sec-cuentas-servicio"
   },
   {
    "n": 35,
@@ -1402,7 +1436,8 @@
      "C": "El orden correcto es gcloud dataproc clusters create.",
      "D": "El subcomando kms no existe; la clave se pasa al crear el clúster."
     }
-   }
+   },
+   "sub": "dp-config-seguridad"
   },
   {
    "n": 36,
@@ -1441,7 +1476,8 @@
      "B": "Cloud Storage no es una cola: la aplicación tendría que gestionar qué ficheros ya leyó.",
      "D": "Montar Hadoop y HBase en VMs es mucha administración para un simple buffer."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 37,
@@ -1480,7 +1516,8 @@
      "C": "Un rol personalizado no hace falta si existe uno predefinido que encaja; es más trabajo de mantener.",
      "D": "Admin da muchos más permisos de los necesarios."
     }
-   }
+   },
+   "sub": "sec-roles-iam"
   },
   {
    "n": 38,
@@ -1520,7 +1557,8 @@
      "B": "Los tipos de datos no cambian el coste de forma relevante.",
      "D": "El número de lectores no cuesta nada por sí mismo; se paga por las consultas."
     }
-   }
+   },
+   "sub": "bq-vistas-bi"
   },
   {
    "n": 39,
@@ -1559,7 +1597,8 @@
      "C": "BigQuery no es compatible con la API de HBase.",
      "D": "Spanner no es compatible con la API de HBase."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 40,
@@ -1598,7 +1637,8 @@
      "B": "Cloud Run ejecuta contenedores, no VMs.",
      "C": "Los grupos no gestionados no autoescalan."
     }
-   }
+   },
+   "sub": "ops-infra-iac"
   },
   {
    "n": 41,
@@ -1637,7 +1677,8 @@
      "C": "Streaming Engine es para trabajos en streaming, no para abaratar batch.",
      "D": "Dataflow Shuffle mejora el rendimiento, pero no es la opción de ahorro a cambio de esperar."
     }
-   }
+   },
+   "sub": "df-rendimiento-escalado"
   },
   {
    "n": 42,
@@ -1676,7 +1717,8 @@
      "B": "Ese parámetro no existe.",
      "C": "Ese parámetro no existe."
     }
-   }
+   },
+   "sub": "df-rendimiento-escalado"
   },
   {
    "n": 43,
@@ -1715,7 +1757,8 @@
      "C": "Funciona, pero las restricciones afectarían a toda la organización y no solo a estas iniciativas.",
      "D": "Las carpetas contienen proyectos, no al revés."
     }
-   }
+   },
+   "sub": "sec-jerarquia-org"
   },
   {
    "n": 44,
@@ -1754,7 +1797,8 @@
      "B": "Firestore es una base de datos, no un motor de procesamiento.",
      "C": "Data Fusion es ETL visual, sobre todo batch, no análisis en streaming con ventanas."
     }
-   }
+   },
+   "sub": "df-arquitectura-io"
   },
   {
    "n": 45,
@@ -1793,7 +1837,8 @@
      "C": "Restringir el bucket solo a ti impide que el trabajo de Dataproc lea los ficheros.",
      "D": "Owner da muchísimos más permisos de los necesarios."
     }
-   }
+   },
+   "sub": "sec-cuentas-servicio"
   },
   {
    "n": 46,
@@ -1832,7 +1877,8 @@
      "B": "Cloud SQL es regional: no escala bien a varios continentes.",
      "C": "BigQuery es analítico, no la base de una aplicación."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 47,
@@ -1871,7 +1917,8 @@
      "B": "Bigtable es clave-valor de columnas anchas, no una base de documentos.",
      "C": "Cloud SQL es relacional: habría que rediseñar el modelo de documentos."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 48,
@@ -1910,7 +1957,8 @@
      "C": "Bigtable no tiene índices secundarios.",
      "D": "Una fila solo tiene una clave; no se definen claves por grupo."
     }
-   }
+   },
+   "sub": "bt-esquema-gc"
   },
   {
    "n": 49,
@@ -1949,7 +1997,8 @@
      "C": "La replicación no decide qué nodo recibe las escrituras.",
      "D": "El número de columnas no concentra las escrituras en un nodo."
     }
-   }
+   },
+   "sub": "bt-diseno-clave"
   },
   {
    "n": 50,
@@ -1988,7 +2037,8 @@
      "C": "El parámetro es --replicas, no --deploy.",
      "D": "Con --replicas 2 se quedaría igual."
     }
-   }
+   },
+   "sub": "ops-infra-iac"
   },
   {
    "n": 51,
@@ -2027,7 +2077,8 @@
      "C": "Bigtable no hace joins.",
      "D": "«Interleaved hashes» no existe; lo que existe son tablas intercaladas."
     }
-   }
+   },
+   "sub": "db-spanner-esquema"
   },
   {
    "n": 52,
@@ -2066,7 +2117,8 @@
      "B": "Cloud Monitoring da métricas generales, no patrones de acceso por clave.",
      "C": "Cloud Logging no muestra patrones de acceso por clave."
     }
-   }
+   },
+   "sub": "bt-rendimiento-escalado"
   },
   {
    "n": 53,
@@ -2105,7 +2157,8 @@
      "C": "Reformatear al leer no impide que entren mensajes mal formados en el topic.",
      "D": "Los esquemas se asignan al topic, no a la suscripción."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 54,
@@ -2144,7 +2197,8 @@
      "B": "_PARTITIONTIME es para tablas particionadas, no para tablas por día.",
      "D": "Esa sintaxis no une las tablas diarias."
     }
-   }
+   },
+   "sub": "bq-particion-clustering"
   },
   {
    "n": 55,
@@ -2183,7 +2237,8 @@
      "C": "Un modelo propio es innecesario y ejecutarlo cada hora no es inmediato.",
      "D": "Ejecutarlo cada hora no es inmediato; la función debe dispararse al subir el fichero."
     }
-   }
+   },
+   "sub": "gov-sensibles-acceso"
   },
   {
    "n": 56,
@@ -2222,7 +2277,8 @@
      "C": "Clústeres siempre encendidos con HDFS local es justo lo que se quiere dejar atrás.",
      "D": "HDFS en local ata los datos al clúster, y con clústeres efímeros se perderían."
     }
-   }
+   },
+   "sub": "dp-migracion-hadoop"
   }
  ]
 }

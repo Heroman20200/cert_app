@@ -40,7 +40,8 @@
      "C": "Multi-region es Standard: cara para datos que no se leen.",
      "D": "Dual-region es Standard: cara para datos que no se leen."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 2,
@@ -79,7 +80,8 @@
      "C": "Data Fusion es ETL visual, sobre todo batch, no análisis en streaming con ventanas.",
      "D": "Firestore es una base de datos, no un motor de procesamiento."
     }
-   }
+   },
+   "sub": "df-arquitectura-io"
   },
   {
    "n": 3,
@@ -118,7 +120,8 @@
      "C": "Airflow no usa SQL para los DAG, y Workflows no ejecuta Airflow.",
      "D": "Cloud Workflows no ejecuta DAG de Airflow."
     }
-   }
+   },
+   "sub": "orq-composer-airflow"
   },
   {
    "n": 4,
@@ -157,7 +160,8 @@
      "C": "Firestore no es un almacén de datos para analítica batch.",
      "D": "Otras tablas en la misma instancia siguen compartiendo los mismos nodos: no aíslan la carga."
     }
-   }
+   },
+   "sub": "bt-replicacion-perfiles"
   },
   {
    "n": 5,
@@ -196,7 +200,8 @@
      "B": "Las TPU son hardware y exigen programar.",
      "D": "Data Fusion es ETL, no entrena modelos."
     }
-   }
+   },
+   "sub": "ml-bqml"
   },
   {
    "n": 6,
@@ -235,7 +240,8 @@
      "C": "Mantener otra base sincronizada con CDC es mucho más complejo que una réplica de lectura.",
      "D": "Reescribir consultas sí cambia la aplicación; la réplica de lectura no."
     }
-   }
+   },
+   "sub": "db-ha-replicas-backup"
   },
   {
    "n": 7,
@@ -274,7 +280,8 @@
      "C": "«Feature» no es un tipo de modelo.",
      "D": "El aprendizaje por refuerzo es para agentes que toman decisiones."
     }
-   }
+   },
+   "sub": "ml-tipos-modelo"
   },
   {
    "n": 8,
@@ -313,7 +320,8 @@
      "B": "L2 es regularización, no el método que actualiza los parámetros.",
      "C": "Los feature crosses crean features nuevas; no actualizan parámetros."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 9,
@@ -358,7 +366,8 @@
      "D": "Los nodos preemptibles no deberían guardar HDFS: si se pierden, se pierden datos.",
      "E": "El autoescalado se recomienda para ahorrar costes."
     }
-   }
+   },
+   "sub": "dp-clusters-coste"
   },
   {
    "n": 10,
@@ -397,7 +406,8 @@
      "C": "Empezar la clave por un ID único reparte bien las escrituras.",
      "D": "No existe ese límite de 5 columnas por familia."
     }
-   }
+   },
+   "sub": "bt-esquema-gc"
   },
   {
    "n": 11,
@@ -436,7 +446,8 @@
      "B": "Dataflow no es una herramienta de transferencia de datos.",
      "D": "Transfer Appliance es para datos en tu propio centro de datos, no en S3."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 12,
@@ -475,7 +486,8 @@
      "C": "Funciona, pero las restricciones afectarían a toda la organización y no solo a estas iniciativas.",
      "D": "Las organizaciones no van dentro de proyectos; la jerarquía está al revés."
     }
-   }
+   },
+   "sub": "sec-jerarquia-org"
   },
   {
    "n": 13,
@@ -514,7 +526,8 @@
      "C": "rsync no tiene parámetro --resume; repetir el comando ya salta lo copiado.",
      "D": "rsync no tiene parámetro --upload."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 14,
@@ -553,7 +566,8 @@
      "C": "Un único grupo da a los analistas permisos de ingeniero que no necesitan.",
      "D": "Dar roles usuario a usuario es difícil de mantener y da permisos de más."
     }
-   }
+   },
+   "sub": "sec-roles-iam"
   },
   {
    "n": 15,
@@ -592,7 +606,8 @@
      "C": "Los grupos no gestionados no autoescalan.",
      "D": "Cloud Run ejecuta contenedores, no VMs."
     }
-   }
+   },
+   "sub": "ops-infra-iac"
   },
   {
    "n": 16,
@@ -631,7 +646,8 @@
      "C": "BigQuery es analítico y no es de código abierto.",
      "D": "Spanner es relacional y no es de código abierto."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 17,
@@ -670,7 +686,8 @@
      "C": "Viewer no permite parar clústeres.",
      "D": "Un rol personalizado no hace falta si existe uno predefinido que encaja; es más trabajo de mantener."
     }
-   }
+   },
+   "sub": "dp-config-seguridad"
   },
   {
    "n": 18,
@@ -715,7 +732,8 @@
      "D": "Las marcas de tiempo concentran las escrituras al final de la clave.",
      "E": "Empezar por un atributo de baja cardinalidad concentra las filas en pocos rangos."
     }
-   }
+   },
+   "sub": "db-spanner-esquema"
   },
   {
    "n": 19,
@@ -760,7 +778,8 @@
      "B": "SOX regula la información financiera de empresas cotizadas en EE. UU.",
      "E": "Es una ley bancaria de EE. UU. sobre disponibilidad de fondos."
     }
-   }
+   },
+   "sub": "sec-auditoria-cumplimiento"
   },
   {
    "n": 20,
@@ -799,7 +818,8 @@
      "B": "AutoML Tables entrena modelos tabulares; no ejecuta pipelines en Kubernetes.",
      "D": "Composer orquesta flujos con Airflow, no pipelines de ML en Kubernetes."
     }
-   }
+   },
+   "sub": "ml-infra-serving"
   },
   {
    "n": 21,
@@ -838,7 +858,8 @@
      "C": "Los registros DNS no tienen nada que ver con crear cuentas de servicio.",
      "D": "Las políticas de organización se aplican a nodos de la jerarquía, no a grupos IAM."
     }
-   }
+   },
+   "sub": "sec-cuentas-servicio"
   },
   {
    "n": 22,
@@ -877,7 +898,8 @@
      "C": "Multi-regional es Standard: la más cara para datos que se leen una vez al mes.",
      "D": "Los discos persistentes son para VMs y mucho más caros que un archivo en Cloud Storage."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 23,
@@ -916,7 +938,8 @@
      "C": "El tiempo transcurrido es del trabajo entero, no de cada elemento.",
      "D": "El número de elementos no mide tiempos de espera."
     }
-   }
+   },
+   "sub": "df-rendimiento-escalado"
   },
   {
    "n": 24,
@@ -961,7 +984,8 @@
      "C": "Las tablas agrupadas (clustered) reducen el coste; evitarlas lo aumenta.",
      "D": "LIMIT no reduce los bytes leídos salvo casos concretos; no es una regla útil."
     }
-   }
+   },
+   "sub": "bq-slots-coste"
   },
   {
    "n": 25,
@@ -1000,7 +1024,8 @@
      "B": "Admin da muchísimos más permisos de los necesarios.",
      "D": "Ese rol predefinido no existe."
     }
-   }
+   },
+   "sub": "bq-acceso"
   },
   {
    "n": 26,
@@ -1039,7 +1064,8 @@
      "C": "Las URL firmadas dan acceso temporal a terceros, no gestionan el acceso de equipos.",
      "D": "Los documentos de política firmados son para subidas desde formularios, no para gestionar equipos."
     }
-   }
+   },
+   "sub": "gcs-acceso-seguridad"
   },
   {
    "n": 27,
@@ -1078,7 +1104,8 @@
      "B": "Spanner escala, pero es relacional y más caro; para escrituras de baja latencia a escala de PB encaja mejor Bigtable.",
      "D": "BigQuery es analítico; no da escrituras de baja latencia."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 28,
@@ -1123,7 +1150,8 @@
      "D": "Data Fusion es ETL visual, sobre todo batch; no sustituye a Flink en streaming.",
      "E": "Composer orquesta flujos de trabajo; no ingiere mensajes ni procesa streams."
     }
-   }
+   },
+   "sub": "ps-kafka"
   },
   {
    "n": 29,
@@ -1162,7 +1190,8 @@
      "B": "Montar Pub/Sub para esto es innecesario: el Log Router ya tiene sinks a Cloud Storage.",
      "C": "Firestore no es un destino de logs."
     }
-   }
+   },
+   "sub": "ops-monitorizacion-logging"
   },
   {
    "n": 30,
@@ -1201,7 +1230,8 @@
      "C": "Las propiedades del clúster se fijan al crearlo, no al añadir workers.",
      "D": "Matar trabajos con una función es un apaño frágil y pierde trabajo."
     }
-   }
+   },
+   "sub": "dp-config-seguridad"
   },
   {
    "n": 31,
@@ -1246,7 +1276,8 @@
      "B": "La versión de Python no hace que TensorFlow use la GPU.",
      "E": "Los permisos IAM no tienen nada que ver con acceder a la GPU de la VM."
     }
-   }
+   },
+   "sub": "ml-infra-serving"
   },
   {
    "n": 32,
@@ -1285,7 +1316,8 @@
      "B": "Streaming Engine es para trabajos en streaming, no para abaratar batch.",
      "D": "Cambiar de runner supone muchos más cambios."
     }
-   }
+   },
+   "sub": "df-rendimiento-escalado"
   },
   {
    "n": 33,
@@ -1324,7 +1356,8 @@
      "C": "Tener clústeres siempre encendidos cuesta más que usarlos efímeros.",
      "D": "Clústeres siempre encendidos con HDFS local es justo lo que se quiere dejar atrás."
     }
-   }
+   },
+   "sub": "dp-migracion-hadoop"
   },
   {
    "n": 34,
@@ -1363,7 +1396,8 @@
      "C": "Una base de datos no está pensada como buffer de ingesta masiva.",
      "D": "Montar Hadoop y HBase en VMs es mucha administración para un simple buffer."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 35,
@@ -1402,7 +1436,8 @@
      "C": "El parámetro es --replicas, no --deploy.",
      "D": "El parámetro es --replicas, no --deploy."
     }
-   }
+   },
+   "sub": "ops-infra-iac"
   },
   {
    "n": 36,
@@ -1441,7 +1476,8 @@
      "B": "Las identidades de Workspace son de personas, no de procesos.",
      "D": "Los roles básicos dan permisos de más y no son una identidad."
     }
-   }
+   },
+   "sub": "sec-cuentas-servicio"
   },
   {
    "n": 37,
@@ -1480,7 +1516,8 @@
      "C": "DES está obsoleto e inseguro.",
      "D": "RSA es asimétrico; se usa para intercambiar claves, no para cifrar datos en reposo."
     }
-   }
+   },
+   "sub": "sec-cifrado-claves"
   },
   {
    "n": 38,
@@ -1519,7 +1556,8 @@
      "C": "Dataproc es Hadoop y Spark, no una base de datos.",
      "D": "Bigtable es clave-valor de columnas anchas, menos adecuado para documentos de jugador."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 39,
@@ -1558,7 +1596,8 @@
      "C": "Los feature crosses no son una métrica.",
      "D": "MSE es para regresión, no para clasificación."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 40,
@@ -1597,7 +1636,8 @@
      "B": "Ese comando no existe.",
      "C": "Ese comando no existe."
     }
-   }
+   },
+   "sub": "dp-clusters-coste"
   },
   {
    "n": 41,
@@ -1636,7 +1676,8 @@
      "B": "Pub/Sub no tiene buckets.",
      "C": "Con que una suscripción confirme no basta: cada suscripción tiene su copia."
     }
-   }
+   },
+   "sub": "ps-suscripciones"
   },
   {
    "n": 42,
@@ -1681,7 +1722,8 @@
      "C": "Pub/Sub no admite esquemas CSV.",
      "D": "Pub/Sub no admite esquemas Thrift."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 43,
@@ -1720,7 +1762,8 @@
      "C": "Firestore no usa SQL.",
      "D": "Cloud SQL es regional; no escala bien a usuarios en tres continentes con consistencia fuerte."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 44,
@@ -1759,7 +1802,8 @@
      "B": "Cifrar fuera los datos no protege lo que se guarda en Google Cloud y añade gestión.",
      "C": "Dataproc procesa datos; no gestiona claves."
     }
-   }
+   },
+   "sub": "sec-cifrado-claves"
   },
   {
    "n": 45,
@@ -1798,7 +1842,8 @@
      "C": "Cloud SQL es regional: no escala bien a varios continentes.",
      "D": "Bigtable no admite modelos normalizados ni joins."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 46,
@@ -1837,7 +1882,8 @@
      "C": "El autoescalado no decide si un nodo es sole-tenant.",
      "D": "Dataproc no usa grupos de instancias no gestionados para sus nodos."
     }
-   }
+   },
+   "sub": "dp-config-seguridad"
   },
   {
    "n": 47,
@@ -1876,7 +1922,8 @@
      "B": "Speech-to-Text solo transcribe audio; no gestiona la conversación.",
      "C": "AutoML Tables es para modelos con datos tabulares, no para chatbots."
     }
-   }
+   },
+   "sub": "ml-apis-preentrenadas"
   },
   {
    "n": 48,
@@ -1915,7 +1962,8 @@
      "C": "Gradient descent es el optimizador; ya se usa.",
      "D": "Backpropagation ya se usa al entrenar; no corrige el subajuste."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   },
   {
    "n": 49,
@@ -1954,7 +2002,8 @@
      "C": "Los discos SSD son caros y no son para almacenamiento de archivo.",
      "D": "Los discos persistentes son caros y no son para almacenamiento de archivo."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 50,
@@ -1993,7 +2042,8 @@
      "C": "Los endpoints regionales no controlan dónde se almacenan los mensajes.",
      "D": "Los endpoints regionales no controlan dónde se almacenan los mensajes."
     }
-   }
+   },
+   "sub": "sec-auditoria-cumplimiento"
   },
   {
    "n": 51,
@@ -2032,7 +2082,8 @@
      "C": "Backpropagation es como se entrena la red, no evita el sobreajuste.",
      "D": "La ingeniería de etiquetas no es una técnica contra el sobreajuste."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   },
   {
    "n": 52,
@@ -2071,7 +2122,8 @@
      "B": "Cloud Logging no muestra patrones de acceso por clave.",
      "D": "Ese producto no existe."
     }
-   }
+   },
+   "sub": "bt-rendimiento-escalado"
   },
   {
    "n": 53,
@@ -2110,7 +2162,8 @@
      "C": "Una UDF es genérica; no es la construcción típica para pares clave-valor.",
      "D": "El watermark mide el progreso del tiempo de evento."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 54,
@@ -2149,7 +2202,8 @@
      "C": "El permiso lo necesita la cuenta de Data Fusion, no Dataproc.",
      "D": "La zona no tiene que ver con un error de autorización."
     }
-   }
+   },
+   "sub": "df-red-permisos"
   }
  ]
 }

@@ -43,7 +43,8 @@
      "C": "Un NSG no aumenta las sesiones."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-rutas-endpoints"
   },
   {
    "n": 2,
@@ -85,7 +86,8 @@
      "D": "storage4 es BlobStorage (heredada), no admite la migración en vivo."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-cuentas-redundancia"
   },
   {
    "n": 3,
@@ -153,7 +155,8 @@
     ],
     "note": "Mover recursos entre grupos está permitido aunque los grupos estén en regiones distintas, y la VM no tiene que pararse. La región del recurso nunca cambia al moverlo de grupo."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-suscripciones-costes"
   },
   {
    "n": 4,
@@ -220,7 +223,8 @@
     ],
     "note": "La subred es la de la variable netname, APP1, dentro de VNET1, no una llamada netname. El equilibrador puede ir en otro grupo, porque la red se referencia por su ID. Y sku es una variable, no un parámetro, así que no se puede pasar al desplegar."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 5,
@@ -262,7 +266,8 @@
     ],
     "note": "Cada departamento usa recursos de varios grupos, así que la etiqueta tiene que ir en cada recurso, no en el grupo. Después se filtra Cost analysis por esa etiqueta y se descarga el informe para Finanzas."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-suscripciones-costes"
   },
   {
    "n": 6,
@@ -301,7 +306,8 @@
      "D": "User1 ya es propietario; el que necesita acceso es App Service."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 7,
@@ -370,7 +376,8 @@
     ],
     "note": "Creo que la primera es No: Image1 es una definición de generación 1 (V1) y VM1 es de generación 2, así que su disco no puede ser origen de una versión de Image1. VM2 y VM3 son de generación 1, y el origen puede estar en otra región porque la versión se replica."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 8,
@@ -412,7 +419,8 @@
      "D": "En el resto de la suscripción está prohibido."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-policy-locks-tags"
   },
   {
    "n": 9,
@@ -455,7 +463,8 @@
      "D": "Ya existe un grupo de back-end."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 10,
@@ -499,7 +508,8 @@
      "E": "DSC configura el sistema, no cambia la CPU disponible."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 11,
@@ -541,7 +551,8 @@
      "C": "Deja fuera a User2, que tiene el rol a través de Group1."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-alertas-acciones"
   },
   {
    "n": 12,
@@ -609,7 +620,8 @@
     ],
     "note": "Un grupo de sincronización solo tiene un punto de conexión en la nube, y ya es share1. Cada servidor registrado solo puede tener un punto de conexión de servidor por grupo, y Server1 ya tiene D:\\Folder1. Server2 está registrado y aún no tiene ninguno, así que D:\\Data sí se puede añadir."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-files-sync"
   },
   {
    "n": 13,
@@ -654,7 +666,8 @@
      "E": "Crear el conjunto en el portal no automatiza la instalación."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-extensiones-config"
   },
   {
    "n": 14,
@@ -693,7 +706,8 @@
      "D": "Un grupo de Microsoft 365 no es parte de la alerta."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-alertas-acciones"
   },
   {
    "n": 15,
@@ -732,7 +746,8 @@
      "D": "Add-AzImageDataDisk añade un disco de datos a la configuración de una imagen, no sube nada."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 16,
@@ -759,7 +774,8 @@
     ],
     "note": "No. La hoja de un contenedor de blobs solo muestra sus blobs; no guarda historial de despliegues."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 17,
@@ -798,7 +814,8 @@
      "D": "Application Gateway gestiona tráfico entrante, no la salida de la app."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 18,
@@ -837,7 +854,8 @@
      "C": "La IP flotante no da afinidad de sesión."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 19,
@@ -904,7 +922,8 @@
     ],
     "note": "Los dos emparejamientos están en estado Disconnected, así que vNET6 no se comunica con nadie más. Un emparejamiento desconectado no se repara: hay que borrarlo y crearlo de nuevo en los dos lados."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-peering"
   },
   {
    "n": 20,
@@ -943,7 +962,8 @@
      "C": "Un segundo NSG no aporta nada."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 21,
@@ -982,7 +1002,8 @@
      "D": "La consola DNS Manager no puede mover la zona a Azure DNS."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 22,
@@ -1021,7 +1042,8 @@
      "D": "No hace falta detener la aplicación."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 23,
@@ -1060,7 +1082,8 @@
      "C": "administrator no es el nombre del usuario administrador de ACR."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-acr"
   },
   {
    "n": 24,
@@ -1127,7 +1150,8 @@
     ],
     "note": "Cuando una copia cumple varias reglas se aplica la retención más larga. El 1 de marzo es el punto anual (10 años). El 1 de noviembre es el punto mensual (día 1), que dura 36 meses, más que el semanal."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vm"
   },
   {
    "n": 25,
@@ -1157,7 +1181,8 @@
     ],
     "note": "Una NIC tiene que estar en la misma región que la VM, y VNET2 está en otra región, así que una NIC nueva no puede conectar VM1 a VNET2."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 26,
@@ -1184,7 +1209,8 @@
     ],
     "note": "Sí. En los controles de concesión de la directiva se exige MFA y que el dispositivo esté unido a Azure AD (híbrido); la condición de ubicaciones no de confianza se pone en las asignaciones."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-mfa-dispositivos-sync"
   },
   {
    "n": 27,
@@ -1232,7 +1258,8 @@
      "E": "Una red virtual no tiene IP públicas."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 28,
@@ -1271,7 +1298,8 @@
      "D": "Un rol de directorio no da licencias."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-usuarios-grupos"
   },
   {
    "n": 29,
@@ -1298,7 +1326,8 @@
     ],
     "note": "Con autenticación por certificado autofirmado, cada cliente necesita el certificado de cliente. Exportarlo de Computer1 e instalarlo en Computer2 permite conectar."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 30,
@@ -1347,7 +1376,8 @@
     ],
     "note": "El cliente nativo requiere Bastion Standard. Se actualiza el SKU, se activa Native Client Support y desde la CLI de Device1 se ejecuta az network bastion rdp, que abre la sesión de escritorio remoto."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 31,
@@ -1377,7 +1407,8 @@
     ],
     "note": "La NIC tiene que estar en la misma región y suscripción que la VM y la red virtual; el grupo de recursos puede ser otro. NIC2 en West US cumple."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 32,
@@ -1446,7 +1477,8 @@
     ],
     "note": "El acceso por identidad a Azure Files necesita un usuario híbrido con un rol de recurso compartido en ese recurso. User2 cumple en share2; User1 y share3 no tienen la combinación de identidad y rol necesaria."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-files-sync"
   },
   {
    "n": 33,
@@ -1493,7 +1525,8 @@
      "E": "VNET4 está en RG2."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-bastion-firewall"
   },
   {
    "n": 34,
@@ -1532,7 +1565,8 @@
      "D": "ExpressRoute es mucho más caro."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-rutas-endpoints"
   },
   {
    "n": 35,
@@ -1559,7 +1593,8 @@
     ],
     "note": "Storage Account Encryption Scope Contributor solo gestiona ámbitos de cifrado; no incluye listar ni regenerar las claves de la cuenta."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 36,
@@ -1627,7 +1662,8 @@
     ],
     "note": "Un grupo de sincronización tiene un único punto de conexión en la nube. data2 está en Server2, que está registrado, así que se puede añadir. Server3 no está registrado, así que data3 no."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-files-sync"
   },
   {
    "n": 37,
@@ -1666,7 +1702,8 @@
      "D": "Las extensiones se instalan sin reiniciar la VM."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 38,
@@ -1693,7 +1730,8 @@
     ],
     "note": "Unir Computer2 a Azure AD no le da el certificado de cliente que exige la conexión de punto a sitio."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 39,
@@ -1735,7 +1773,8 @@
      "D": "IP1 es Basic."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 40,
@@ -1802,7 +1841,8 @@
     ],
     "note": "Las 14 VM se reparten en 10 dominios de actualización, así que como mucho hay 2 en el mismo y el mantenimiento afecta a un dominio cada vez. Con 2 dominios de error, cada rack aloja 7 VM, que son las que caen si falla uno."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-disponibilidad-vmss"
   },
   {
    "n": 41,
@@ -1869,7 +1909,8 @@
     ],
     "note": "Los administradores (SecAdmin1 y BillAdmin1) siguen una directiva propia de dos métodos que no usa preguntas de seguridad. User1 debe usar los dos métodos, y como se piden 3 preguntas de 3 registradas, tiene que contestar todas, incluida la de la mascota."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 42,
@@ -1938,7 +1979,8 @@
     ],
     "note": "User1 tiene Virtual Machine User Login en Sub2, pero VM1 está en RG1 de Sub1. User2 es Virtual Machine Contributor en MG2, que solo cubre Sub2, así que no alcanza a VM1. Sobre VM3 sí tiene ese rol, pero Virtual Machine Contributor no incluye gestionar instantáneas de disco; para eso está Disk Snapshot Contributor."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 43,
@@ -2007,7 +2049,8 @@
     ],
     "note": "Cloud device administrator gestiona dispositivos, no la pertenencia a grupos, así que User1 no puede añadir Device2. User2 es administrador de usuarios y propietario de Group1, que es de asignación manual, así que puede añadir Device1. Group2 es dinámico: sus miembros los decide la regla y no se pueden añadir a mano."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 44,
@@ -2066,7 +2109,8 @@
     ],
     "note": "La cuenta solo admite la subred Prod (10.2.0.0/24), así que la subred 10.2.9.0/24 nunca llega. La excepción \"Allow trusted Microsoft services\" está desmarcada, así que Azure Backup tampoco puede acceder a los discos no administrados."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-red-firewall"
   },
   {
    "n": 45,
@@ -2115,7 +2159,8 @@
      "D": "No hace falta ningún script de automatización."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-files-sync"
   },
   {
    "n": 46,
@@ -2162,7 +2207,8 @@
      "E": "Integration Services no impide usar el disco como plantilla."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 47,
@@ -2209,7 +2255,8 @@
      "E": "Group4 no tiene la seguridad habilitada."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-usuarios-grupos"
   },
   {
    "n": 48,
@@ -2276,7 +2323,8 @@
     ],
     "note": "Una VM se despliega en un grupo de recursos, así que se usa New-AzResourceGroupDeployment con -ResourceGroupName RG1."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 49,
@@ -2320,7 +2368,8 @@
      "D": "4096 vale, pero también 2048 y 3072."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-cifrado"
   },
   {
    "n": 50,
@@ -2347,7 +2396,8 @@
     ],
     "note": "Las métricas de entrada y salida de red solo dan volúmenes, no permiten inspeccionar el tráfico."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-diagnostico"
   },
   {
    "n": 51,
@@ -2386,7 +2436,8 @@
      "D": "Una SAS no puede filtrar blobs según sus etiquetas de índice."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 52,
@@ -2453,7 +2504,8 @@
     ],
     "note": "NotActions excluye Microsoft.Authorization/*/Write, así que no se pueden crear asignaciones de roles. El rol incluye Microsoft.Compute/virtualMachines/*, discos, deployments y subnets/join, lo que basta para crear VM. Microsoft.Network/networkInterfaces/* permite cambiar la IP de la NIC a estática."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 53,
@@ -2495,7 +2547,8 @@
      "D": "192.168.10.2 es el servicio DNS interno de Kubernetes."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aks"
   },
   {
    "n": 54,
@@ -2534,7 +2587,8 @@
      "D": "Any bloquearía todo Internet."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 55,
@@ -2601,7 +2655,8 @@
     ],
     "note": "La app de contenedor accede a Key Vault con una identidad administrada, sin guardar credenciales. Una identidad administrada puede tener permisos en cualquier almacén del inquilino, sin importar región ni grupo de recursos."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 56,
@@ -2628,7 +2683,8 @@
     ],
     "note": "No. Logic App Operator solo permite leer, habilitar y deshabilitar aplicaciones lógicas existentes, no crearlas."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 57,
@@ -2695,7 +2751,8 @@
     ],
     "note": "User2 se sincroniza desde Active Directory local, así que su puesto se cambia allí; User1 (nativo) y User3 (invitado) sí se editan en Azure AD. UsageLocation es un atributo propio de Azure AD y se puede cambiar para los tres."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-mfa-dispositivos-sync"
   },
   {
    "n": 58,
@@ -2734,7 +2791,8 @@
      "D": "La notificación va después, cuando ya existe el conector."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-alertas-acciones"
   },
   {
    "n": 59,
@@ -2773,7 +2831,8 @@
      "D": "RRSIG es una firma de DNSSEC."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-mfa-dispositivos-sync"
   },
   {
    "n": 60,
@@ -2841,7 +2900,8 @@
     ],
     "note": "Los blobs se protegen con un almacén de Azure Backup y los recursos compartidos de Azure Files con un almacén de Recovery Services."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vaults-asr"
   }
  ]
 }
