@@ -40,7 +40,8 @@
      "B": "Bigtable no es relacional ni tiene driver JDBC; obliga a reescribir la aplicación.",
      "D": "Bigtable no es relacional ni tiene driver JDBC; obliga a reescribir la aplicación."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 2,
@@ -79,7 +80,8 @@
      "C": "Una cuenta de Gmail no sirve para autenticar programas, y los grupos no tienen contraseña.",
      "D": "Usar una cuenta de usuario para programas va contra las buenas prácticas: para eso están las cuentas de servicio."
     }
-   }
+   },
+   "sub": "sec-cuentas-servicio"
   },
   {
    "n": 3,
@@ -118,7 +120,8 @@
      "C": "DES está obsoleto e inseguro.",
      "D": "RSA es asimétrico; se usa para intercambiar claves, no para cifrar datos en reposo."
     }
-   }
+   },
+   "sub": "sec-cifrado-claves"
   },
   {
    "n": 4,
@@ -157,7 +160,8 @@
      "C": "Los discos persistentes son para VMs y mucho más caros que un archivo en Cloud Storage.",
      "D": "Coldline (mínimo 90 días) cobra más por cada lectura; con acceso mensual sale más caro que Nearline."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 5,
@@ -202,7 +206,8 @@
      "B": "Firestore es una base de datos de documentos, no un sistema de mensajería.",
      "C": "Data Fusion es ETL visual, sobre todo batch; no sustituye a Flink en streaming."
     }
-   }
+   },
+   "sub": "ps-kafka"
   },
   {
    "n": 6,
@@ -241,7 +246,8 @@
      "B": "Bigtable no tiene políticas de retención bloqueadas ni de ciclo de vida.",
      "C": "Cloud Monitoring guarda métricas, no logs de auditoría."
     }
-   }
+   },
+   "sub": "sec-auditoria-cumplimiento"
   },
   {
    "n": 7,
@@ -286,7 +292,8 @@
      "B": "Es una ley bancaria de EE. UU. sobre disponibilidad de fondos.",
      "E": "HIPAA es para datos de salud en EE. UU."
     }
-   }
+   },
+   "sub": "sec-auditoria-cumplimiento"
   },
   {
    "n": 8,
@@ -325,7 +332,8 @@
      "C": "Speech-to-Text solo transcribe audio; no gestiona la conversación.",
      "D": "AutoML Tables es para modelos con datos tabulares, no para chatbots."
     }
-   }
+   },
+   "sub": "ml-apis-preentrenadas"
   },
   {
    "n": 9,
@@ -370,7 +378,8 @@
      "B": "Cambiar de framework no arregla la falta de drivers.",
      "D": "Los permisos IAM no tienen nada que ver con acceder a la GPU de la VM."
     }
-   }
+   },
+   "sub": "ml-infra-serving"
   },
   {
    "n": 10,
@@ -409,7 +418,8 @@
      "C": "El watermark mide el progreso del tiempo de evento; no aporta datos.",
      "D": "Una ventana agrupa elementos por tiempo; no añade datos externos."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 11,
@@ -448,7 +458,8 @@
      "B": "Matar trabajos con una función es un apaño frágil y pierde trabajo.",
      "C": "Las propiedades del clúster se fijan al crearlo, no al añadir workers."
     }
-   }
+   },
+   "sub": "dp-config-seguridad"
   },
   {
    "n": 12,
@@ -487,7 +498,8 @@
      "C": "Firestore no está pensado para escrituras masivas de telemetría.",
      "D": "BigQuery es analítico; no da escrituras de baja latencia."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 13,
@@ -538,7 +550,8 @@
      "D": "MySQL es relacional y no escala horizontalmente a cientos de TB.",
      "E": "Redis es en memoria: caro para 100 TB al año y no pensado para consultar campos."
     }
-   }
+   },
+   "sub": "odb-eleccion-nosql"
   },
   {
    "n": 14,
@@ -577,7 +590,8 @@
      "C": "Sobrescribir el original incumple la obligación de conservarlo.",
      "D": "Borrar filas pierde datos, y una VM no es un servicio gestionado."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 15,
@@ -616,7 +630,8 @@
      "C": "DLP detecta la PII, pero no es el sitio donde se guardan y consultan esos resultados.",
      "D": "Spanner es una base transaccional; no está pensada para metadatos."
     }
-   }
+   },
+   "sub": "gov-catalogo-metadatos"
   },
   {
    "n": 16,
@@ -655,7 +670,8 @@
      "B": "Un único grupo da a los analistas permisos de ingeniero que no necesitan.",
      "C": "Dar roles usuario a usuario es difícil de mantener."
     }
-   }
+   },
+   "sub": "sec-roles-iam"
   },
   {
    "n": 17,
@@ -694,7 +710,8 @@
      "C": "Datastore es NoSQL y no se consulta con SQL estándar.",
      "D": "Spanner funciona, pero para 6 TB es mucho más caro que Cloud SQL."
     }
-   }
+   },
+   "sub": "db-eleccion-relacional"
   },
   {
    "n": 18,
@@ -733,7 +750,8 @@
      "B": "Guardar en bruto y transformar después gasta más recursos cada vez que se consultan los datos.",
      "C": "Hive no hace streaming, y CSV es menos eficiente que Avro."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 19,
@@ -778,7 +796,8 @@
      "B": "Ya se ejecuta en Dataflow; eso por sí solo no añade capacidad.",
      "D": "CoGroupByKey agrupa, añade trabajo y no acelera la escritura."
     }
-   }
+   },
+   "sub": "bt-rendimiento-escalado"
   },
   {
    "n": 20,
@@ -817,7 +836,8 @@
      "B": "Backpropagation calcula gradientes; no es regularización.",
      "C": "Dropout regulariza apagando neuronas, pero no anula los pesos de features concretas."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   },
   {
    "n": 21,
@@ -856,7 +876,8 @@
      "B": "También es razonable; el banco prefiere tablas externas sobre Cloud Storage.",
      "D": "Bigtable no admite SQL ANSI y gzip no se carga en paralelo."
     }
-   }
+   },
+   "sub": "gcs-diseno-data-lake"
   },
   {
    "n": 22,
@@ -895,7 +916,8 @@
      "C": "Funciona, pero es mucho más trabajo que usar la métrica que ya existe.",
      "D": "Funciona, pero es mucho más trabajo y centraliza en la organización lo que cada equipo quiere ver."
     }
-   }
+   },
+   "sub": "bq-slots-coste"
   },
   {
    "n": 23,
@@ -934,7 +956,8 @@
      "B": "Las redes neuronales no son siempre mejores que un SVM.",
      "C": "El AUC en producción no suele mejorar solo; suele empeorar."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 24,
@@ -973,7 +996,8 @@
      "C": "La cuota de slots on-demand no se puede ampliar así.",
      "D": "Las consultas interactivas consumen slots igual, o con más prioridad; no resuelve nada."
     }
-   }
+   },
+   "sub": "bq-slots-coste"
   },
   {
    "n": 25,
@@ -1012,7 +1036,8 @@
      "B": "Más capas hacen el entrenamiento más lento.",
      "C": "Más features hacen el entrenamiento más lento."
     }
-   }
+   },
+   "sub": "ml-features"
   },
   {
    "n": 26,
@@ -1051,7 +1076,8 @@
      "C": "Entrenar sin corregir el sesgo (solo préstamos aprobados) da un modelo sesgado.",
      "D": "Más datos del mismo tipo siguen sin incluir las solicitudes rechazadas."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 27,
@@ -1096,7 +1122,8 @@
      "B": "Pasar por BigQuery añade complejidad y coste sin necesidad.",
      "C": "Copiarlos al disco de un nodo no los pone en HDFS ni los hace visibles para Hive."
     }
-   }
+   },
+   "sub": "dp-migracion-hadoop"
   },
   {
    "n": 28,
@@ -1135,7 +1162,8 @@
      "C": "Consultar bases periódicamente no es tiempo real.",
      "D": "Un fichero compartido con Hadoop es batch y no escala con escrituras concurrentes."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 29,
@@ -1175,7 +1203,8 @@
      "A": "Si los tipos no coinciden, la carga directa en la tabla final falla.",
      "B": "Convertir a Avro no limpia los datos: los errores siguen ahí."
     }
-   }
+   },
+   "sub": "bq-carga-streaming"
   },
   {
    "n": 30,
@@ -1214,7 +1243,8 @@
      "C": "Memorystore es una caché para aplicaciones, no un motor de análisis en memoria.",
      "D": "BI Engine acelera BigQuery, no Bigtable."
     }
-   }
+   },
+   "sub": "bq-vistas-bi"
   },
   {
    "n": 31,
@@ -1253,7 +1283,8 @@
      "B": "AutoML Natural Language clasifica texto; no crea agentes conversacionales.",
      "C": "Speech-to-Text solo transcribe; faltaría entender la intención y conectar con el backend."
     }
-   }
+   },
+   "sub": "ml-apis-preentrenadas"
   },
   {
    "n": 32,
@@ -1292,7 +1323,8 @@
      "B": "BigQuery es analítico; no sirve como backend de API con 200.000 escrituras por segundo.",
      "D": "Las réplicas de lectura de Cloud SQL tienen retraso y no dan un endpoint global."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 33,
@@ -1331,7 +1363,8 @@
      "C": "Dataflow con Beam exige programar.",
      "D": "Las consultas federadas exigen SQL."
     }
-   }
+   },
+   "sub": "cal-dataprep-limpieza"
   },
   {
    "n": 34,
@@ -1370,7 +1403,8 @@
      "B": "Reducir los datos empeora el modelo sin ninguna ventaja.",
      "D": "Entrenar un modelo propio lleva más tiempo y conocimientos que unos días."
     }
-   }
+   },
+   "sub": "ml-automl-custom"
   },
   {
    "n": 35,
@@ -1409,7 +1443,8 @@
      "C": "Bigtable es NoSQL: habría que cambiar la aplicación.",
      "D": "Spanner es mucho más caro y suele requerir cambios en la aplicación."
     }
-   }
+   },
+   "sub": "db-eleccion-relacional"
   },
   {
    "n": 36,
@@ -1448,7 +1483,8 @@
      "B": "Las TPU no admiten ops personalizadas en C++.",
      "C": "Más CPUs cuestan más y aceleran menos que una GPU para multiplicar matrices."
     }
-   }
+   },
+   "sub": "ml-infra-serving"
   },
   {
    "n": 37,
@@ -1487,7 +1523,8 @@
      "B": "Dual-region es Standard: cara para datos que no se leen.",
      "C": "Multi-region es Standard: cara para datos que no se leen."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 38,
@@ -1526,7 +1563,8 @@
      "C": "Compute Engine no es un servicio gestionado para esto y no etiqueta metadatos.",
      "D": "Compute Engine no detecta PII ni es un servicio gestionado para esto."
     }
-   }
+   },
+   "sub": "gov-sensibles-acceso"
   },
   {
    "n": 39,
@@ -1565,7 +1603,8 @@
      "B": "Los endpoints regionales no controlan dónde se almacenan los mensajes.",
      "C": "Los endpoints regionales no controlan dónde se almacenan los mensajes."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 40,
@@ -1611,7 +1650,8 @@
      "C": "El tipo de fichero no es una condición del ciclo de vida.",
      "E": "El tamaño no es una condición del ciclo de vida."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 41,
@@ -1650,7 +1690,8 @@
      "B": "Ese comando no existe; los mensajes se leen desde una suscripción.",
      "C": "Ese comando no existe y no despliega funciones."
     }
-   }
+   },
+   "sub": "ops-infra-iac"
   },
   {
    "n": 42,
@@ -1689,7 +1730,8 @@
      "B": "Cloud SQL es relacional: habría que rediseñar el modelo de documentos.",
      "C": "Bigtable es clave-valor de columnas anchas, menos adecuado para documentos de jugador."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 43,
@@ -1728,7 +1770,8 @@
      "B": "Owner da muchísimos permisos de más.",
      "D": "Los grupos no tienen permisos propios, y el «máximo privilegio» no es un principio de seguridad."
     }
-   }
+   },
+   "sub": "sec-roles-iam"
   },
   {
    "n": 44,
@@ -1767,7 +1810,8 @@
      "B": "Scheduler lanza trabajos a una hora, pero no gestiona dependencias ni reintentos por paso.",
      "D": "Dataflow procesa datos; no orquesta scripts, Hadoop y BigQuery."
     }
-   }
+   },
+   "sub": "orq-composer-airflow"
   },
   {
    "n": 45,
@@ -1806,7 +1850,8 @@
      "C": "El modelo en red es antiguo y rígido.",
      "D": "El esquema en copo de nieve es un esquema en estrella normalizado: igual de rígido."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 46,
@@ -1845,7 +1890,8 @@
      "B": "Los DAG de Airflow se escriben en Python, no en SQL.",
      "D": "Cloud Workflows no ejecuta DAG de Airflow."
     }
-   }
+   },
+   "sub": "orq-composer-airflow"
   },
   {
    "n": 47,
@@ -1884,7 +1930,8 @@
      "B": "El autoescalado no decide si un nodo es sole-tenant.",
      "C": "Es falso: Dataproc sí admite nodos sole-tenant."
     }
-   }
+   },
+   "sub": "dp-config-seguridad"
   },
   {
    "n": 48,
@@ -1923,7 +1970,8 @@
      "B": "L2 combate el sobreajuste; no ayuda a un modelo que no aprende.",
      "D": "L1 combate el sobreajuste; no ayuda a un modelo que no aprende."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 49,
@@ -1962,7 +2010,8 @@
      "C": "No existe un infotype de reidentificación.",
      "D": "Contar ocurrencias no mide el riesgo de reidentificación."
     }
-   }
+   },
+   "sub": "gov-sensibles-acceso"
   },
   {
    "n": 50,
@@ -2001,7 +2050,8 @@
      "B": "Transfer Appliance es para datos en tu propio centro de datos, no en S3.",
      "C": "Dataflow no es una herramienta de transferencia de datos."
     }
-   }
+   },
+   "sub": "mig-transferencia-datos"
   },
   {
    "n": 51,
@@ -2040,7 +2090,8 @@
      "B": "Ese comando no existe.",
      "D": "Ese comando no existe."
     }
-   }
+   },
+   "sub": "dp-clusters-coste"
   },
   {
    "n": 52,
@@ -2079,7 +2130,8 @@
      "C": "Gradient descent es el optimizador, no evita el sobreajuste.",
      "D": "La ingeniería de etiquetas no es una técnica contra el sobreajuste."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   },
   {
    "n": 53,
@@ -2124,7 +2176,8 @@
      "D": "Guardar en HDFS ata los datos al clúster; se recomienda Cloud Storage.",
      "E": "El autoescalado se recomienda para ahorrar costes."
     }
-   }
+   },
+   "sub": "dp-clusters-coste"
   },
   {
    "n": 54,
@@ -2163,7 +2216,8 @@
      "B": "El aprendizaje por refuerzo es para agentes que toman decisiones.",
      "D": "La clasificación predice categorías, no cantidades."
     }
-   }
+   },
+   "sub": "ml-tipos-modelo"
   },
   {
    "n": 55,
@@ -2202,7 +2256,8 @@
      "B": "Las ventanas fijas solo evalúan al final de cada hora, no «la última hora» de forma continua.",
      "C": "Las «concurrent windows» no existen en Beam."
     }
-   }
+   },
+   "sub": "df-ventanas-tiempo"
   },
   {
    "n": 56,
@@ -2241,7 +2296,8 @@
      "B": "Data Fusion es ETL, no un catálogo.",
      "D": "Montar un catálogo propio es justo el trabajo que se quiere evitar."
     }
-   }
+   },
+   "sub": "gov-catalogo-metadatos"
   },
   {
    "n": 57,
@@ -2280,7 +2336,8 @@
      "B": "Gradient descent es el optimizador; ya se usa.",
      "C": "Backpropagation ya se usa al entrenar; no corrige el subajuste."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   }
  ]
 }

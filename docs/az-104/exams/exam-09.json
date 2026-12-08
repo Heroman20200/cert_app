@@ -48,7 +48,8 @@
      "E": "Solo se asocia a subredes."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-rutas-endpoints"
   },
   {
    "n": 2,
@@ -75,7 +76,8 @@
     ],
     "note": "No. DevTest Labs User sirve para usar máquinas en un laboratorio de DevTest Labs, no para crear aplicaciones lógicas."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 3,
@@ -158,7 +160,8 @@
     ],
     "note": "Iniciar sesión en una VM (Microsoft.Compute/virtualMachines/login/action) es una acción de datos, así que va en dataActions. El ámbito donde se puede asignar el rol se limita en assignableScopes."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 4,
@@ -233,7 +236,8 @@
     ],
     "note": "Un contenedor admite hasta 5 directivas de acceso almacenadas y ya hay 2, así que quedan 3. Ya tiene una directiva de retención por tiempo; solo se puede añadir además una retención legal (legal hold)."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 5,
@@ -272,7 +276,8 @@
      "D": "Virtual Machine Administrator Login solo permite iniciar sesión como administrador."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 6,
@@ -302,7 +307,8 @@
     ],
     "note": "Una NIC debe estar en la misma región que la VM y que su red; VM1 está en West US, así que NIC2 en West US cumple. El grupo de recursos de la NIC puede ser cualquiera."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 7,
@@ -336,7 +342,8 @@
      "C": "KQL se usa para transformaciones, pero el filtro de eventos de Windows es XPath."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   },
   {
    "n": 8,
@@ -375,7 +382,8 @@
      "C": "Las restricciones de acceso de invitados limitan qué ven los invitados en el directorio, no a quién se invita."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-invitados-b2b"
   },
   {
    "n": 9,
@@ -439,7 +447,8 @@
     ],
     "note": "Una sola NIC puede tener una IP privada y una pública, así que basta una por VM. Un NSG puede asociarse a muchas NIC o a la subred, y como las reglas son iguales basta con uno."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 10,
@@ -478,7 +487,8 @@
      "D": "El servicio de File Sync no es destino."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 11,
@@ -517,7 +527,8 @@
      "D": "Customer insights no es una hoja para esto."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 12,
@@ -588,7 +599,8 @@
     ],
     "note": "Los nodos Windows requieren Azure CNI y el clúster usa kubenet, así que hay que cambiar la configuración de red. Creo que la segunda es Authentication method: en el portal la integración con un registro de contenedor solo se habilita con una identidad administrada, y el clúster usa una entidad de servicio. AKS-managed Azure AD sirve para el acceso de usuarios, no para extraer imágenes."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aks"
   },
   {
    "n": 13,
@@ -656,7 +668,8 @@
     ],
     "note": "El paquete solo admite organizaciones conectadas, y litwareinc.com no lo es. Las asignaciones caducan a los 365 días y se pierde Group1; como está activado quitar al usuario externo a los 30 días de perder su última asignación, a los 395 días sale del inquilino."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-invitados-b2b"
   },
   {
    "n": 14,
@@ -731,7 +744,8 @@
     ],
     "note": "El nivel de lógica de negocio no es accesible desde Internet, así que se reparte con un equilibrador interno. La protección contra inyección SQL la da el firewall de aplicaciones web (WAF) de Application Gateway."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 15,
@@ -799,7 +813,8 @@
     ],
     "note": "El banco marca Sí en la primera, pero al mover un recurso a otro grupo se evalúan las directivas del destino, y RG2 prohíbe las redes virtuales, así que el movimiento falla. Asignar la directiva no afecta a los recursos que ya existen: VM1 sigue en ejecución. Cambiar el espacio de direcciones de VNET2 es una actualización de un tipo prohibido, así que se deniega."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-suscripciones-costes"
   },
   {
    "n": 16,
@@ -852,7 +867,8 @@
     ],
     "note": "Según el banco, para cambiar el espacio de direcciones de una red emparejada hay que quitar el emparejamiento, añadir 10.33.0.0/16 y volver a crearlo. Hoy Azure permite cambiarlo sin borrar el emparejamiento y luego sincronizarlo, pero esa opción no aparece."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-peering"
   },
   {
    "n": 17,
@@ -898,7 +914,8 @@
     ],
     "note": "En la suscripción hay que crear el servicio de sincronización de almacenamiento y dentro de él un grupo de sincronización. Instalar el agente y registrar el servidor se hacen en Server1, no en la suscripción."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-files-sync"
   },
   {
    "n": 18,
@@ -966,7 +983,8 @@
     ],
     "note": "Se crean RG1 y tres cuentas de almacenamiento (copy con count 3), que son cuatro recursos. Las cuentas usan la ubicación del grupo, centralus, no el valor por defecto westus. copyIndex empieza en 0, así que la primera cuenta empieza por 0."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 19,
@@ -993,7 +1011,8 @@
     ],
     "note": "Una actualización puntual instala parches del sistema operativo, pero no mueve la VM a otro host."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 20,
@@ -1020,7 +1039,8 @@
     ],
     "note": "No. La persistencia de sesión no es lo que necesita el agente de escucha; lo imprescindible es activar la IP flotante (Direct Server Return) y una sonda TCP."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 21,
@@ -1059,7 +1079,8 @@
      "D": "Reservar IP no cambia el enrutamiento."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-rutas-endpoints"
   },
   {
    "n": 22,
@@ -1086,7 +1107,8 @@
     ],
     "note": "No. El modelo de uso de un proveedor de MFA no se puede cambiar después de crearlo, tampoco con la CLI."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-mfa-dispositivos-sync"
   },
   {
    "n": 23,
@@ -1142,7 +1164,8 @@
      "E": "Cert3 y Cert4 no son PKCS#12."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 24,
@@ -1193,7 +1216,8 @@
      "C": "Set-AzDiskDiskEncryptionKey configura el disco, no habilita ADE en la VM."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-discos-cifrado"
   },
   {
    "n": 25,
@@ -1232,7 +1256,8 @@
      "C": "Create-AzVM no existe."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 26,
@@ -1300,7 +1325,8 @@
     ],
     "note": "La regla Storage_Access (prioridad 145) permite el 443 hacia Storage antes de Block_Internet. La regla que deniega el 443 a VM1 solo afecta al origen Internet; desde VM2 aplica AllowVnetInBound. NSG1 está asociado a una sola subred, así que no afecta a todas las VM de VNET1."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 27,
@@ -1327,7 +1353,8 @@
     ],
     "note": "No. New-MgUser crea usuarios miembros del inquilino, no invitados; para invitados hace falta una invitación (New-MgInvitation)."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-invitados-b2b"
   },
   {
    "n": 28,
@@ -1357,7 +1384,8 @@
     ],
     "note": "User1 creó el nuevo inquilino, así que es su administrador global y puede crear cuentas de usuario en él."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 29,
@@ -1426,7 +1454,8 @@
     ],
     "note": "RT1 envía el tráfico entre Subnet1 y Subnet2 a VM3 (10.0.3.4), que tiene el reenvío IP activado y hace de enrutador. VM3 llega a VM1 directamente. Si VM3 se apaga, el siguiente salto no existe y el tráfico entre VM2 y VM1 se pierde. Con VM3 encendida, VM1 llega a VM2 a través de ella."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-rutas-endpoints"
   },
   {
    "n": 30,
@@ -1453,7 +1482,8 @@
     ],
     "note": "Con el agente instalado y el área de trabajo recopilando el registro del sistema, se puede alertar sobre esos eventos."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   },
   {
    "n": 31,
@@ -1480,7 +1510,8 @@
     ],
     "note": "Sí. Owner en la suscripción es uno de los roles que permiten habilitar Traffic Analytics."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 32,
@@ -1547,7 +1578,8 @@
     ],
     "note": "El equilibrador Basic solo admite VM de un mismo conjunto de disponibilidad o conjunto de escalado. El Standard admite cualquier VM de la misma red virtual."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 33,
@@ -1574,7 +1606,8 @@
     ],
     "note": "No. Reader solo permite ver; para habilitar Traffic Analytics hace falta Owner, Contributor o Network Contributor."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 34,
@@ -1613,7 +1646,8 @@
      "C": "Late Input Events cuenta los eventos que llegaron tarde."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-alertas-acciones"
   },
   {
    "n": 35,
@@ -1652,7 +1686,8 @@
      "D": "El servicio de File Sync no es destino."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 36,
@@ -1691,7 +1726,8 @@
      "D": "Un espacio de nombres organiza recursos dentro del clúster; no da acceso a usuarios del inquilino."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aks"
   },
   {
    "n": 37,
@@ -1730,7 +1766,8 @@
      "D": "Private Link no es un tipo de red de AKS."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aks"
   },
   {
    "n": 38,
@@ -1797,7 +1834,8 @@
     ],
     "note": "Con la directiva de actualización Automatic, un cambio del modelo (como el tamaño) se aplica a todas las instancias a la vez. La actualización automática de la imagen del sistema va por lotes de como máximo el 20 % de las instancias, que con cuatro es una."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-disponibilidad-vmss"
   },
   {
    "n": 39,
@@ -1839,7 +1877,8 @@
      "D": "Una VM encendida no impide el borrado; el bloqueo sí."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-policy-locks-tags"
   },
   {
    "n": 40,
@@ -1881,7 +1920,8 @@
      "D": "No hace falta uno por red."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-bastion-firewall"
   },
   {
    "n": 41,
@@ -1920,7 +1960,8 @@
      "D": "Una VM no es destino."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 42,
@@ -1959,7 +2000,8 @@
      "D": "Un rol personalizado no habilita MUA."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vaults-asr"
   },
   {
    "n": 43,
@@ -2001,7 +2043,8 @@
      "D": "La cuenta de almacenamiento no bloquea el borrado."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-suscripciones-costes"
   },
   {
    "n": 44,
@@ -2068,7 +2111,8 @@
     ],
     "note": "Una regla de recopilación de datos recoge datos de máquinas con el agente de Azure Monitor, como VM1, y los envía a un área de trabajo de Log Analytics. Storage y SQL no son orígenes de una DCR, y el destino es el área de trabajo."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   },
   {
    "n": 45,
@@ -2115,7 +2159,8 @@
      "E": "User1 no se puede elegir directamente."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-usuarios-grupos"
   },
   {
    "n": 46,
@@ -2157,7 +2202,8 @@
      "D": "Las tablas no se pueden exportar con Import/Export."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 47,
@@ -2202,7 +2248,8 @@
      "D": "La rotación de claves no es un requisito para preparar ADE."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-discos-cifrado"
   },
   {
    "n": 48,
@@ -2236,7 +2283,8 @@
      "C": "Meter al usuario en un grupo no le asigna el rol, salvo grupos asignables a roles creados para ello."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 49,
@@ -2311,7 +2359,8 @@
     ],
     "note": "El límite de correo es de 100 por hora, así que se envían los 60. Los SMS están limitados a uno cada cinco minutos, que son 12 por hora."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-alertas-acciones"
   },
   {
    "n": 50,
@@ -2350,7 +2399,8 @@
      "D": "El equilibrio de carga no decide el POP de entrada."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-red-firewall"
   },
   {
    "n": 51,
@@ -2389,7 +2439,8 @@
      "C": "Storage Explorer no lista los discos no conectados."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 52,
@@ -2432,7 +2483,8 @@
      "D": "VM3 no está en una red emparejada con VNet1."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-bastion-firewall"
   },
   {
    "n": 53,
@@ -2471,7 +2523,8 @@
      "D": "Ser Owner de un grupo de administración nuevo no da permisos sobre el grupo raíz."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 54,
@@ -2513,7 +2566,8 @@
      "D": "El despliegue a nivel de inquilino no es el ámbito de esta plantilla."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 55,
@@ -2584,7 +2638,8 @@
     ],
     "note": "El coste de red depende de la preferencia de enrutamiento: con Internet routing el tráfico sale antes de la red de Microsoft y sale más barato que Microsoft network routing. Tras crear la cuenta se puede cambiar el tipo de cifrado (de claves de Microsoft a claves del cliente); el cifrado de infraestructura y el tipo premium solo se eligen al crearla."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-red-firewall"
   },
   {
    "n": 56,
@@ -2651,7 +2706,8 @@
     ],
     "note": "Un almacén de Azure Backup protege discos administrados; las VM completas van a un almacén de Recovery Services. App Service y Azure SQL Database tienen sus propias copias y no usan estos almacenes."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vaults-asr"
   },
   {
    "n": 57,
@@ -2690,7 +2746,8 @@
      "C": "La plantilla OVA del servidor de configuración se despliega después de preparar Azure."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vaults-asr"
   },
   {
    "n": 58,
@@ -2729,7 +2786,8 @@
      "D": "SQL Database no es destino."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 59,
@@ -2796,7 +2854,8 @@
     ],
     "note": "La primera copia es el 1 de enero a las 2:00. El 8 se conservan las cinco diarias (4 a 8) más la mensual del día 2: 6. El 15 están las diarias del 11 al 15, la semanal del domingo 4 (la del 11 ya cuenta como diaria), la mensual del 2 y la anual del 9 de enero: 8."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vm"
   },
   {
    "n": 60,
@@ -2857,7 +2916,8 @@
     ],
     "note": "VNET1 está emparejada con VNET2 y con VNET3. VNET2 solo lo está con VNET1, y el emparejamiento no es transitivo, así que no llega a VNET3."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-peering"
   }
  ]
 }

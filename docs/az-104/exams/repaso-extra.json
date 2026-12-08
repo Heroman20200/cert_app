@@ -1,0 +1,206 @@
+{
+ "id": 99,
+ "title": "Preguntas nuevas",
+ "questions": [
+  {
+   "n": 1,
+   "text": "You plan to configure customer-managed keys for an Azure Storage account by using a key stored in Azure Key Vault. Which Key Vault settings are required?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Soft delete and purge protection enabled."
+    },
+    {
+     "key": "B",
+     "text": "A Premium SKU and a private endpoint."
+    },
+    {
+     "key": "C",
+     "text": "Key rotation every 30 days."
+    },
+    {
+     "key": "D",
+     "text": "Public network access disabled and RBAC authorization."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Almacenamiento",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Para usar claves administradas por el cliente en una cuenta de almacenamiento, el almacén de claves tiene que tener activadas la eliminación temporal y la protección de purga, para que la clave no se pueda perder.",
+    "why": {
+     "B": "Funciona con el SKU Standard y sin punto de conexión privado.",
+     "C": "La rotación es recomendable, pero no es obligatoria.",
+     "D": "Son buenas prácticas, pero no son requisitos para usar la clave."
+    }
+   },
+   "sub": "az-st-cifrado"
+  },
+  {
+   "n": 2,
+   "text": "A compliance rule requires data in a new storage account to be encrypted twice: at the service level and at the infrastructure level. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create an encryption scope on each container."
+    },
+    {
+     "key": "B",
+     "text": "Enable infrastructure encryption on an existing account from the Encryption blade at any time."
+    },
+    {
+     "key": "C",
+     "text": "Enable Azure Disk Encryption."
+    },
+    {
+     "key": "D",
+     "text": "Enable infrastructure encryption when you create the storage account."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Almacenamiento",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "El cifrado de infraestructura (doble cifrado) solo se puede activar al crear la cuenta de almacenamiento; después no se puede cambiar.",
+    "why": {
+     "A": "Un ámbito de cifrado elige la clave, pero el doble cifrado es otra opción.",
+     "B": "En una cuenta que ya existe no se puede activar.",
+     "C": "Azure Disk Encryption cifra discos de máquinas virtuales, no cuentas de almacenamiento."
+    }
+   },
+   "sub": "az-st-cifrado"
+  },
+  {
+   "n": 3,
+   "text": "A storage account hosts containers for two customers. Each customer's blobs must be encrypted with a different key, and every blob in a container must use that container's key. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Two storage accounts with Microsoft-managed keys."
+    },
+    {
+     "key": "B",
+     "text": "An encryption scope per customer, set as the default scope of the container with 'use this scope for all blobs' enforced."
+    },
+    {
+     "key": "C",
+     "text": "A different SAS token per customer."
+    },
+    {
+     "key": "D",
+     "text": "A stored access policy per container."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Almacenamiento",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Los ámbitos de cifrado permiten usar claves distintas dentro de una misma cuenta. Como ámbito predeterminado del contenedor, y obligando a usarlo, todos sus blobs quedan cifrados con esa clave.",
+    "why": {
+     "A": "Con claves administradas por Microsoft no eliges una clave por cliente, y dos cuentas no hacen falta.",
+     "C": "Un token SAS da acceso; no cambia la clave de cifrado.",
+     "D": "Una directiva de acceso controla permisos de SAS, no el cifrado."
+    }
+   },
+   "sub": "az-st-cifrado"
+  },
+  {
+   "n": 4,
+   "text": "A virtual machine has one network security group on its subnet and another on its network interface. You need to see the combined rules that actually apply to the VM's traffic. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The activity log of the subscription."
+    },
+    {
+     "key": "B",
+     "text": "Azure Advisor."
+    },
+    {
+     "key": "C",
+     "text": "Effective security rules for the network interface."
+    },
+    {
+     "key": "D",
+     "text": "The route table of the subnet."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Redes",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Las reglas de seguridad efectivas de la interfaz de red muestran juntas las reglas de los dos NSG (subred e interfaz) que se aplican de verdad.",
+    "why": {
+     "A": "El registro de actividad muestra cambios en los recursos, no las reglas en vigor.",
+     "B": "Advisor da recomendaciones generales.",
+     "D": "La tabla de rutas dice adónde va el tráfico, no si se permite."
+    }
+   },
+   "sub": "az-net-diagnostico"
+  },
+  {
+   "n": 5,
+   "text": "You need to run a PowerShell script once on an Azure virtual machine to collect diagnostics. You have no RDP or network access to the VM. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Run Command from the Azure portal or CLI."
+    },
+    {
+     "key": "B",
+     "text": "Redeploy the virtual machine."
+    },
+    {
+     "key": "C",
+     "text": "Azure Bastion."
+    },
+    {
+     "key": "D",
+     "text": "A boot diagnostics screenshot."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Proceso",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Run Command ejecuta un script dentro de la VM a través del agente de Azure, sin necesidad de conectarse por red a la máquina.",
+    "why": {
+     "B": "Volver a implementar mueve la VM a otro host; no ejecuta scripts.",
+     "C": "Bastion te da RDP desde el navegador, pero sigue siendo una conexión interactiva a la VM.",
+     "D": "La captura del arranque solo enseña la pantalla, no ejecuta nada."
+    }
+   },
+   "sub": "az-vm-extensiones-config"
+  }
+ ]
+}

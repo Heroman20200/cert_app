@@ -39,7 +39,8 @@
      "C": "LIMIT no reduce los bytes escaneados en una tabla sin clustering; se cobra lo leído.",
      "D": "Una vista normal no reduce lo escaneado si la tabla de debajo no está particionada."
     }
-   }
+   },
+   "sub": "bq-particion-clustering"
   },
   {
    "n": 2,
@@ -78,7 +79,8 @@
      "B": "Las tablas externas son más lentas y no reducen el coste de agregar.",
      "D": "La caché se invalida en cuanto la tabla recibe filas nuevas, así que casi nunca se usaría."
     }
-   }
+   },
+   "sub": "bq-vistas-bi"
   },
   {
    "n": 3,
@@ -117,7 +119,8 @@
      "C": "Copiar los datos duplica el almacenamiento y queda desfasado.",
      "D": "Una política de filas sola no oculta columnas y exige dar acceso a la tabla de origen."
     }
-   }
+   },
+   "sub": "bq-acceso"
   },
   {
    "n": 4,
@@ -156,7 +159,8 @@
      "B": "Con 0 slots base y sin autoescalado las consultas no tendrían capacidad.",
      "C": "Dimensionar para el pico deja slots pagados sin usar el resto del mes; además flat-rate es el modelo antiguo."
     }
-   }
+   },
+   "sub": "bq-slots-coste"
   },
   {
    "n": 5,
@@ -195,7 +199,8 @@
      "C": "Un pipeline de streaming añade coste y complejidad para ficheros diarios.",
      "D": "Las tablas externas sobre CSV son lentas y no cargan los datos en BigQuery."
     }
-   }
+   },
+   "sub": "bq-carga-streaming"
   },
   {
    "n": 6,
@@ -234,7 +239,8 @@
      "B": "No hace falta soporte: el time travel lo hace el propio usuario.",
      "D": "Reprocesar todo es lento y caro cuando existe el time travel."
     }
-   }
+   },
+   "sub": "bq-dr-time-travel"
   },
   {
    "n": 7,
@@ -273,7 +279,8 @@
      "C": "El clustering no obliga a filtrar.",
      "D": "Un límite de bytes facturados frena consultas grandes en general, no exige el filtro de partición, y puede bloquear consultas legítimas."
     }
-   }
+   },
+   "sub": "bq-particion-clustering"
   },
   {
    "n": 8,
@@ -312,7 +319,8 @@
      "B": "Spark obliga a gestionar un clúster y a programar.",
      "C": "Dataflow procesa datos; no es una herramienta para entrenar modelos con SQL."
     }
-   }
+   },
+   "sub": "bq-bqml"
   },
   {
    "n": 9,
@@ -351,7 +359,8 @@
      "C": "Las sesiones dependen de la actividad del usuario, no de intervalos fijos.",
      "D": "Una ventana global con trigger acumula todo el histórico, no intervalos separados."
     }
-   }
+   },
+   "sub": "df-ventanas-tiempo"
   },
   {
    "n": 10,
@@ -390,7 +399,8 @@
      "B": "Más workers no cambian qué datos se consideran tardíos.",
      "D": "Una ventana global no agrupa por intervalos."
     }
-   }
+   },
+   "sub": "df-ventanas-tiempo"
   },
   {
    "n": 11,
@@ -429,7 +439,8 @@
      "C": "Una suscripción nueva no recibe los mensajes pendientes de la antigua.",
      "D": "Dos trabajos en paralelo duplican el procesamiento y borrar la suscripción pierde mensajes."
     }
-   }
+   },
+   "sub": "df-actualizar-operar"
   },
   {
    "n": 12,
@@ -468,7 +479,8 @@
      "B": "Cambiar el tipo de máquina no da el descuento de FlexRS.",
      "C": "El autoescalado vertical ajusta memoria, no está pensado para abaratar trabajos que pueden esperar."
     }
-   }
+   },
+   "sub": "df-rendimiento-escalado"
   },
   {
    "n": 13,
@@ -507,7 +519,8 @@
      "C": "CoGroupByKey hace un shuffle completo, innecesario para una tabla pequeña.",
      "D": "Abrir una conexión por elemento es muy lento."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 14,
@@ -546,7 +559,8 @@
      "C": "No existe un flag global para ignorar errores, y se perderían los datos.",
      "D": "Revisar a mano no escala."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 15,
@@ -585,7 +599,8 @@
      "B": "Cambiar de región no arregla una clave desequilibrada.",
      "D": "El disco no es la causa de que pocas claves concentren el trabajo."
     }
-   }
+   },
+   "sub": "df-rendimiento-escalado"
   },
   {
    "n": 16,
@@ -624,7 +639,8 @@
      "B": "Las cargas muy frecuentes chocan con los límites de trabajos de carga.",
      "C": "Una tabla externa no carga los datos ni da exactly-once."
     }
-   }
+   },
+   "sub": "df-arquitectura-io"
   },
   {
    "n": 17,
@@ -663,7 +679,8 @@
      "C": "Quitar la validación impide medir el problema.",
      "D": "Menos datos empeoran el sobreajuste."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   },
   {
    "n": 18,
@@ -702,7 +719,8 @@
      "B": "MSE es para regresión.",
      "D": "R² es para regresión."
     }
-   }
+   },
+   "sub": "ml-metricas-evaluacion"
   },
   {
    "n": 19,
@@ -741,7 +759,8 @@
      "C": "Un modelo desde cero exige experiencia y más tiempo.",
      "D": "La regresión lineal no clasifica imágenes."
     }
-   }
+   },
+   "sub": "ml-automl-custom"
   },
   {
    "n": 20,
@@ -780,7 +799,8 @@
      "B": "Quitar la normalización puede empeorar el modelo y no ataca la causa.",
      "C": "Reentrenar no arregla que se envíen datos sin preprocesar."
     }
-   }
+   },
+   "sub": "ml-features"
   },
   {
    "n": 21,
@@ -819,7 +839,8 @@
      "C": "La factorización de matrices es para recomendaciones.",
      "D": "La regresión logística clasifica; no predice series temporales."
     }
-   }
+   },
+   "sub": "ml-bqml"
   },
   {
    "n": 22,
@@ -858,7 +879,8 @@
      "B": "Una máquina más grande no corrige el drift.",
      "D": "Sin registro de peticiones no se puede detectar el drift."
     }
-   }
+   },
+   "sub": "ml-infra-serving"
   },
   {
    "n": 23,
@@ -897,7 +919,8 @@
      "C": "La tasa de aprendizaje no es regularización.",
      "D": "Más capas aumentan la complejidad y el riesgo de sobreajuste."
     }
-   }
+   },
+   "sub": "ml-sobreajuste-regularizacion"
   },
   {
    "n": 24,
@@ -936,7 +959,8 @@
      "B": "El análisis de entidades extrae nombres; no responde preguntas.",
      "C": "K-means agrupa documentos; no conversa ni responde."
     }
-   }
+   },
+   "sub": "ml-apis-preentrenadas"
   },
   {
    "n": 25,
@@ -975,7 +999,8 @@
      "B": "Editor da muchísimos más permisos de los necesarios.",
      "D": "Las claves descargadas pueden filtrarse; mejor no usarlas."
     }
-   }
+   },
+   "sub": "sec-cuentas-servicio"
   },
   {
    "n": 26,
@@ -1014,7 +1039,8 @@
      "C": "Cifrar en la aplicación impide consultar los datos con normalidad.",
      "D": "BigQuery no admite CSEK; CSEK es de Cloud Storage y Compute Engine."
     }
-   }
+   },
+   "sub": "sec-cifrado-claves"
   },
   {
    "n": 27,
@@ -1053,7 +1079,8 @@
      "B": "Las políticas IAM no impiden copiar a otro proyecto donde el usuario tenga permisos.",
      "C": "Restringir ubicaciones no evita copiar a otro proyecto."
     }
-   }
+   },
+   "sub": "sec-red-perimetro"
   },
   {
    "n": 28,
@@ -1092,7 +1119,8 @@
      "C": "Las políticas de filas filtran filas, no columnas.",
      "D": "Borrar la columna la pierde también para RR. HH."
     }
-   }
+   },
+   "sub": "sec-roles-iam"
   },
   {
    "n": 29,
@@ -1131,7 +1159,8 @@
      "B": "System Event registra acciones del sistema, no de usuarios.",
      "D": "VPC Flow Logs registra tráfico de red, no accesos a tablas."
     }
-   }
+   },
+   "sub": "sec-auditoria-cumplimiento"
   },
   {
    "n": 30,
@@ -1170,7 +1199,8 @@
      "C": "Sin la columna no se puede unir.",
      "D": "Los analistas verían los emails reales."
     }
-   }
+   },
+   "sub": "sec-cifrado-claves"
   },
   {
    "n": 31,
@@ -1209,7 +1239,8 @@
      "C": "Borrar claves después es reactivo; la clave ya existió.",
      "D": "VPC Service Controls no controla la creación de claves."
     }
-   }
+   },
+   "sub": "sec-cuentas-servicio"
   },
   {
    "n": 32,
@@ -1248,7 +1279,8 @@
      "B": "Igual que en el código: queda en texto plano.",
      "C": "Cualquiera podría leer el secreto."
     }
-   }
+   },
+   "sub": "sec-auditoria-cumplimiento"
   },
   {
    "n": 33,
@@ -1287,7 +1319,8 @@
      "C": "Archive cobra por leer y los primeros 30 días se leen a menudo.",
      "D": "Copiar a mano es trabajo y propenso a errores."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 34,
@@ -1326,7 +1359,8 @@
      "B": "Las versiones aumentan el almacenamiento.",
      "D": "Requester Pays cambia quién paga, no reduce el coste."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 35,
@@ -1365,7 +1399,8 @@
      "C": "Un administrador podría volver a dar permisos.",
      "D": "El ciclo de vida borra; no protege."
     }
-   }
+   },
+   "sub": "gcs-clases-ciclo-vida"
   },
   {
    "n": 36,
@@ -1404,7 +1439,8 @@
      "B": "Las URL firmadas son para acceso temporal, no para equipos.",
      "C": "Evitar el acceso público no define quién del equipo tiene acceso."
     }
-   }
+   },
+   "sub": "gcs-acceso-seguridad"
   },
   {
    "n": 37,
@@ -1443,7 +1479,8 @@
      "C": "Una copia nocturna da un RPO de hasta un día.",
      "D": "La replicación por defecto no garantiza 15 minutos."
     }
-   }
+   },
+   "sub": "gcs-ubicacion-disponibilidad"
   },
   {
    "n": 38,
@@ -1482,7 +1519,8 @@
      "B": "IAM necesita una identidad de Google.",
      "D": "Dar una clave de cuenta de servicio es un gran riesgo."
     }
-   }
+   },
+   "sub": "gcs-acceso-seguridad"
   },
   {
    "n": 39,
@@ -1521,7 +1559,8 @@
      "C": "Transfer Appliance es para datos en tu centro de datos, no en otra nube.",
      "D": "El Data Transfer Service de BigQuery carga en BigQuery, no copia ficheros."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 40,
@@ -1560,7 +1599,8 @@
      "B": "Un clúster sondeando es caro y no es inmediato.",
      "C": "Las versiones no avisan de nada."
     }
-   }
+   },
+   "sub": "gcs-diseno-data-lake"
   },
   {
    "n": 41,
@@ -1599,7 +1639,8 @@
      "C": "Un entero secuencial también crea un hotspot.",
      "D": "Solo la región agrupa demasiado y no identifica la lectura."
     }
-   }
+   },
+   "sub": "bt-diseno-clave"
   },
   {
    "n": 42,
@@ -1638,7 +1679,8 @@
      "C": "Las familias no deciden en qué nodo se escribe.",
      "D": "HDD es más lento."
     }
-   }
+   },
+   "sub": "bt-diseno-clave"
   },
   {
    "n": 43,
@@ -1677,7 +1719,8 @@
      "B": "Más nodos ayudan, pero no aíslan la carga.",
      "D": "Exportar cada hora añade trabajo y deja los datos desfasados."
     }
-   }
+   },
+   "sub": "bt-replicacion-perfiles"
   },
   {
    "n": 44,
@@ -1716,7 +1759,8 @@
      "B": "Un borrado programado a mano es frágil.",
      "C": "Bigtable no tiene un TTL por fila gestionado por la aplicación; lo hace el garbage collection."
     }
-   }
+   },
+   "sub": "bt-esquema-gc"
   },
   {
    "n": 45,
@@ -1755,7 +1799,8 @@
      "C": "Para analítica SQL ad hoc encaja BigQuery.",
      "D": "Para documentos con sincronización offline encaja Firestore."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 46,
@@ -1794,7 +1839,8 @@
      "C": "Spanner es relacional y obligaría a reescribir.",
      "D": "Firestore es de documentos y obligaría a reescribir."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 47,
@@ -1833,7 +1879,8 @@
      "B": "Una fila tiene una sola clave.",
      "D": "Bigtable no tiene índices secundarios."
     }
-   }
+   },
+   "sub": "bt-esquema-gc"
   },
   {
    "n": 48,
@@ -1872,7 +1919,8 @@
      "B": "Menos nodos empeoran el rendimiento.",
      "C": "Más familias no arreglan una prueba mal planteada."
     }
-   }
+   },
+   "sub": "bt-rendimiento-escalado"
   },
   {
    "n": 49,
@@ -1911,7 +1959,8 @@
      "B": "Publicar tres veces acopla al productor y triplica el trabajo.",
      "D": "Los consumidores no leen del topic, sino de una suscripción."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 50,
@@ -1950,7 +1999,8 @@
      "C": "Un plazo mayor no evita los fallos repetidos.",
      "D": "Exactly-once evita duplicados, no aparta mensajes que fallan."
     }
-   }
+   },
+   "sub": "ps-entrega-orden-duplicados"
   },
   {
    "n": 51,
@@ -1989,7 +2039,8 @@
      "B": "Un topic nuevo no tiene los mensajes anteriores.",
      "C": "El orden no permite reprocesar."
     }
-   }
+   },
+   "sub": "ps-retencion-replay"
   },
   {
    "n": 52,
@@ -2028,7 +2079,8 @@
      "C": "Exactly-once evita duplicados, no garantiza el orden.",
      "D": "El dead-letter aparta fallos; no ordena."
     }
-   }
+   },
+   "sub": "ps-entrega-orden-duplicados"
   },
   {
    "n": 53,
@@ -2067,7 +2119,8 @@
      "B": "Push no evita duplicados.",
      "D": "Más retención no evita duplicados."
     }
-   }
+   },
+   "sub": "ps-entrega-orden-duplicados"
   },
   {
    "n": 54,
@@ -2106,7 +2159,8 @@
      "C": "Los esquemas se asocian al topic, no a las suscripciones.",
      "D": "Borrar después no evita que entren."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 55,
@@ -2145,7 +2199,8 @@
      "B": "Una función por mensaje escala peor y hay que mantenerla.",
      "C": "Una VM propia hay que gestionarla."
     }
-   }
+   },
+   "sub": "ps-suscripciones"
   },
   {
    "n": 56,
@@ -2184,7 +2239,8 @@
      "C": "El dead-letter guarda fallos, no el histórico.",
      "D": "El tipo de entrega no da acceso al histórico."
     }
-   }
+   },
+   "sub": "ps-retencion-replay"
   },
   {
    "n": 57,
@@ -2223,7 +2279,8 @@
      "B": "Un clúster permanente sigue cobrando cuando está parado.",
      "D": "Gestionar VMs propias es más trabajo."
     }
-   }
+   },
+   "sub": "dp-migracion-hadoop"
   },
   {
    "n": 58,
@@ -2262,7 +2319,8 @@
      "C": "Los SSD son más caros.",
      "D": "Más workers primarios cuestan más."
     }
-   }
+   },
+   "sub": "dp-clusters-coste"
   },
   {
    "n": 59,
@@ -2301,7 +2359,8 @@
      "B": "Con autoescalado sigue habiendo un clúster que gestionar.",
      "C": "Montar Spark en VMs es aún más trabajo."
     }
-   }
+   },
+   "sub": "dp-spark"
   },
   {
    "n": 60,
@@ -2340,7 +2399,8 @@
      "C": "Una función no instala nada en los nodos.",
      "D": "El tamaño de la máquina no instala librerías."
     }
-   }
+   },
+   "sub": "dp-config-seguridad"
   },
   {
    "n": 61,
@@ -2379,7 +2439,8 @@
      "B": "Quitar el autoescalado no es la solución recomendada.",
      "D": "Los masters no guardan datos de shuffle."
     }
-   }
+   },
+   "sub": "dp-spark"
   },
   {
    "n": 62,
@@ -2418,7 +2479,8 @@
      "C": "El autoescalado afecta a los workers, no al master.",
      "D": "Una VM Spot puede desaparecer en cualquier momento."
     }
-   }
+   },
+   "sub": "dp-clusters-coste"
   },
   {
    "n": 63,
@@ -2457,7 +2519,8 @@
      "B": "Una base local también se borra con el clúster.",
      "C": "Guardar definiciones en ficheros no es un metastore."
     }
-   }
+   },
+   "sub": "dp-migracion-hadoop"
   },
   {
    "n": 64,
@@ -2496,7 +2559,8 @@
      "C": "JDBC es lento para grandes volúmenes.",
      "D": "Copiar a HDFS duplica los datos."
     }
-   }
+   },
+   "sub": "dp-spark"
   },
   {
    "n": 65,
@@ -2535,7 +2599,8 @@
      "B": "Bigtable no es relacional y su replicación es eventual.",
      "D": "Firestore no es relacional."
     }
-   }
+   },
+   "sub": "db-spanner-global"
   },
   {
    "n": 66,
@@ -2574,7 +2639,8 @@
      "C": "Un índice no reparte las escrituras de la tabla.",
      "D": "Más nodos no ayudan si todo va al mismo rango de claves."
     }
-   }
+   },
+   "sub": "db-spanner-esquema"
   },
   {
    "n": 67,
@@ -2613,7 +2679,8 @@
      "B": "Dos tablas sueltas pueden quedar en servidores distintos.",
      "C": "Una fila por pedido no encaja con un número variable de líneas."
     }
-   }
+   },
+   "sub": "db-spanner-esquema"
   },
   {
    "n": 68,
@@ -2652,7 +2719,8 @@
      "C": "Las copias de seguridad no dan continuidad.",
      "D": "Una réplica en otra región exige promoverla a mano."
     }
-   }
+   },
+   "sub": "db-ha-replicas-backup"
   },
   {
    "n": 69,
@@ -2691,7 +2759,8 @@
      "B": "La instancia de reserva de HA no acepta consultas.",
      "D": "La instancia de reserva no se puede consultar."
     }
-   }
+   },
+   "sub": "db-ha-replicas-backup"
   },
   {
    "n": 70,
@@ -2730,7 +2799,8 @@
      "C": "Una contraseña sola sobre IP pública no es lo recomendado.",
      "D": "Una VPN por aplicación es mucha gestión."
     }
-   }
+   },
+   "sub": "db-conexion-seguridad"
   },
   {
    "n": 71,
@@ -2769,7 +2839,8 @@
      "B": "Bigtable no es relacional.",
      "C": "BigQuery es analítico, no transaccional."
     }
-   }
+   },
+   "sub": "db-eleccion-relacional"
   },
   {
    "n": 72,
@@ -2808,7 +2879,8 @@
      "C": "Bigtable no es relacional ni PostgreSQL.",
      "D": "Firestore no es relacional."
     }
-   }
+   },
+   "sub": "db-eleccion-relacional"
   },
   {
    "n": 73,
@@ -2847,7 +2919,8 @@
      "C": "Cloud SQL es relacional y no sincroniza con móviles.",
      "D": "Memorystore es una caché en memoria, no una base de documentos duradera."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 74,
@@ -2886,7 +2959,8 @@
      "B": "Cloud Storage no es una caché de baja latencia.",
      "D": "Bigtable no es una caché y tendría que mantenerse sincronizado."
     }
-   }
+   },
+   "sub": "odb-memorystore"
   },
   {
    "n": 75,
@@ -2925,7 +2999,8 @@
      "C": "Los índices de un campo ya existen y no bastan para esta consulta.",
      "D": "Partir la consulta complica el código y es menos eficiente."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 76,
@@ -2964,7 +3039,8 @@
      "B": "Una VM propia no es gestionada y es un punto único de fallo.",
      "C": "Firestore no es un almacén en memoria."
     }
-   }
+   },
+   "sub": "odb-memorystore"
   },
   {
    "n": 77,
@@ -3003,7 +3079,8 @@
      "C": "Ninguno hace joins SQL.",
      "D": "La sincronización offline es de Firestore."
     }
-   }
+   },
+   "sub": "odb-eleccion-nosql"
   },
   {
    "n": 78,
@@ -3042,7 +3119,8 @@
      "B": "Kafka y Debezium hay que montarlos y gestionarlos.",
      "D": "Las consultas federadas cargan la base origen y no replican."
     }
-   }
+   },
+   "sub": "odb-eleccion-nosql"
   },
   {
    "n": 79,
@@ -3081,7 +3159,8 @@
      "C": "BigQuery es analítico.",
      "D": "Bigtable es clave-valor de columnas anchas, no de documentos."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 80,
@@ -3120,7 +3199,8 @@
      "B": "Un índice acelera consultas; no es una fila.",
      "C": "Un namespace separa grupos de datos, como un esquema."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 81,
@@ -3159,7 +3239,8 @@
      "B": "Los logs no son un catálogo para buscar datos.",
      "D": "Una tabla propia hay que construirla y mantenerla."
     }
-   }
+   },
+   "sub": "gov-catalogo-metadatos"
   },
   {
    "n": 82,
@@ -3198,7 +3279,8 @@
      "C": "Un único proyecto centraliza todo y no da propiedad a los dominios.",
      "D": "Copiar datos duplica coste y pierde el control del dominio."
     }
-   }
+   },
+   "sub": "gov-dataplex-mesh"
   },
   {
    "n": 83,
@@ -3237,7 +3319,8 @@
      "B": "Copiar duplica datos y hay que mantenerlo.",
      "C": "Funciona, pero da más trabajo de gestión que Analytics Hub."
     }
-   }
+   },
+   "sub": "gov-compartir-datos"
   },
   {
    "n": 84,
@@ -3276,7 +3359,8 @@
      "C": "Los flow logs registran tráfico de red.",
      "D": "Un snapshot es una copia; no muestra el origen."
     }
-   }
+   },
+   "sub": "gov-linaje"
   },
   {
    "n": 85,
@@ -3315,7 +3399,8 @@
      "B": "INFORMATION_SCHEMA da el esquema, no detecta datos sensibles.",
      "D": "Las alertas de logs no clasifican datos."
     }
-   }
+   },
+   "sub": "gov-sensibles-acceso"
   },
   {
    "n": 86,
@@ -3354,7 +3439,8 @@
      "C": "Datasets por región duplican datos.",
      "D": "DLP enmascara valores; no filtra filas por usuario."
     }
-   }
+   },
+   "sub": "gov-sensibles-acceso"
   },
   {
    "n": 87,
@@ -3393,7 +3479,8 @@
      "B": "Tablas separadas duplican datos.",
      "C": "Las políticas de filas no enmascaran columnas."
     }
-   }
+   },
+   "sub": "gov-sensibles-acceso"
   },
   {
    "n": 88,
@@ -3432,7 +3519,8 @@
      "C": "Las etiquetas del proyecto no describen cada tabla.",
      "D": "Los comentarios en SQL no se pueden buscar ni gobernar."
     }
-   }
+   },
+   "sub": "gov-catalogo-metadatos"
   },
   {
    "n": 89,
@@ -3471,7 +3559,8 @@
      "C": "Spark exige programar.",
      "D": "Los scripts exigen programar."
     }
-   }
+   },
+   "sub": "cal-dataprep-limpieza"
   },
   {
    "n": 90,
@@ -3510,7 +3599,8 @@
      "B": "Las uptime checks miden si un servicio responde, no la calidad de los datos.",
      "D": "Un snapshot es una copia; no valida nada."
     }
-   }
+   },
+   "sub": "cal-validacion"
   },
   {
    "n": 91,
@@ -3549,7 +3639,8 @@
      "C": "Las reservas son capacidad de cómputo.",
      "D": "Las policy tags controlan acceso, no calidad."
     }
-   }
+   },
+   "sub": "cal-validacion"
   },
   {
    "n": 92,
@@ -3588,7 +3679,8 @@
      "B": "Depender de otros no da una visión objetiva.",
      "C": "Arreglar después es más caro."
     }
-   }
+   },
+   "sub": "cal-validacion"
   },
   {
    "n": 93,
@@ -3627,7 +3719,8 @@
      "C": "Borrar filas pierde datos válidos.",
      "D": "Guardarlas como texto impide trabajar con fechas."
     }
-   }
+   },
+   "sub": "cal-dataprep-limpieza"
   },
   {
    "n": 94,
@@ -3666,7 +3759,8 @@
      "B": "Tirarlos en silencio impide revisarlos.",
      "D": "Arreglar a mano no escala."
     }
-   }
+   },
+   "sub": "cal-validacion"
   },
   {
    "n": 95,
@@ -3705,7 +3799,8 @@
      "C": "Recargar no evita que vuelvan a llegar duplicados.",
      "D": "El clustering no elimina duplicados."
     }
-   }
+   },
+   "sub": "cal-validacion"
   },
   {
    "n": 96,
@@ -3744,7 +3839,8 @@
      "B": "La seguridad por columnas no limpia el texto de dentro.",
      "C": "Revisar a mano no escala."
     }
-   }
+   },
+   "sub": "cal-dataprep-limpieza"
   },
   {
    "n": 97,
@@ -3783,7 +3879,8 @@
      "C": "Un cron en una VM no es gestionado ni maneja dependencias.",
      "D": "Encadenar funciones es frágil y difícil de seguir."
     }
-   }
+   },
+   "sub": "orq-composer-airflow"
   },
   {
    "n": 98,
@@ -3822,7 +3919,8 @@
      "B": "Una vez al día no procesa al momento.",
      "D": "Lanzarlo a mano no escala."
     }
-   }
+   },
+   "sub": "orq-composer-operar"
   },
   {
    "n": 99,
@@ -3861,7 +3959,8 @@
      "C": "Data Fusion es ETL visual, no SQL como código.",
      "D": "Dataproc es para Spark y Hadoop."
     }
-   }
+   },
+   "sub": "orq-dataform-sql"
   },
   {
    "n": 100,
@@ -3900,7 +3999,8 @@
      "B": "Dataform usa SQL como código.",
      "C": "Los procedimientos almacenados exigen escribir SQL."
     }
-   }
+   },
+   "sub": "orq-data-fusion"
   },
   {
    "n": 101,
@@ -3939,7 +4039,8 @@
      "C": "Dataproc no es un orquestador.",
      "D": "Gestionar Airflow en una VM es mucho trabajo."
     }
-   }
+   },
+   "sub": "orq-workflows-eventos"
   },
   {
    "n": 102,
@@ -3978,7 +4079,8 @@
      "B": "El servidor web no ejecuta tareas.",
      "D": "El triggerer no ejecuta las tareas que fallan."
     }
-   }
+   },
+   "sub": "orq-composer-operar"
   },
   {
    "n": 103,
@@ -4017,7 +4119,8 @@
      "C": "Streaming no hace falta para un proceso nocturno.",
      "D": "Una VM con cron no es gestionada."
     }
-   }
+   },
+   "sub": "orq-dataform-sql"
   },
   {
    "n": 104,
@@ -4056,7 +4159,8 @@
      "B": "Enviarlos por email no es automático.",
      "C": "Los DAGs no necesitan contenedores; se despliegan copiándolos al bucket."
     }
-   }
+   },
+   "sub": "orq-composer-operar"
   },
   {
    "n": 105,
@@ -4095,7 +4199,8 @@
      "B": "El servicio sigue limitado por esos 100 Mbps.",
      "D": "Una VPN no aumenta el ancho de banda."
     }
-   }
+   },
+   "sub": "mig-transferencia-datos"
   },
   {
    "n": 106,
@@ -4134,7 +4239,8 @@
      "C": "El Data Transfer Service de BigQuery carga en BigQuery, no copia ficheros.",
      "D": "No es una opción gestionada ni segura."
     }
-   }
+   },
+   "sub": "mig-transferencia-datos"
   },
   {
    "n": 107,
@@ -4173,7 +4279,8 @@
      "C": "Dataflow procesa datos; no traduce SQL.",
      "D": "Data Fusion es ETL; no traduce SQL."
     }
-   }
+   },
+   "sub": "mig-datawarehouse-hadoop"
   },
   {
    "n": 108,
@@ -4212,7 +4319,8 @@
      "B": "Un programa propio hay que mantenerlo.",
      "C": "Datastream hace CDC de bases operacionales (MySQL, PostgreSQL, Oracle), no de almacenes como Redshift o Teradata."
     }
-   }
+   },
+   "sub": "mig-datawarehouse-hadoop"
   },
   {
    "n": 109,
@@ -4251,7 +4359,8 @@
      "B": "Copiar ficheros de datos no sirve para Cloud SQL.",
      "D": "Storage Transfer Service copia ficheros, no bases de datos."
     }
-   }
+   },
+   "sub": "mig-bases-datos-cdc"
   },
   {
    "n": 110,
@@ -4290,7 +4399,8 @@
      "C": "HDFS en disco obliga a tener el clúster siempre encendido.",
      "D": "Bigtable no ejecuta trabajos de Hadoop."
     }
-   }
+   },
+   "sub": "mig-datawarehouse-hadoop"
   },
   {
    "n": 111,
@@ -4329,7 +4439,8 @@
      "C": "Cloud Storage no es un sistema de mensajería.",
      "D": "Cloud SQL no es un sistema de mensajería."
     }
-   }
+   },
+   "sub": "mig-datawarehouse-hadoop"
   },
   {
    "n": 112,
@@ -4368,7 +4479,8 @@
      "B": "La hora de subida no comprueba la integridad.",
      "C": "La clase de almacenamiento no tiene que ver."
     }
-   }
+   },
+   "sub": "mig-transferencia-datos"
   },
   {
    "n": 113,
@@ -4407,7 +4519,8 @@
      "B": "La CPU de una VM no dice si se acumulan mensajes.",
      "D": "Es una métrica de Cloud Storage."
     }
-   }
+   },
+   "sub": "ops-monitorizacion-logging"
   },
   {
    "n": 114,
@@ -4446,7 +4559,8 @@
      "C": "Una VM sondeando es infraestructura propia.",
      "D": "Revisar a mano no es fiable."
     }
-   }
+   },
+   "sub": "ops-monitorizacion-logging"
   },
   {
    "n": 115,
@@ -4485,7 +4599,8 @@
      "C": "Cargar una vez por semana rompe el tiempo real.",
      "D": "Más columnas no reducen el coste."
     }
-   }
+   },
+   "sub": "ops-disponibilidad-coste"
   },
   {
    "n": 116,
@@ -4524,7 +4639,8 @@
      "B": "Un snapshot en la misma región se pierde con la región.",
      "C": "Ejecutar todo dos veces duplica el coste."
     }
-   }
+   },
+   "sub": "ops-disponibilidad-coste"
   },
   {
    "n": 117,
@@ -4563,7 +4679,8 @@
      "B": "Ficheros cada hora a una VM no es tiempo real ni escala.",
      "D": "Bigtable no es una cola de ingesta y Dataproc no es lo indicado para paneles SQL."
     }
-   }
+   },
+   "sub": "ops-disponibilidad-coste"
   },
   {
    "n": 118,
@@ -4602,7 +4719,8 @@
      "C": "Los comandos sueltos dependen de cada persona.",
      "D": "Los scripts improvisados son frágiles."
     }
-   }
+   },
+   "sub": "ops-infra-iac"
   },
   {
    "n": 119,
@@ -4641,7 +4759,8 @@
      "C": "No hace falta peering para llegar a las APIs de Google.",
      "D": "Cloud NAT da salida a internet; para las APIs de Google basta Private Google Access."
     }
-   }
+   },
+   "sub": "ops-infra-iac"
   },
   {
    "n": 120,
@@ -4680,7 +4799,1768 @@
      "B": "Desactivar consultas rompe procesos y no dice quién gasta.",
      "C": "Un solo proyecto dificulta saber qué equipo gasta."
     }
-   }
+   },
+   "sub": "ops-disponibilidad-coste"
+  },
+  {
+   "n": 121,
+   "text": "Your data team runs BigQuery query, load and copy jobs in project analytics-prod. You want lineage graphs for those tables to appear automatically in Dataplex, without writing any code. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Install the OpenLineage agent on a Compute Engine VM in the project."
+    },
+    {
+     "key": "B",
+     "text": "Enable the Data Lineage API in analytics-prod."
+    },
+    {
+     "key": "C",
+     "text": "Export the BigQuery audit logs to a dataset and build the graph with SQL."
+    },
+    {
+     "key": "D",
+     "text": "Create a Data Catalog tag template called lineage and tag every table."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con la API de Data Lineage activada en el proyecto donde corren los trabajos, BigQuery registra solo el linaje de consultas, cargas y copias, y Dataplex lo muestra en la pestaña Lineage.",
+    "why": {
+     "A": "OpenLineage sirve para sistemas propios; para BigQuery no hace falta ningún agente.",
+     "C": "Se podría reconstruir a mano, pero es mucho trabajo y el linaje automático ya existe.",
+     "D": "Una plantilla de etiquetas guarda metadatos de negocio; no dibuja de dónde vienen los datos."
+    }
+   },
+   "sub": "gov-linaje"
+  },
+  {
+   "n": 122,
+   "text": "Lineage is captured for jobs that run in project A, but tables loaded by jobs that run in project B show no lineage, even though the tables live in project A. What is the most likely cause?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Lineage is only recorded for scheduled queries, not for load jobs."
+    },
+    {
+     "key": "B",
+     "text": "Lineage only works for tables in the US multi-region."
+    },
+    {
+     "key": "C",
+     "text": "The Data Lineage API is not enabled in project B, where the jobs run."
+    },
+    {
+     "key": "D",
+     "text": "Project B's tables need column-level policy tags before lineage is recorded."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "El linaje se registra en el proyecto donde se ejecuta el trabajo. Si la API no está activada en el proyecto B, sus trabajos no dejan linaje aunque escriban en tablas de A.",
+    "why": {
+     "A": "Los trabajos de carga también dejan linaje.",
+     "B": "El linaje funciona en muchas regiones, no solo en US.",
+     "D": "Las policy tags controlan el acceso a columnas; no tienen nada que ver con el linaje."
+    }
+   },
+   "sub": "gov-linaje"
+  },
+  {
+   "n": 123,
+   "text": "Before dropping a column from a BigQuery table, you want to know which downstream tables and reports depend on that table. What is the quickest way?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ask Cloud Monitoring for the table's read metrics."
+    },
+    {
+     "key": "B",
+     "text": "Open the table's lineage graph in Dataplex (or the BigQuery console) and review the downstream nodes."
+    },
+    {
+     "key": "C",
+     "text": "Search the INFORMATION_SCHEMA.COLUMNS view for the column name in every dataset."
+    },
+    {
+     "key": "D",
+     "text": "Enable Data Access audit logs and wait 30 days to see who reads the table."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "El grafo de linaje muestra qué tablas y trabajos salen de esta tabla (hacia abajo), que es justo el análisis de impacto que se necesita antes de borrar la columna.",
+    "why": {
+     "A": "Las métricas dicen cuánto se lee, no qué tablas o informes dependen de ella.",
+     "C": "INFORMATION_SCHEMA lista columnas con ese nombre, pero no dice quién depende de la tabla.",
+     "D": "Esperar 30 días no es rápido, y los audit logs no dan las dependencias entre tablas."
+    }
+   },
+   "sub": "gov-linaje"
+  },
+  {
+   "n": 124,
+   "text": "Your pipelines are orchestrated by Cloud Composer and use BigQuery and Dataproc operators. You want their lineage visible in Dataplex with the least effort. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Write a custom Airflow plugin that calls the Data Catalog API after each task."
+    },
+    {
+     "key": "B",
+     "text": "Enable the data lineage integration in the Cloud Composer environment."
+    },
+    {
+     "key": "C",
+     "text": "Move all the pipelines to Cloud Data Fusion."
+    },
+    {
+     "key": "D",
+     "text": "Tag each DAG with the names of its source and target tables."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Cloud Composer tiene integración con el linaje de Dataplex: al activarla, los operadores compatibles (BigQuery, Dataproc, Cloud Storage…) informan solos del linaje.",
+    "why": {
+     "A": "Funcionaría, pero es código propio que mantener cuando la integración ya existe.",
+     "C": "Cambiar de herramienta es mucho más esfuerzo que activar una opción.",
+     "D": "Las etiquetas de un DAG no generan linaje en Dataplex."
+    }
+   },
+   "sub": "gov-linaje"
+  },
+  {
+   "n": 125,
+   "text": "A custom ETL system running on GKE writes to BigQuery through its own code, and its lineage is not captured automatically. You want it to appear next to the automatic lineage in Dataplex. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Grant the ETL service account the Data Catalog Admin role."
+    },
+    {
+     "key": "B",
+     "text": "Run the ETL jobs as BigQuery scheduled queries."
+    },
+    {
+     "key": "C",
+     "text": "Send OpenLineage events from the ETL system to the Data Lineage API."
+    },
+    {
+     "key": "D",
+     "text": "Store the ETL code in the same project as the BigQuery tables."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La API de Data Lineage acepta eventos en formato OpenLineage, así un sistema propio puede publicar su linaje y se ve junto al que se captura solo.",
+    "why": {
+     "A": "Un rol con más permisos no hace que se registre el linaje.",
+     "B": "Reescribir todo como consultas programadas no siempre es posible y no es lo que se pide.",
+     "D": "El proyecto donde está el código no cambia nada si nadie envía el linaje."
+    }
+   },
+   "sub": "gov-linaje"
+  },
+  {
+   "n": 126,
+   "text": "You migrated 300 tables from Teradata to BigQuery. You must verify, table by table, that row counts, column aggregates and row hashes match between source and target, with minimal custom code. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "BigQuery Data Transfer Service run history."
+    },
+    {
+     "key": "B",
+     "text": "The open-source Data Validation Tool (DVT) from Google."
+    },
+    {
+     "key": "C",
+     "text": "Dataplex data profiling scans on the BigQuery tables only."
+    },
+    {
+     "key": "D",
+     "text": "Cloud Data Loss Prevention inspection jobs."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Data Validation Tool compara origen y destino (recuentos, agregados por columna y hashes de filas) en muchas tablas, sin escribir las comparaciones a mano.",
+    "why": {
+     "A": "El historial de transferencias dice si el trabajo terminó, no si los datos coinciden.",
+     "C": "El perfilado mira solo el destino; no compara con Teradata.",
+     "D": "DLP busca datos sensibles; no compara dos bases de datos."
+    }
+   },
+   "sub": "cal-verificar-etl"
+  },
+  {
+   "n": 127,
+   "text": "You need to prove that two BigQuery tables, old_output and new_output, contain exactly the same rows (same schema, no primary key). Which query approach is correct?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Run old_output EXCEPT DISTINCT new_output and new_output EXCEPT DISTINCT old_output; both must return zero rows."
+    },
+    {
+     "key": "B",
+     "text": "Compare the table sizes in bytes shown in the console."
+    },
+    {
+     "key": "C",
+     "text": "SELECT COUNT(*) on both tables and compare the numbers."
+    },
+    {
+     "key": "D",
+     "text": "Join both tables on the first column and count the matches."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "EXCEPT DISTINCT en las dos direcciones encuentra cualquier fila que esté en una tabla y no en la otra. Si las dos salen vacías, el contenido es el mismo (sin contar filas repetidas, que se comprueban además con COUNT).",
+    "why": {
+     "B": "El tamaño en bytes puede coincidir con datos distintos.",
+     "C": "El mismo número de filas no garantiza que sean las mismas filas.",
+     "D": "Sin clave, unir por la primera columna da cruces falsos y no detecta diferencias en el resto."
+    }
+   },
+   "sub": "cal-verificar-etl"
+  },
+  {
+   "n": 128,
+   "text": "A daily Composer DAG loads data into a BigQuery table. You want the DAG to fail, and downstream tasks not to run, if today's row count is below 90% of the source manifest's count. What should you add?",
+   "options": [
+    {
+     "key": "A",
+     "text": "An email operator that sends the row count to the team every day."
+    },
+    {
+     "key": "B",
+     "text": "A BigQueryValueCheckOperator (or BigQueryCheckOperator) task after the load that compares the count with the expected value."
+    },
+    {
+     "key": "C",
+     "text": "A Cloud Monitoring uptime check on the BigQuery API."
+    },
+    {
+     "key": "D",
+     "text": "A retry policy of 5 retries on the load task."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Un operador de comprobación de BigQuery hace fallar la tarea si el resultado no cumple la condición, y como las tareas siguientes dependen de ella, no se ejecutan.",
+    "why": {
+     "A": "Un correo informa, pero no para el pipeline.",
+     "C": "Una comprobación de disponibilidad de la API no mira los datos cargados.",
+     "D": "Reintentar la carga no detecta que falten filas."
+    }
+   },
+   "sub": "cal-verificar-etl"
+  },
+  {
+   "n": 129,
+   "text": "You must compare a 2 billion row source table and its migrated copy in BigQuery without moving the data or relying on row order. Which technique is efficient?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Compute an aggregate fingerprint per table, for example BIT_XOR(FARM_FINGERPRINT(TO_JSON_STRING(t))), and compare the results."
+    },
+    {
+     "key": "B",
+     "text": "Sort both tables by every column and compare the first 1,000 rows."
+    },
+    {
+     "key": "C",
+     "text": "Compare the last-modified timestamps of both tables."
+    },
+    {
+     "key": "D",
+     "text": "Export both tables to CSV and run a diff on a VM."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Calidad y preparación de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Una huella por fila combinada con BIT_XOR da un valor por tabla que no depende del orden. Si coincide (junto con el recuento), los datos son iguales, y todo se calcula dentro de BigQuery.",
+    "why": {
+     "B": "Mirar solo las primeras 1.000 filas no demuestra nada sobre el resto.",
+     "C": "La fecha de modificación no dice nada del contenido.",
+     "D": "Exportar y comparar 2.000 millones de filas fuera es lento y caro."
+    }
+   },
+   "sub": "cal-verificar-etl"
+  },
+  {
+   "n": 130,
+   "text": "Your organization must guarantee that no Cloud Storage bucket in any project can ever be made public, even by project owners. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Enable Object Versioning on all buckets."
+    },
+    {
+     "key": "B",
+     "text": "Enforce the storage.publicAccessPrevention organization policy constraint."
+    },
+    {
+     "key": "C",
+     "text": "Use customer-managed encryption keys for all buckets."
+    },
+    {
+     "key": "D",
+     "text": "Remove the allUsers principal from every bucket once a week with a script."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La restricción de política de organización publicAccessPrevention impide dar acceso a allUsers o allAuthenticatedUsers en cualquier bucket de la organización, también a los propietarios.",
+    "why": {
+     "A": "El control de versiones protege contra borrados, no contra accesos públicos.",
+     "C": "CMEK cambia quién controla la clave, pero un objeto público se sigue pudiendo leer.",
+     "D": "Un script semanal deja huecos de días en los que el bucket es público."
+    }
+   },
+   "sub": "gcs-acceso-seguridad"
+  },
+  {
+   "n": 131,
+   "text": "Users sometimes overwrite or delete important objects in a bucket by mistake. You want to be able to restore earlier versions of objects. What should you enable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Requester Pays."
+    },
+    {
+     "key": "B",
+     "text": "Uniform bucket-level access."
+    },
+    {
+     "key": "C",
+     "text": "A retention policy with Bucket Lock."
+    },
+    {
+     "key": "D",
+     "text": "Object Versioning, with a lifecycle rule to delete noncurrent versions after some time."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Con el control de versiones, al sobrescribir o borrar un objeto la versión anterior queda como no actual y se puede recuperar. Una regla de ciclo de vida limpia las versiones viejas para no pagar de más.",
+    "why": {
+     "A": "Requester Pays cambia quién paga la descarga.",
+     "B": "El acceso uniforme simplifica los permisos, no guarda versiones.",
+     "C": "Una retención bloqueada impide borrar durante un tiempo, pero también bloquea los cambios legítimos y no guarda versiones."
+    }
+   },
+   "sub": "gcs-acceso-seguridad"
+  },
+  {
+   "n": 132,
+   "text": "A Dataflow service account must read objects from one specific bucket and nothing else in the project. Following least privilege, what should you grant?",
+   "options": [
+    {
+     "key": "A",
+     "text": "roles/viewer on the project."
+    },
+    {
+     "key": "B",
+     "text": "roles/storage.objectViewer on the project."
+    },
+    {
+     "key": "C",
+     "text": "roles/storage.admin on the project."
+    },
+    {
+     "key": "D",
+     "text": "roles/storage.objectViewer on that bucket."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Storage",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Dar Storage Object Viewer solo en ese bucket permite leer sus objetos y nada más; es el permiso mínimo.",
+    "why": {
+     "A": "Viewer en el proyecto da lectura sobre muchos otros servicios.",
+     "B": "En el proyecto daría lectura de todos los buckets, no solo de uno.",
+     "C": "Storage Admin en el proyecto da control total de todos los buckets."
+    }
+   },
+   "sub": "gcs-acceso-seguridad"
+  },
+  {
+   "n": 133,
+   "text": "Several teams build dashboards on BigQuery and keep defining 'active customer' and 'net revenue' differently. You want one governed definition of each metric reused by every dashboard. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A shared Google Sheet that lists the SQL for each metric."
+    },
+    {
+     "key": "B",
+     "text": "BI Engine reservations."
+    },
+    {
+     "key": "C",
+     "text": "A semantic model in Looker (LookML) that defines the metrics once."
+    },
+    {
+     "key": "D",
+     "text": "One BigQuery dataset per team."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "LookML define dimensiones y métricas una sola vez y todos los informes las reutilizan, así la definición es la misma para todos.",
+    "why": {
+     "A": "Una hoja con el SQL depende de que cada uno lo copie bien; no obliga a nada.",
+     "B": "BI Engine acelera consultas, no unifica definiciones.",
+     "D": "Un dataset por equipo multiplica las definiciones en vez de unificarlas."
+    }
+   },
+   "sub": "ops-modelado-visualizacion"
+  },
+  {
+   "n": 134,
+   "text": "In a BigQuery star schema, a customer's region can change, and analysts must report historical sales with the region the customer had at the time of each sale. How should you model the customer dimension?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Overwrite the region in the customer row when it changes (type 1)."
+    },
+    {
+     "key": "B",
+     "text": "Add a new customer row with effective start and end dates for each change (slowly changing dimension type 2)."
+    },
+    {
+     "key": "C",
+     "text": "Delete old sales when the region changes."
+    },
+    {
+     "key": "D",
+     "text": "Store only the current region in the fact table."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Una dimensión lenta de tipo 2 guarda una fila por versión del cliente con sus fechas de validez, así cada venta se une con la región que tenía en su momento.",
+    "why": {
+     "A": "Sobrescribir pierde el historial: las ventas antiguas saldrían con la región nueva.",
+     "C": "Borrar ventas es perder datos.",
+     "D": "Guardar solo la región actual tiene el mismo problema que sobrescribir."
+    }
+   },
+   "sub": "ops-modelado-visualizacion"
+  },
+  {
+   "n": 135,
+   "text": "A Looker Studio report reads a BigQuery table that has row-level access policies. Each viewer must only see the rows they are allowed to see. How should you configure the data source?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Use the owner's credentials so the report always loads."
+    },
+    {
+     "key": "B",
+     "text": "Make an extract of the data so it loads faster."
+    },
+    {
+     "key": "C",
+     "text": "Use the viewer's credentials for the data source."
+    },
+    {
+     "key": "D",
+     "text": "Share the report with 'Anyone with the link'."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Con las credenciales del lector, cada consulta se lanza como ese usuario y BigQuery aplica sus políticas de filas.",
+    "why": {
+     "A": "Con las del propietario, todos verían lo que ve el propietario.",
+     "B": "Un extracto guarda una copia con lo que vio quien lo creó; se saltan las políticas por usuario.",
+     "D": "Compartir con cualquiera empeora la seguridad y no filtra filas."
+    }
+   },
+   "sub": "ops-modelado-visualizacion"
+  },
+  {
+   "n": 136,
+   "text": "You plan a VPC Service Controls perimeter around projects that hold BigQuery and Cloud Storage data. You are worried it might break existing pipelines. What should you do first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Disable all service accounts while you create the perimeter."
+    },
+    {
+     "key": "B",
+     "text": "Create the perimeter in enforced mode on a Friday night."
+    },
+    {
+     "key": "C",
+     "text": "Create the perimeter in dry-run mode and review the violation logs before enforcing it."
+    },
+    {
+     "key": "D",
+     "text": "Use firewall rules instead of VPC Service Controls."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "En modo de prueba (dry run) el perímetro no bloquea nada, pero registra lo que habría bloqueado. Así ves qué pipelines fallarían antes de aplicarlo.",
+    "why": {
+     "A": "Desactivar cuentas de servicio para todo, sin necesidad.",
+     "B": "Aplicarlo sin probar puede cortar pipelines en producción.",
+     "D": "Las reglas de firewall no controlan el acceso a las APIs de Google como BigQuery."
+    }
+   },
+   "sub": "sec-red-perimetro"
+  },
+  {
+   "n": 137,
+   "text": "A partner's project, outside your VPC Service Controls perimeter, must be allowed to read one Cloud Storage bucket inside the perimeter. Everything else must stay blocked. What should you configure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "An ingress rule that allows that project's identity to call storage.googleapis.com on that resource."
+    },
+    {
+     "key": "B",
+     "text": "Remove the bucket's project from the perimeter."
+    },
+    {
+     "key": "C",
+     "text": "A VPN tunnel between the two projects."
+    },
+    {
+     "key": "D",
+     "text": "A public bucket."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Las reglas de entrada (ingress) permiten accesos concretos desde fuera del perímetro, por identidad, servicio y recurso, sin abrir el resto.",
+    "why": {
+     "B": "Sacar el proyecto del perímetro lo deja sin protección para todo.",
+     "C": "Una VPN conecta redes; VPC Service Controls se aplica igualmente a las llamadas a la API.",
+     "D": "Un bucket público lo abre a todo el mundo."
+    }
+   },
+   "sub": "sec-red-perimetro"
+  },
+  {
+   "n": 138,
+   "text": "On-premises servers connected through Cloud Interconnect must reach BigQuery and Cloud Storage APIs without going over the public internet. What should you set up?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Cloud CDN in front of BigQuery."
+    },
+    {
+     "key": "B",
+     "text": "External IP addresses on the on-premises servers."
+    },
+    {
+     "key": "C",
+     "text": "A Cloud NAT gateway in the VPC."
+    },
+    {
+     "key": "D",
+     "text": "Private Google Access for on-premises hosts, using the private.googleapis.com or restricted.googleapis.com range, routes and DNS."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Private Google Access para hosts locales lleva las llamadas a las APIs de Google por la conexión privada (Interconnect o VPN) usando los rangos privados o restringidos y el DNS correspondiente.",
+    "why": {
+     "A": "Cloud CDN cachea contenido web; no conecta con las APIs de BigQuery.",
+     "B": "Con IP públicas el tráfico iría por internet, justo lo que se quiere evitar.",
+     "C": "Cloud NAT da salida a internet a VMs sin IP pública; no sirve para servidores locales."
+    }
+   },
+   "sub": "sec-red-perimetro"
+  },
+  {
+   "n": 139,
+   "text": "Analysts connect to a Cloud SQL for PostgreSQL instance with shared database passwords. You want each analyst to log in with their Google identity and remove the passwords. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "SSL certificates only."
+    },
+    {
+     "key": "B",
+     "text": "A read replica per analyst."
+    },
+    {
+     "key": "C",
+     "text": "Cloud SQL IAM database authentication."
+    },
+    {
+     "key": "D",
+     "text": "Authorized networks with the analysts' IP addresses."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La autenticación de base de datos con IAM permite entrar con la cuenta de Google (o una cuenta de servicio) y gestionar el acceso con IAM, sin contraseñas compartidas.",
+    "why": {
+     "A": "Los certificados cifran la conexión, pero siguen haciendo falta usuario y contraseña.",
+     "B": "Las réplicas sirven para repartir lecturas, no para autenticar.",
+     "D": "Las redes autorizadas limitan desde dónde se conecta, no quién es."
+    }
+   },
+   "sub": "db-conexion-seguridad"
+  },
+  {
+   "n": 140,
+   "text": "You want a new Cloud SQL instance to be reachable only through a private IP address from your VPC. What must be configured for this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A Cloud NAT gateway."
+    },
+    {
+     "key": "B",
+     "text": "A public IP with an empty list of authorized networks."
+    },
+    {
+     "key": "C",
+     "text": "An external HTTP(S) load balancer."
+    },
+    {
+     "key": "D",
+     "text": "Private services access: an allocated IP range and a private connection (VPC peering) to Google's service network."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Cloud SQL/Spanner",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "La IP privada de Cloud SQL usa el acceso privado a servicios: se reserva un rango de IP y se crea la conexión privada con la red de servicios de Google.",
+    "why": {
+     "A": "Cloud NAT es para salir a internet, no para conectar con Cloud SQL por IP privada.",
+     "B": "Seguiría teniendo IP pública, aunque nadie pudiera entrar.",
+     "C": "Un balanceador HTTP no sirve para conexiones de base de datos."
+    }
+   },
+   "sub": "db-conexion-seguridad"
+  },
+  {
+   "n": 141,
+   "text": "The finance department has 25 projects, and more are created every month. A finance admin group must have BigQuery Admin on all current and future finance projects. What is the simplest approach?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Grant the role at the organization level."
+    },
+    {
+     "key": "B",
+     "text": "Grant the role on each project when it is created."
+    },
+    {
+     "key": "C",
+     "text": "Create a custom role per project."
+    },
+    {
+     "key": "D",
+     "text": "Put the finance projects in a Finance folder and grant the role to the group on the folder."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Lo que se concede en una carpeta lo heredan todos sus proyectos, también los nuevos. Darlo al grupo en la carpeta Finance cubre todo sin repetir nada.",
+    "why": {
+     "A": "En la organización se lo darías también sobre los proyectos de otros departamentos.",
+     "B": "Funciona, pero hay que acordarse cada vez y es fácil olvidar alguno.",
+     "C": "Roles por proyecto es mucho trabajo y no resuelve los proyectos futuros."
+    }
+   },
+   "sub": "sec-jerarquia-org"
+  },
+  {
+   "n": 142,
+   "text": "A broad role is granted at the organization level. In one sensitive project, a specific group must NOT be able to delete BigQuery datasets, whatever roles they inherit. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Remove the inherited binding from the project's allow policy."
+    },
+    {
+     "key": "B",
+     "text": "A Cloud Storage retention policy."
+    },
+    {
+     "key": "C",
+     "text": "A VPC firewall rule."
+    },
+    {
+     "key": "D",
+     "text": "An IAM deny policy on that project that denies bigquery.datasets.delete to the group."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "IAM/Seguridad",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las políticas de permiso (allow) se suman y lo heredado no se puede quitar en el proyecto. Una política de denegación (deny) bloquea ese permiso aunque otro rol lo conceda.",
+    "why": {
+     "A": "Un permiso heredado de la organización no se puede quitar desde el proyecto.",
+     "B": "Una retención de Cloud Storage no afecta a los datasets de BigQuery.",
+     "C": "El firewall controla tráfico de red, no permisos de IAM."
+    }
+   },
+   "sub": "sec-jerarquia-org"
+  },
+  {
+   "n": 143,
+   "text": "Each time a file is uploaded to a Cloud Storage bucket, a containerized processing job must start. You want an event-driven, serverless solution with no polling. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A Dataproc cluster that is always on."
+    },
+    {
+     "key": "B",
+     "text": "An Eventarc trigger on the object finalized event that runs a Cloud Run service or job."
+    },
+    {
+     "key": "C",
+     "text": "A Compute Engine VM that lists the bucket every minute."
+    },
+    {
+     "key": "D",
+     "text": "A Cloud Scheduler job every 5 minutes."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Eventarc recibe el evento de objeto creado (finalized) y lanza el servicio o trabajo de Cloud Run al momento, sin servidores que gestionar ni sondeos.",
+    "why": {
+     "A": "Un clúster siempre encendido cuesta mucho para esta tarea.",
+     "C": "Una VM que lista el bucket es sondeo y hay que mantenerla.",
+     "D": "Un programador cada 5 minutos añade retraso y no responde al evento."
+    }
+   },
+   "sub": "orq-workflows-eventos"
+  },
+  {
+   "n": 144,
+   "text": "A short serverless workflow must start a long BigQuery job, wait until it finishes, retry on transient errors and then call an API. You want minimal code and no infrastructure. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Workflows, using the BigQuery connector (which waits for the job) and a retry policy."
+    },
+    {
+     "key": "B",
+     "text": "A Cloud Composer environment with a single DAG."
+    },
+    {
+     "key": "C",
+     "text": "A Compute Engine VM with a cron script."
+    },
+    {
+     "key": "D",
+     "text": "A Dataflow streaming job."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Workflows es sin servidor y sus conectores esperan a que termine la operación de larga duración y aplican reintentos, así que no hay que escribir el sondeo.",
+    "why": {
+     "B": "Composer funciona, pero es pesado y caro para un flujo tan corto.",
+     "C": "Una VM con cron es infraestructura que mantener y el control de errores lo escribes tú.",
+     "D": "Dataflow procesa datos; no es un orquestador de pasos."
+    }
+   },
+   "sub": "orq-workflows-eventos"
+  },
+  {
+   "n": 145,
+   "text": "You trained a boosted tree model with BigQuery ML. Business users ask which features matter most for the model's predictions overall. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "ML.GLOBAL_EXPLAIN on the model (trained with enable_global_explain)."
+    },
+    {
+     "key": "B",
+     "text": "ML.CONFUSION_MATRIX."
+    },
+    {
+     "key": "C",
+     "text": "INFORMATION_SCHEMA.JOBS."
+    },
+    {
+     "key": "D",
+     "text": "ML.TRAINING_INFO."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "ML.GLOBAL_EXPLAIN devuelve la importancia de cada característica en el modelo. Para que esté disponible hay que entrenar con enable_global_explain = TRUE.",
+    "why": {
+     "B": "La matriz de confusión mide aciertos y errores, no la importancia de las características.",
+     "C": "INFORMATION_SCHEMA.JOBS muestra los trabajos ejecutados.",
+     "D": "ML.TRAINING_INFO da la evolución de la pérdida en cada iteración."
+    }
+   },
+   "sub": "bq-bqml"
+  },
+  {
+   "n": 146,
+   "text": "Product reviews are stored in BigQuery. You want to classify their sentiment with a Gemini model using SQL only, without exporting the data. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Export the reviews to Cloud Storage and train an AutoML model."
+    },
+    {
+     "key": "B",
+     "text": "Copy the reviews to Firestore and use a Cloud Function."
+    },
+    {
+     "key": "C",
+     "text": "Train a logistic regression model in BigQuery ML on the review text."
+    },
+    {
+     "key": "D",
+     "text": "Create a remote model in BigQuery over a Vertex AI Gemini endpoint (with a Cloud resource connection) and call it from SQL with a generate-text function."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "BigQuery",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Un modelo remoto de BigQuery apunta a Gemini en Vertex AI mediante una conexión, y se le llama desde SQL (por ejemplo con ML.GENERATE_TEXT o las funciones AI.*), sin sacar los datos.",
+    "why": {
+     "A": "Exportar y entrenar un modelo nuevo es más trabajo y saca los datos de BigQuery.",
+     "B": "Mover los datos a otra base de datos es justo lo que se quiere evitar.",
+     "C": "Sin etiquetas de sentimiento no hay con qué entrenar una regresión logística."
+    }
+   },
+   "sub": "bq-bqml"
+  },
+  {
+   "n": 147,
+   "text": "You share sales data with a retail partner. The partner may join it with their own customer data, but must never see individual rows, only aggregates above a minimum group size. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "An authorized view that selects all columns."
+    },
+    {
+     "key": "B",
+     "text": "A daily CSV export sent by email."
+    },
+    {
+     "key": "C",
+     "text": "An Analytics Hub data clean room with aggregation threshold policies."
+    },
+    {
+     "key": "D",
+     "text": "A public BigQuery dataset."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una sala limpia (data clean room) de Analytics Hub deja combinar datos de varias partes, y las políticas de umbral de agregación solo devuelven resultados de grupos lo bastante grandes.",
+    "why": {
+     "A": "Una vista con todas las columnas muestra las filas una a una.",
+     "B": "Un CSV entrega las filas individuales.",
+     "D": "Un dataset público lo enseña todo a cualquiera."
+    }
+   },
+   "sub": "gov-compartir-datos"
+  },
+  {
+   "n": 148,
+   "text": "You publish a BigQuery dataset as an Analytics Hub listing. A partner subscribes and runs queries on the linked dataset. Who pays for the partner's query processing?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The subscriber's project, where the queries run."
+    },
+    {
+     "key": "B",
+     "text": "Nobody: queries on linked datasets are free."
+    },
+    {
+     "key": "C",
+     "text": "Google, through Analytics Hub credits."
+    },
+    {
+     "key": "D",
+     "text": "Your project, as the publisher."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Gobierno de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "El suscriptor recibe un dataset vinculado de solo lectura sin copiar datos. Las consultas se ejecutan y se cobran en su proyecto; el editor paga solo el almacenamiento.",
+    "why": {
+     "B": "Las consultas sí se cobran.",
+     "C": "No hay créditos que cubran las consultas.",
+     "D": "El editor paga el almacenamiento, no las consultas de otros."
+    }
+   },
+   "sub": "gov-compartir-datos"
+  },
+  {
+   "n": 149,
+   "text": "A new product catalog has about 50 GB of data with a flexible schema. The app queries products by several fields, needs secondary indexes, and the team wants a serverless database with no capacity planning. Which service fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Memorystore for Redis."
+    },
+    {
+     "key": "B",
+     "text": "Bigtable."
+    },
+    {
+     "key": "C",
+     "text": "Firestore."
+    },
+    {
+     "key": "D",
+     "text": "Cloud Storage."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Firestore es documental, sin servidor, con esquema flexible e índices sobre varios campos. Para 50 GB y consultas por campos es lo más sencillo.",
+    "why": {
+     "A": "Redis es una caché en memoria, no la base de datos principal de un catálogo.",
+     "B": "Bigtable brilla con terabytes y acceso por clave; no tiene índices secundarios y hay que dimensionar nodos.",
+     "D": "Cloud Storage guarda ficheros; no consulta por campos."
+    }
+   },
+   "sub": "odb-eleccion-nosql"
+  },
+  {
+   "n": 150,
+   "text": "An ad platform writes about 2 million events per second (30 TB per month) and serves lookups by user ID and time range in under 10 ms. Which database should you choose?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bigtable, with a row key that starts with the user ID."
+    },
+    {
+     "key": "B",
+     "text": "Firestore."
+    },
+    {
+     "key": "C",
+     "text": "Cloud SQL for MySQL."
+    },
+    {
+     "key": "D",
+     "text": "BigQuery."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Bigtable aguanta millones de escrituras por segundo y lecturas por rango de clave en milisegundos. Empezar la clave por el usuario reparte la carga y permite leer su rango de tiempo.",
+    "why": {
+     "B": "Firestore no está pensado para ese volumen de escrituras por segundo.",
+     "C": "Cloud SQL no escala horizontalmente a millones de escrituras por segundo.",
+     "D": "BigQuery es para analítica; no da búsquedas puntuales en 10 ms."
+    }
+   },
+   "sub": "odb-eleccion-nosql"
+  },
+  {
+   "n": 151,
+   "text": "A Dataform table rebuilds 3 years of events every day, which is slow and expensive. Only new events should be processed on each run. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Change it to a view."
+    },
+    {
+     "key": "B",
+     "text": "Add LIMIT to the query."
+    },
+    {
+     "key": "C",
+     "text": "Change it to an incremental table (type: \"incremental\") and filter new rows with a when(incremental(), ...) condition based on the latest timestamp in ${self()}."
+    },
+    {
+     "key": "D",
+     "text": "Schedule the table weekly instead of daily."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una tabla incremental de Dataform solo inserta lo nuevo. Con when(incremental()) y ${self()} se filtran las filas posteriores a la última que ya está en la tabla.",
+    "why": {
+     "A": "Una vista recalcula todo en cada consulta; el coste pasa a quien consulta.",
+     "B": "LIMIT no reduce lo que se procesa y además cortaría datos.",
+     "D": "Ejecutar menos veces deja los datos desactualizados y cada ejecución sigue siendo completa."
+    }
+   },
+   "sub": "orq-dataform-sql"
+  },
+  {
+   "n": 152,
+   "text": "Your Dataform repository must write to dev datasets when developers run it and to prod datasets on the scheduled production run, from the same code. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "BigQuery scheduled queries for production."
+    },
+    {
+     "key": "B",
+     "text": "Compilation overrides (for example a schema suffix) in workspaces, and a release configuration plus workflow configuration for production."
+    },
+    {
+     "key": "C",
+     "text": "Two separate repositories with copied code."
+    },
+    {
+     "key": "D",
+     "text": "Hard-code the dataset names and edit them before each release."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Dataform permite cambiar al compilar el proyecto o el sufijo de esquema, así el mismo código escribe en dev desde los espacios de trabajo y en prod con la configuración de versión y de flujo programado.",
+    "why": {
+     "A": "Pasar producción a consultas programadas pierde las dependencias y pruebas de Dataform.",
+     "C": "Copiar el código hace que dev y prod se desincronicen.",
+     "D": "Editar nombres a mano antes de cada versión provoca errores."
+    }
+   },
+   "sub": "orq-dataform-sql"
+  },
+  {
+   "n": 153,
+   "text": "You configure Datastream to replicate a self-managed MySQL database to BigQuery, but the stream fails to read changes. What must be configured on the source database?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Query cache enabled."
+    },
+    {
+     "key": "B",
+     "text": "Customer-managed encryption keys."
+    },
+    {
+     "key": "C",
+     "text": "Binary logging enabled with binlog_format = ROW (and enough binlog retention)."
+    },
+    {
+     "key": "D",
+     "text": "A read replica in another region."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Datastream lee los cambios del binlog de MySQL, que tiene que estar activado en formato ROW y conservarse el tiempo suficiente.",
+    "why": {
+     "A": "La caché de consultas no tiene nada que ver con la captura de cambios.",
+     "B": "El cifrado con CMEK no afecta a la lectura de cambios.",
+     "D": "Una réplica no es necesaria para Datastream."
+    }
+   },
+   "sub": "mig-bases-datos-cdc"
+  },
+  {
+   "n": 154,
+   "text": "You use Database Migration Service in continuous mode to move MySQL to Cloud SQL. Everything is replicated and you are ready to switch. What is the right cutover sequence?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Delete the source database, then promote the Cloud SQL instance."
+    },
+    {
+     "key": "B",
+     "text": "Point the applications to Cloud SQL while the source is still receiving writes."
+    },
+    {
+     "key": "C",
+     "text": "Restart the migration job in one-time mode."
+    },
+    {
+     "key": "D",
+     "text": "Stop writes on the source, wait until replication lag is zero, promote the destination, then point the applications to Cloud SQL."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Para no perder datos: se paran las escrituras en origen, se espera a que no quede retraso, se promueve el destino y se cambia la conexión de las aplicaciones.",
+    "why": {
+     "A": "Borrar el origen antes de promover arriesga perder lo último y deja sin vuelta atrás.",
+     "B": "Escribir en los dos sitios a la vez provoca datos perdidos o inconsistentes.",
+     "C": "Repetir la migración completa no hace falta y alarga la parada."
+    }
+   },
+   "sub": "mig-bases-datos-cdc"
+  },
+  {
+   "n": 155,
+   "text": "A Bigtable instance has two clusters with replication. After a user updates their profile, the app must always read back that update immediately (read-your-writes). Which app profile setting should the app use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "No app profile."
+    },
+    {
+     "key": "B",
+     "text": "A garbage collection policy of one version."
+    },
+    {
+     "key": "C",
+     "text": "Single-cluster routing to one cluster for both reads and writes."
+    },
+    {
+     "key": "D",
+     "text": "Multi-cluster routing."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "La replicación entre clústeres es eventualmente consistente. Si lees y escribes siempre en el mismo clúster (enrutamiento a un solo clúster), lees lo que acabas de escribir.",
+    "why": {
+     "A": "Sin perfil se usa el predeterminado, que puede no garantizarlo.",
+     "B": "La recolección de basura decide cuántas versiones se guardan, no la consistencia.",
+     "D": "Con varios clústeres, una lectura puede ir a otro clúster que aún no tiene el cambio."
+    }
+   },
+   "sub": "bt-replicacion-perfiles"
+  },
+  {
+   "n": 156,
+   "text": "You store user events in Bigtable. The number of distinct event types is unbounded and grows over time. How should you model the event types?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Create a new table for each event type."
+    },
+    {
+     "key": "B",
+     "text": "Create a new column family for each event type."
+    },
+    {
+     "key": "C",
+     "text": "Store all events in the row key."
+    },
+    {
+     "key": "D",
+     "text": "Use one or a few column families and store each event type as a column qualifier."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "multi": false,
+   "topic": "Bigtable",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "D"
+    ],
+    "note": "Las familias de columnas deben ser pocas y fijas; los calificadores de columna se crean al vuelo y no tienen límite práctico. Cada tipo de evento va como calificador.",
+    "why": {
+     "A": "Una tabla por tipo complica la gestión y las lecturas por usuario.",
+     "B": "Muchas familias empeoran el rendimiento y hay que crearlas en el esquema.",
+     "C": "Meter los datos en la clave la hace enorme y no permite guardar valores."
+    }
+   },
+   "sub": "bt-esquema-gc"
+  },
+  {
+   "n": 157,
+   "text": "A developer deleted a set of Firestore documents two days ago. You need to recover them exactly as they were at a given minute. Which feature, enabled in advance, allows this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A Memorystore snapshot."
+    },
+    {
+     "key": "B",
+     "text": "Firestore point-in-time recovery (PITR)."
+    },
+    {
+     "key": "C",
+     "text": "BigQuery time travel."
+    },
+    {
+     "key": "D",
+     "text": "Cloud Storage Object Versioning."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "La recuperación a un momento dado (PITR) de Firestore guarda hasta 7 días de versiones y permite leer o recuperar los datos tal como estaban en un minuto concreto.",
+    "why": {
+     "A": "Memorystore es otra base de datos.",
+     "C": "El time travel es de BigQuery.",
+     "D": "El control de versiones es de Cloud Storage, no de Firestore."
+    }
+   },
+   "sub": "odb-firestore-backups"
+  },
+  {
+   "n": 158,
+   "text": "A Spark job on Dataproc reads millions of small (10 KB) files from Cloud Storage and is very slow, although the CPUs are mostly idle. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Add more worker nodes."
+    },
+    {
+     "key": "B",
+     "text": "Compact the input into fewer, larger files (for example Parquet files of a few hundred MB)."
+    },
+    {
+     "key": "C",
+     "text": "Switch the cluster to HDD persistent disks."
+    },
+    {
+     "key": "D",
+     "text": "Lower the Spark driver memory."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Dataproc",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "Con millones de ficheros pequeños, el tiempo se va en listar y abrir cada fichero. Juntarlos en ficheros grandes reduce esa sobrecarga y acelera mucho la lectura.",
+    "why": {
+     "A": "Más nodos no arreglan la sobrecarga por fichero y cuestan más.",
+     "C": "Los discos no son el problema: los datos están en Cloud Storage.",
+     "D": "Menos memoria en el driver no ayuda y puede empeorarlo."
+    }
+   },
+   "sub": "dp-almacenamiento"
+  },
+  {
+   "n": 159,
+   "text": "You trained a model with BigQuery ML and now need to serve online predictions from a Vertex AI endpoint with minimal effort. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Register the model in Vertex AI Model Registry (model_registry = 'VERTEX_AI' option) and deploy it to an endpoint."
+    },
+    {
+     "key": "B",
+     "text": "Export the training data to CSV and train AutoML."
+    },
+    {
+     "key": "C",
+     "text": "Rewrite the model in TensorFlow."
+    },
+    {
+     "key": "D",
+     "text": "Call ML.PREDICT from the web app for each request."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "ML",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Con la opción model_registry = 'VERTEX_AI', el modelo de BigQuery ML aparece en el Model Registry de Vertex AI y se despliega a un endpoint para predicción online.",
+    "why": {
+     "B": "Entrenar otro modelo no es servir el que ya tienes.",
+     "C": "Reescribir el modelo es mucho trabajo innecesario.",
+     "D": "ML.PREDICT por petición tiene la latencia de una consulta de BigQuery, no la de un endpoint."
+    }
+   },
+   "sub": "ml-bqml"
+  },
+  {
+   "n": 160,
+   "text": "You want every message published to a Pub/Sub topic archived as files in Cloud Storage, without writing or running any code. What should you create?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A push subscription to a Cloud Storage URL."
+    },
+    {
+     "key": "B",
+     "text": "A Dataproc cluster that reads the topic."
+    },
+    {
+     "key": "C",
+     "text": "A Cloud Storage subscription on the topic."
+    },
+    {
+     "key": "D",
+     "text": "A snapshot of the subscription every hour."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Pub/Sub",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una suscripción de Cloud Storage escribe los mensajes en ficheros del bucket por lotes, sin código propio.",
+    "why": {
+     "A": "Una suscripción push envía a un endpoint HTTPS que procese el mensaje, no escribe ficheros en un bucket.",
+     "B": "Un clúster de Dataproc es infraestructura y código innecesarios.",
+     "D": "Un snapshot guarda el estado de confirmación, no los mensajes en ficheros."
+    }
+   },
+   "sub": "ps-suscripciones"
+  },
+  {
+   "n": 161,
+   "text": "A Cloud Data Fusion pipeline must read from an on-premises database reachable only through a Cloud VPN, and the instance must not use public IP addresses. How should you create the instance?",
+   "options": [
+    {
+     "key": "A",
+     "text": "As a Developer edition instance with default settings."
+    },
+    {
+     "key": "B",
+     "text": "In a different region from the VPN."
+    },
+    {
+     "key": "C",
+     "text": "As a private instance peered with the VPC that has the VPN connection."
+    },
+    {
+     "key": "D",
+     "text": "As a public instance and open the database firewall to the internet."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Orquestación y ETL",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Una instancia privada de Data Fusion se conecta por peering con tu VPC y llega a los sistemas locales a través de la VPN, sin IP públicas.",
+    "why": {
+     "A": "La edición no cambia que la instancia sea pública.",
+     "B": "La región no resuelve la conectividad privada.",
+     "D": "Abrir la base de datos a internet es un riesgo y no cumple el requisito."
+    }
+   },
+   "sub": "orq-data-fusion"
+  },
+  {
+   "n": 162,
+   "text": "A sandbox project must stop incurring charges automatically when its monthly spend reaches the budget. What should you implement?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A budget with Pub/Sub notifications that trigger a Cloud Run function to disable billing or shut down resources."
+    },
+    {
+     "key": "B",
+     "text": "A quota on the number of projects."
+    },
+    {
+     "key": "C",
+     "text": "Committed use discounts."
+    },
+    {
+     "key": "D",
+     "text": "A budget alert email to the project owner."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "multi": false,
+   "topic": "Arquitectura y operaciones",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "A"
+    ],
+    "note": "Los presupuestos solo avisan, no paran el gasto. Con notificaciones a Pub/Sub, una función puede desactivar la facturación o apagar recursos al llegar al límite.",
+    "why": {
+     "B": "Limitar el número de proyectos no limita el gasto de uno.",
+     "C": "Los descuentos por compromiso bajan el precio, no detienen el gasto.",
+     "D": "Un correo avisa, pero el gasto sigue si nadie actúa."
+    }
+   },
+   "sub": "ops-disponibilidad-coste"
+  },
+  {
+   "n": 163,
+   "text": "A Memorystore for Redis cache serves a read-heavy workload and the primary node's CPU is saturated by reads. You want to scale reads while keeping high availability. What should you do?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Move the cache to Cloud SQL."
+    },
+    {
+     "key": "B",
+     "text": "Use Standard tier and enable read replicas, sending reads to the read endpoint."
+    },
+    {
+     "key": "C",
+     "text": "Increase the TTL of all keys."
+    },
+    {
+     "key": "D",
+     "text": "Use Basic tier."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "multi": false,
+   "topic": "Otras bases de datos",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "B"
+    ],
+    "note": "El nivel Standard admite réplicas de lectura: las lecturas van al endpoint de lectura y se reparten, y además hay conmutación por error.",
+    "why": {
+     "A": "Cloud SQL sería más lento que una caché en memoria.",
+     "C": "Un TTL mayor no reparte la carga de lecturas.",
+     "D": "Basic no tiene réplicas ni alta disponibilidad."
+    }
+   },
+   "sub": "odb-memorystore"
+  },
+  {
+   "n": 164,
+   "text": "You need to copy 200 TB from an on-premises HDFS cluster to Cloud Storage using a managed service, with scheduling, retries and integrity checks. What should you use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "gsutil cp from a laptop."
+    },
+    {
+     "key": "B",
+     "text": "Transfer Appliance for incremental daily syncs."
+    },
+    {
+     "key": "C",
+     "text": "Storage Transfer Service with agents, using HDFS as the source."
+    },
+    {
+     "key": "D",
+     "text": "BigQuery Data Transfer Service."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "multi": false,
+   "topic": "Migración",
+   "nota": {
+    "agrees": true,
+    "answer": [
+     "C"
+    ],
+    "note": "Storage Transfer Service admite HDFS como origen mediante agentes locales, con programación, reintentos y comprobación de integridad.",
+    "why": {
+     "A": "Copiar 200 TB a mano desde un portátil es lento y frágil.",
+     "B": "Transfer Appliance sirve para una copia física grande, no para sincronizaciones diarias.",
+     "D": "BigQuery Data Transfer Service carga en BigQuery desde SaaS y almacenes de datos, no desde HDFS a Cloud Storage."
+    }
+   },
+   "sub": "mig-datawarehouse-hadoop"
   }
  ]
 }

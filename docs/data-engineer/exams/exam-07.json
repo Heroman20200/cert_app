@@ -40,7 +40,8 @@
      "C": "Bigtable no tiene transacciones entre filas ni SQL.",
      "D": "Datastore no está pensado para un esquema relacional transaccional."
     }
-   }
+   },
+   "sub": "db-eleccion-relacional"
   },
   {
    "n": 2,
@@ -79,7 +80,8 @@
      "C": "La caché no evita el límite de 1.000 tablas.",
      "D": "Las vistas siguen consultando las mismas tablas y chocan con el límite."
     }
-   }
+   },
+   "sub": "bq-particion-clustering"
   },
   {
    "n": 3,
@@ -130,7 +132,8 @@
      "C": "Los datasets no van dentro de tablas.",
      "E": "Una sola cuenta de servicio no separa el acceso de cada cliente."
     }
-   }
+   },
+   "sub": "sec-roles-iam"
   },
   {
    "n": 4,
@@ -169,7 +172,8 @@
      "B": "BigQuery no es para transacciones de punto de venta.",
      "C": "Bigtable no ofrece transacciones entre filas."
     }
-   }
+   },
+   "sub": "odb-firestore-modelo"
   },
   {
    "n": 5,
@@ -208,7 +212,8 @@
      "B": "Pasar los datos a Bigtable es caro e innecesario: los usuarios quieren consultar Cloud Storage.",
      "D": "Las tablas temporales hay que redefinirlas en cada consulta; las permanentes las comparten todos."
     }
-   }
+   },
+   "sub": "gcs-diseno-data-lake"
   },
   {
    "n": 6,
@@ -247,7 +252,8 @@
      "B": "Un feature cross numérico no tiene sentido: hay que convertirlo en categorías.",
      "D": "L2 no elimina los cruces poco útiles; L1 sí los lleva a cero."
     }
-   }
+   },
+   "sub": "ml-features"
   },
   {
    "n": 7,
@@ -287,7 +293,8 @@
      "A": "Un 5 no es una codificación one-hot típica de un valor disperso.",
      "B": "Tiene dos unos: no representa un único valor categórico."
     }
-   }
+   },
+   "sub": "ml-features"
   },
   {
    "n": 8,
@@ -326,7 +333,8 @@
      "B": "Sin triggers para datos tardíos se pierden datos, pero el trabajo no falla.",
      "C": "Es al revés: falla porque se usa la ventana global, sin una ventana no global."
     }
-   }
+   },
+   "sub": "df-ventanas-tiempo"
   },
   {
    "n": 9,
@@ -365,7 +373,8 @@
      "B": "Sí se puede cargar desde Google Drive.",
      "C": "Sí se puede cargar desde Cloud Storage."
     }
-   }
+   },
+   "sub": "bq-carga-streaming"
   },
   {
    "n": 10,
@@ -404,7 +413,8 @@
      "C": "Una red recurrente es pesada para una VM limitada.",
      "D": "Una red neuronal es más pesada que una regresión lineal."
     }
-   }
+   },
+   "sub": "ml-tipos-modelo"
   },
   {
    "n": 11,
@@ -443,7 +453,8 @@
      "C": "Promediar features al azar destruye información.",
      "D": "Una feature con muchos nulos puede seguir siendo útil."
     }
-   }
+   },
+   "sub": "ml-features"
   },
   {
    "n": 12,
@@ -482,7 +493,8 @@
      "C": "city.person no existe: el orden está al revés.",
      "D": "Hay que desanidar person, no city."
     }
-   }
+   },
+   "sub": "bq-sql"
   },
   {
    "n": 13,
@@ -521,7 +533,8 @@
      "C": "Exportar datos es gratis.",
      "D": "También se paga el almacenamiento."
     }
-   }
+   },
+   "sub": "bq-slots-coste"
   },
   {
    "n": 14,
@@ -560,7 +573,8 @@
      "B": "Pasar las credenciales de cada usuario les obliga a tener acceso a BigQuery.",
      "D": "Un usuario ficticio con contraseña en un fichero es muy inseguro."
     }
-   }
+   },
+   "sub": "sec-cuentas-servicio"
   },
   {
    "n": 15,
@@ -605,7 +619,8 @@
      "D": "Agrupar en TAR añade pasos; enviar en paralelo resuelve el cuello de botella.",
      "E": "Montar un endpoint compatible con S3 es mucho más complejo de lo necesario."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 16,
@@ -644,7 +659,8 @@
      "C": "Duplicar en BigQuery cuesta más que guardar comprimido en Cloud Storage.",
      "D": "El time travel solo cubre 7 días, menos que las dos semanas necesarias."
     }
-   }
+   },
+   "sub": "bq-dr-time-travel"
   },
   {
    "n": 17,
@@ -683,7 +699,8 @@
      "C": "Gzip no se divide, así que no se carga en paralelo.",
      "D": "Bigtable no admite SQL ANSI y gzip no se carga en paralelo."
     }
-   }
+   },
+   "sub": "gcs-diseno-data-lake"
   },
   {
    "n": 18,
@@ -722,7 +739,8 @@
      "C": "Spanner funciona, pero es más caro que Cloud SQL para 20 TB.",
      "D": "Datastore no es adecuado para un sistema transaccional relacional."
     }
-   }
+   },
+   "sub": "db-eleccion-relacional"
   },
   {
    "n": 19,
@@ -761,7 +779,8 @@
      "B": "Las muestras no garantizan que todo el contenido coincida.",
      "D": "Las muestras no garantizan que todo el contenido coincida."
     }
-   }
+   },
+   "sub": "cal-verificar-etl"
   },
   {
    "n": 20,
@@ -806,7 +825,8 @@
      "B": "Ese límite no existe así y no explicaría el aumento.",
      "D": "Si no pudiera seguir el ritmo, los mensajes se acumularían, no se procesarían más veces."
     }
-   }
+   },
+   "sub": "ps-entrega-orden-duplicados"
   },
   {
    "n": 21,
@@ -845,7 +865,8 @@
      "C": "«none» no es un valor numérico, y Dataflow para buscar nulos es más trabajo.",
      "D": "Un script propio es más trabajo que Dataprep."
     }
-   }
+   },
+   "sub": "cal-dataprep-limpieza"
   },
   {
    "n": 22,
@@ -889,7 +910,8 @@
      "C": "Convertir en cada consulta con una vista hace las consultas más caras.",
      "D": "Recargar todo y marcar filas nuevas es mucho esfuerzo."
     }
-   }
+   },
+   "sub": "bq-carga-streaming"
   },
   {
    "n": 23,
@@ -928,7 +950,8 @@
      "B": "El año y los ingresos no son categóricos.",
      "C": "El país no es continuo."
     }
-   }
+   },
+   "sub": "ml-features"
   },
   {
    "n": 24,
@@ -967,7 +990,8 @@
      "B": "Un endpoint propio con Cloud SQL no escala bien a nivel global ni procesa streams.",
      "C": "Consultar bases periódicamente no es tiempo real."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 25,
@@ -1001,7 +1025,8 @@
      "A": "La pregunta está rota en el banco: las opciones de clave aparecen vacías y no se pueden comparar.",
      "B": "La pregunta está rota en el banco: las opciones de clave aparecen vacías y no se pueden comparar."
     }
-   }
+   },
+   "sub": "bt-diseno-clave"
   },
   {
    "n": 26,
@@ -1040,7 +1065,8 @@
      "C": "Storage Transfer Service sigue usando la red, que es demasiado lenta.",
      "D": "Limitar el ancho de banda lo hace aún más lento."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 27,
@@ -1079,7 +1105,8 @@
      "C": "Developer es para quien lanza trabajos, no para la cuenta que los ejecuta.",
      "D": "Viewer no permite ejecutar trabajos."
     }
-   }
+   },
+   "sub": "df-red-permisos"
   },
   {
    "n": 28,
@@ -1124,7 +1151,8 @@
      "B": "Copiar los datos a otra tabla duplica almacenamiento y no es lo que necesitan las aplicaciones.",
      "E": "Los roles IAM se asignan a una identidad; la conexión ODBC necesita una cuenta de servicio."
     }
-   }
+   },
+   "sub": "bq-acceso"
   },
   {
    "n": 29,
@@ -1163,7 +1191,8 @@
      "B": "Cloud SQL con exportaciones periódicas no escala ni da SQL en tiempo real sobre todo el histórico.",
      "C": "Spark para convertir a Avro es más complejo que un pipeline de Dataflow."
     }
-   }
+   },
+   "sub": "ps-arquitectura"
   },
   {
    "n": 30,
@@ -1202,7 +1231,8 @@
      "B": "Fijar rangos de fechas limita los informes.",
      "D": "Una tabla por clínica complica las consultas con uniones."
     }
-   }
+   },
+   "sub": "ops-modelado-visualizacion"
   },
   {
    "n": 31,
@@ -1253,7 +1283,8 @@
      "C": "MySQL es relacional y no escala horizontalmente igual.",
      "F": "HDFS con Hive es batch y de alta latencia."
     }
-   }
+   },
+   "sub": "bt-casos-uso"
   },
   {
    "n": 32,
@@ -1292,7 +1323,8 @@
      "C": "Es cierto: se programa en Java.",
      "D": "Es cierto: el modelo unificado sirve para batch y streaming."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 33,
@@ -1331,7 +1363,8 @@
      "C": "Reintentar cada segundo con millones de usuarios satura la base.",
      "D": "Esperar una hora deja datos muy desfasados sin necesidad."
     }
-   }
+   },
+   "sub": "ops-infra-iac"
   },
   {
    "n": 34,
@@ -1370,7 +1403,8 @@
      "B": "BigQuery no guarda ficheros como PDF.",
      "C": "Un bucket regional es menos disponible que uno multirregional."
     }
-   }
+   },
+   "sub": "gcs-ubicacion-disponibilidad"
   },
   {
    "n": 35,
@@ -1409,7 +1443,8 @@
      "C": "Una tabla con los agregados duplica almacenamiento y hay que mantenerla actualizada.",
      "D": "Dar dataViewer sobre el dataset expone los datos de cada usuario."
     }
-   }
+   },
+   "sub": "bq-acceso"
   },
   {
    "n": 36,
@@ -1448,7 +1483,8 @@
      "B": "Una ventana deslizante no detecta la inactividad del usuario.",
      "D": "Una ventana global con trigger no sigue bien cada sesión."
     }
-   }
+   },
+   "sub": "df-ventanas-tiempo"
   },
   {
    "n": 37,
@@ -1487,7 +1523,8 @@
      "C": "La Source API lee datos; no transforma.",
      "D": "«Data extraction» no es una operación de Beam."
     }
-   }
+   },
+   "sub": "df-transformaciones"
   },
   {
    "n": 38,
@@ -1526,7 +1563,8 @@
      "C": "Desnormalizar aumenta el almacenamiento.",
      "D": "Desnormalizar no suele reducir los datos procesados."
     }
-   }
+   },
+   "sub": "bq-sql"
   },
   {
    "n": 39,
@@ -1565,7 +1603,8 @@
      "B": "El cuello de botella es la red, no el disco.",
      "D": "La red entre Compute Engine y Cloud Storage ya es rápida; lo lento es la salida del centro de datos."
     }
-   }
+   },
+   "sub": "gcs-transferencia-carga"
   },
   {
    "n": 40,
@@ -1604,7 +1643,8 @@
      "C": "Ampliar el clúster aumenta el coste.",
      "D": "Hive sigue usando MapReduce."
     }
-   }
+   },
+   "sub": "dp-migracion-hadoop"
   },
   {
    "n": 41,
@@ -1643,7 +1683,8 @@
      "B": "Un trigger por tiempo de evento usa la hora del evento, no la de entrada.",
      "C": "Allowed lateness gestiona datos tardíos, no agrega por hora."
     }
-   }
+   },
+   "sub": "df-ventanas-tiempo"
   },
   {
    "n": 42,
@@ -1682,7 +1723,8 @@
      "B": "Dataflow procesa datos; no orquesta scripts, Hadoop y BigQuery.",
      "C": "Cloud Functions tiene límites de duración y no gestiona dependencias entre pasos."
     }
-   }
+   },
+   "sub": "orq-composer-airflow"
   },
   {
    "n": 43,
@@ -1721,7 +1763,8 @@
      "B": "Un túnel SSH a internet incumple la política de seguridad.",
      "D": "Network User no da acceso a internet ni a las dependencias."
     }
-   }
+   },
+   "sub": "dp-config-seguridad"
   },
   {
    "n": 44,
@@ -1760,7 +1803,8 @@
      "C": "Sí existe: triggers por número de elementos.",
      "D": "Sí existe: triggers por tiempo."
     }
-   }
+   },
+   "sub": "df-ventanas-tiempo"
   },
   {
    "n": 45,
@@ -1799,7 +1843,8 @@
      "C": "Copiar a otro dataset duplica datos y se desactualiza.",
      "D": "Copiar con Dataflow cuesta más y se desactualiza."
     }
-   }
+   },
+   "sub": "bq-acceso"
   },
   {
    "n": 46,
@@ -1838,7 +1883,8 @@
      "C": "Una réplica externa en otra región no da alta disponibilidad automática.",
      "D": "Las copias de seguridad no evitan la caída; hay que restaurar a mano."
     }
-   }
+   },
+   "sub": "db-ha-replicas-backup"
   },
   {
    "n": 47,
@@ -1877,7 +1923,8 @@
      "B": "Las TPU no ejecutan kernels de GPU; las ops personalizadas no funcionarían.",
      "D": "Más CPUs cuestan más y aceleran menos que una GPU para multiplicar matrices."
     }
-   }
+   },
+   "sub": "ml-infra-serving"
   },
   {
    "n": 48,
@@ -1916,7 +1963,8 @@
      "B": "Cloud SQL no escala para esto.",
      "D": "No guarda los posts en bruto, que hay que archivar."
     }
-   }
+   },
+   "sub": "gcs-diseno-data-lake"
   },
   {
    "n": 49,
@@ -1955,7 +2003,8 @@
      "B": "Si se saltaran filas, faltarían datos, no habría diferencias byte a byte.",
      "D": "El ETL no es obligatorio y no explica la diferencia de bytes."
     }
-   }
+   },
+   "sub": "bq-carga-streaming"
   }
  ]
 }

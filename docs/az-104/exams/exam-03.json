@@ -56,7 +56,8 @@
      "G": "Mantener la sesión iniciada no limita herramientas."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-roles-directorio"
   },
   {
    "n": 2,
@@ -98,7 +99,8 @@
      "D": "Azure Firewall filtra tráfico; no cambia por dónde llega al almacenamiento."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 3,
@@ -144,7 +146,8 @@
      "D": "Hot es el nivel más caro para datos poco usados."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-cuentas-redundancia"
   },
   {
    "n": 4,
@@ -204,7 +207,8 @@
     ],
     "note": "StorageV2 admite los niveles Hot, Cool y Archive. Standard_GRS replica a otra región (protege ante un desastre regional) y es más barato que RA-GRS."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-cuentas-redundancia"
   },
   {
    "n": 5,
@@ -248,7 +252,8 @@
      "E": "Un punto de conexión privado no es necesario."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   },
   {
    "n": 6,
@@ -287,7 +292,8 @@
      "D": "BGP no es necesario para el cliente de punto a sitio."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 7,
@@ -405,7 +411,8 @@
      "S": "La caché no tiene relación."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-acr"
   },
   {
    "n": 8,
@@ -447,7 +454,8 @@
      "C": "storage3 tiene colas, que no se exportan."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-transferencia"
   },
   {
    "n": 9,
@@ -489,7 +497,8 @@
      "D": "IP4 es Basic e IP5 es IPv6."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vnet-subred-ip"
   },
   {
    "n": 10,
@@ -516,7 +525,8 @@
     ],
     "note": "Sí. Contributor en el grupo de recursos Dev permite crear cualquier recurso en él, incluidas las aplicaciones lógicas."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 11,
@@ -584,7 +594,8 @@
     ],
     "note": "Con el permiso predeterminado para todos los usuarios autenticados, los usuarios de AD DS sincronizados (OU1) pueden acceder. User3 es solo de nube, y Azure Files con AD DS necesita identidades híbridas."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-files-sync"
   },
   {
    "n": 12,
@@ -623,7 +634,8 @@
      "C": "El SOA lo crea Azure automáticamente."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 13,
@@ -662,7 +674,8 @@
      "D": "Contributor no puede asignar roles."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 14,
@@ -701,7 +714,8 @@
      "D": "El clúster ya existe."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-acr"
   },
   {
    "n": 15,
@@ -728,7 +742,8 @@
     ],
     "note": "No. Traffic Manager Contributor gestiona perfiles de Traffic Manager, no tiene nada que ver con Traffic Analytics."
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 16,
@@ -767,7 +782,8 @@
      "C": "Service Health informa de incidencias de Azure, no de la app."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 17,
@@ -797,7 +813,8 @@
     ],
     "note": "Un equilibrador Standard no admite en su grupo de back-end VM con IP pública Basic. Parar VM2 no le quita la IP Basic, así que sigue sin poder añadirse."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 18,
@@ -839,7 +856,8 @@
      "D": "La directiva se crea dentro del almacén, que todavía no existe en esa región."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vm"
   },
   {
    "n": 19,
@@ -866,7 +884,8 @@
     ],
     "note": "Sí. El agente de escucha de un grupo de disponibilidad SQL Server necesita la IP flotante (Direct Server Return) activada en la regla del equilibrador de carga interno."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 20,
@@ -930,7 +949,8 @@
     ],
     "note": "El comando es az aks install-cli, que descarga e instala kubectl con la CLI de Azure ya instalada en Computer1."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aks"
   },
   {
    "n": 21,
@@ -974,7 +994,8 @@
      "D": "Advisor da recomendaciones, no comprueba tráfico."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-diagnostico"
   },
   {
    "n": 22,
@@ -1023,7 +1044,8 @@
     ],
     "note": "Para copiar de un blob a un recurso compartido de archivos con AzCopy, según el banco, hay que usar un token SAS en el origen y en el destino. AzCopy no acepta claves de cuenta y el contenedor no es público."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-blob-ciclo-vida"
   },
   {
    "n": 23,
@@ -1090,7 +1112,8 @@
     ],
     "note": "Empieza con 2 instancias; a los 10 minutos por encima del 75 % añade una y entra en enfriamiento, así que a las 9:15 hay 3. En una hora por debajo del 25 % hay tiempo para varias reducciones de una en una, y baja hasta el mínimo de 1."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-disponibilidad-vmss"
   },
   {
    "n": 24,
@@ -1158,7 +1181,8 @@
     ],
     "note": "contoso.com es una zona pública y no admite registro automático; dar el rol Owner a las VM no crea registros. fabrikam.com es privada, está vinculada a vnet1 con registro automático, así que las dos VM se registran con su IP privada sin importar el sufijo DNS."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 25,
@@ -1197,7 +1221,8 @@
      "D": "La IP flotante no da afinidad de sesión."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 26,
@@ -1236,7 +1261,8 @@
      "D": "Cambiar el espacio de direcciones de la subred no filtra tráfico."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 27,
@@ -1263,7 +1289,8 @@
     ],
     "note": "No. La hoja de la máquina virtual no muestra la plantilla con la que se desplegó el conjunto de recursos."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 28,
@@ -1330,7 +1357,8 @@
     ],
     "note": "Retención 0 significa conservar las copias para siempre, así que App1 tiene una copia por día desde el 6 de enero. La copia está configurada solo en los slots de producción, por lo que no existe copia del slot de pruebas. Una copia de producción sí se puede restaurar sobre otro slot de la misma app, como el de pruebas."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 29,
@@ -1373,7 +1401,8 @@
      "D": "Windows Server Backup no restaura copias del agente MARS."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-backup-vm"
   },
   {
    "n": 30,
@@ -1429,7 +1458,8 @@
     ],
     "note": "El nivel más barato es Archive, así que la acción es tierToArchive a los 90 días. Para limitarlo a container1 se usa prefixMatch con \"container1/\"."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-blob-ciclo-vida"
   },
   {
    "n": 31,
@@ -1469,7 +1499,8 @@
     ],
     "note": "Cada recurso depende del anterior: la NIC necesita la red, la VM necesita la NIC y la extensión de Azure Monitor necesita la VM."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 32,
@@ -1537,7 +1568,8 @@
     ],
     "note": "User1 hereda Storage Account Contributor del grupo de recursos, así que puede crear cuentas de almacenamiento. Sobre la NIC solo hereda Reader, por lo que no cambia su DNS. Es Contributor directamente en NSG1, que está asociado a la NIC, así que puede crear reglas de entrada."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 33,
@@ -1576,7 +1608,8 @@
      "D": "Apagar otras VM no hace falta según la respuesta del banco."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 34,
@@ -1623,7 +1656,8 @@
      "E": "Solo IP1 cumple los requisitos."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-bastion-firewall"
   },
   {
    "n": 35,
@@ -1691,7 +1725,8 @@
     ],
     "note": "Las reglas solo actúan sobre los blobs que encajan en su filtro y en los días indicados. File1 no cumple aún la condición de la regla el 6 de junio, File2 sí pasa a Cool el 7, y la regla de archivo no se cumple para File2 el 16."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-blob-ciclo-vida"
   },
   {
    "n": 36,
@@ -1783,7 +1818,8 @@
     ],
     "note": "Las reglas dinámicas no distinguen mayúsculas, así que Montreal y Melbourne empiezan por \"m\" y los dos entran en Group1. User1 es de Recursos Humanos y queda fuera de Group2; User2 es de Marketing y entra. Group3 es de asignación manual y nadie añadió a los usuarios."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-usuarios-grupos"
   },
   {
    "n": 37,
@@ -1839,7 +1875,8 @@
     ],
     "note": "Para todas las acciones sobre la red virtual hace falta el comodín virtualNetworks/*; delete o write solos se quedan cortos. Para ver la configuración de la cuenta basta storageAccounts/read, que es el mínimo privilegio. El permiso de blob/read es una acción de datos, no de configuración."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 38,
@@ -1887,7 +1924,8 @@
      "E": "comp1 es TXT y comp4 es PTR."
     }
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-dns"
   },
   {
    "n": 39,
@@ -1971,7 +2009,8 @@
     ],
     "note": "La regla queda (user.department -eq \"Marketing\") and (user.country -eq \"France\"). Hay que usar atributos de usuario, unir las dos condiciones con and y comparar el país con -eq."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-usuarios-grupos"
   },
   {
    "n": 40,
@@ -2010,7 +2049,8 @@
      "D": "User1 ya podía unir dispositivos, así que ese ajuste está bien."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-mfa-dispositivos-sync"
   },
   {
    "n": 41,
@@ -2069,7 +2109,8 @@
     ],
     "note": "El grupo tiene una IP pública con el puerto 80 abierto, así que se accede desde cualquier dispositivo; que el contenedor sea Windows no limita a los clientes. Con restartPolicy OnFailure el contenedor se reinicia solo si falla."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-aci-container-apps"
   },
   {
    "n": 42,
@@ -2108,7 +2149,8 @@
      "D": "Endpoint Manager gestiona dispositivos, no VM del conjunto de escalado."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-extensiones-config"
   },
   {
    "n": 43,
@@ -2163,7 +2205,8 @@
      "G": "El ciclo de vida mueve o borra blobs."
     }
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-claves-sas-identidad"
   },
   {
    "n": 44,
@@ -2190,7 +2233,8 @@
     ],
     "note": "Al permitir TCP 3389 desde Internet en los dos NSG (el de la subred y el de la NIC), el tráfico RDP pasa ambos filtros y llega a VM1."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-nsg-asg"
   },
   {
    "n": 45,
@@ -2233,7 +2277,8 @@
      "D": "User2 y User3 están en grupos anidados y no reciben la licencia."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-usuarios-grupos"
   },
   {
    "n": 46,
@@ -2260,7 +2305,8 @@
     ],
     "note": "No. Start-ADSyncSyncCycle es de Azure AD Connect, no de DirSync, y además -PolicyType Initial lanza una sincronización completa en lugar de la delta que bastaría."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-mfa-dispositivos-sync"
   },
   {
    "n": 47,
@@ -2319,7 +2365,8 @@
     ],
     "note": "User Access Administrator sobre LB1 solo permite gestionar el acceso, no cambiar el equilibrador. Virtual Machine Contributor heredado del grupo permite gestionar y borrar VM, pero no redes ni AKS."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 48,
@@ -2394,7 +2441,8 @@
     ],
     "note": "StorageV2, BlobStorage y BlockBlobStorage admiten reglas de ciclo de vida. El nivel Archive no está disponible con redundancia por zonas (ZRS ni GZRS), así que solo storage2 (RA-GRS) puede usarlo."
    },
-   "topic": "Almacenamiento"
+   "topic": "Almacenamiento",
+   "sub": "az-st-cuentas-redundancia"
   },
   {
    "n": 49,
@@ -2444,7 +2492,8 @@
      "F": "Una directiva de copia de seguridad no tiene relación con la contraseña."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-arm-bicep"
   },
   {
    "n": 50,
@@ -2483,7 +2532,8 @@
      "D": "Un VHD con los scripts dentro no hace que se ejecuten solos."
     }
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-vm-crear-mover"
   },
   {
    "n": 51,
@@ -2525,7 +2575,8 @@
      "D": "Es justo el único recurso que no se puede mover."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-suscripciones-costes"
   },
   {
    "n": 52,
@@ -2552,7 +2603,8 @@
     ],
     "note": "Discrepo del banco (voto dividido: 62% No). La invitación masiva del portal (Bulk invite) usa precisamente un CSV con el correo y el nombre de cada invitado y crea las cuentas de invitado B2B. Cumple el objetivo."
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-invitados-b2b"
   },
   {
    "n": 53,
@@ -2616,7 +2668,8 @@
     ],
     "note": "La copia de seguridad de App Service se guarda en una cuenta de almacenamiento, que hay que crear primero. Para excluir carpetas se usa un archivo _backup.filter en la raíz."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-app-service"
   },
   {
    "n": 54,
@@ -2643,7 +2696,8 @@
     ],
     "note": "El punto de conexión de datos dedicado sirve para reglas de firewall más precisas, pero no resuelve el error de despliegue."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-acr"
   },
   {
    "n": 55,
@@ -2682,7 +2736,8 @@
      "D": "Diagnose and solve problems no recopila trazas detalladas de la aplicación."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-insights-advisor-nw"
   },
   {
    "n": 56,
@@ -2746,7 +2801,8 @@
     ],
     "note": "az acr create crea el registro y docker push sube image1 una vez etiquetada con el nombre del registro."
    },
-   "topic": "Proceso"
+   "topic": "Proceso",
+   "sub": "az-acr"
   },
   {
    "n": 57,
@@ -2814,7 +2870,8 @@
     ],
     "note": "Un equilibrador Basic solo admite en su grupo de back-end máquinas de un mismo conjunto de disponibilidad o un mismo conjunto de escalado, y de la misma red virtual. VM1 y VM2 están en AS1; VM3 a VM6 no tienen conjunto de disponibilidad, así que no pueden entrar en el mismo grupo de back-end."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-balanceo"
   },
   {
    "n": 58,
@@ -2853,7 +2910,8 @@
      "D": "Dos roles en lugar de uno es más trabajo."
     }
    },
-   "topic": "Identidades y gobierno"
+   "topic": "Identidades y gobierno",
+   "sub": "az-id-rbac"
   },
   {
    "n": 59,
@@ -2880,7 +2938,8 @@
     ],
     "note": "El servicio IPSec Policy Agent no resuelve la falta del certificado de cliente en Computer2."
    },
-   "topic": "Redes"
+   "topic": "Redes",
+   "sub": "az-net-vpn-gateway"
   },
   {
    "n": 60,
@@ -2919,7 +2978,8 @@
      "D": "Es PowerShell, no KQL."
     }
    },
-   "topic": "Supervisión y copias de seguridad"
+   "topic": "Supervisión y copias de seguridad",
+   "sub": "az-mon-log-analytics"
   }
  ]
 }

@@ -76,3 +76,15 @@ Igual que hotspot, pero todas las casillas comparten la lista `options` (los val
 ```
 
 Hotspot, dragdrop y order cuentan como acierto solo si todas las casillas o posiciones son correctas.
+
+## Subtemas (`sub`)
+
+Cada pregunta lleva además `sub`, un subtema interno que no se muestra en la app. El Repaso lo usa para elegir las preguntas: calcula la necesidad de cada subtema (su proporción de fallos, donde las respuestas del repaso pesan el doble) y reparte la tanda de 10 entre los subtemas que más necesitas. Las preguntas nuevas de `repaso-extra.json` también llevan `sub`.
+
+Al añadir preguntas, usa uno de estos subtemas del dominio de la pregunta:
+
+- Identidades y gobierno: `az-id-rbac`, `az-id-mfa-dispositivos-sync`, `az-id-invitados-b2b`, `az-id-roles-directorio`, `az-id-usuarios-grupos`, `az-id-policy-locks-tags`, `az-id-suscripciones-costes`
+- Almacenamiento: `az-st-transferencia`, `az-st-claves-sas-identidad`, `az-st-cuentas-redundancia`, `az-st-files-sync`, `az-st-blob-ciclo-vida`, `az-st-red-firewall`, `az-st-cifrado`
+- Proceso: `az-vm-crear-mover`, `az-arm-bicep`, `az-app-service`, `az-vm-disponibilidad-vmss`, `az-aks`, `az-acr`, `az-aci-container-apps`, `az-vm-extensiones-config`, `az-vm-discos-cifrado`
+- Redes: `az-net-nsg-asg`, `az-net-vnet-subred-ip`, `az-net-vpn-gateway`, `az-net-dns`, `az-net-balanceo`, `az-net-peering`, `az-net-rutas-endpoints`, `az-net-diagnostico`, `az-net-bastion-firewall`
+- Supervisión y copias de seguridad: `az-mon-log-analytics`, `az-mon-insights-advisor-nw`, `az-mon-backup-vm`, `az-mon-alertas-acciones`, `az-mon-backup-vaults-asr`
