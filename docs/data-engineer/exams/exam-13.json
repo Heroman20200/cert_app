@@ -826,20 +826,20 @@
     }
    ],
    "correct": [
-    "A"
+    "B"
    ],
    "multi": false,
    "topic": "BigQuery",
    "nota": {
     "agrees": true,
     "answer": [
-     "A"
+     "B"
     ],
-    "note": "La Storage Write API da entrega exactly-once y más rendimiento; las cuotas son mayores en tablas regionales.",
+    "note": "Exactly-once exige la Storage Write API (stream committed con offsets). La cuota por defecto de esa API es 3 GB/s en las multirregiones US y EU, pero solo 300 MB/s en una región: para 1,5 GB/s la tabla debe ser multirregional.",
     "why": {
-     "B": "La tabla no necesita ser multirregional para tener exactly-once.",
-     "C": "La API de streaming antigua no da exactly-once.",
-     "D": "La API de streaming antigua no da exactly-once."
+     "A": "Una tabla regional tiene por defecto 300 MB/s de cuota en la Storage Write API; no llega a 1,5 GB/s.",
+     "C": "La Streaming API antigua (insertAll) es at-least-once: los reintentos pueden duplicar filas.",
+     "D": "La Streaming API antigua no da exactly-once, aunque la tabla sea multirregional."
     }
    },
    "sub": "bq-carga-streaming"
